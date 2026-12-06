@@ -2,6 +2,10 @@
 
 Jede Freigabe bekommt eine Versionsnummer. Sie steht in InTafel auf dem Startbildschirm und unten im Datei-Menü.
 
+## v1.2.5 (6. Dezember 2026)
+
+- Nach dem Schließen einer Tafel blieben der Notizen-Knopf und der Knopf zum Ein- und Ausklappen der Formatleiste manchmal auf dem Startbildschirm stehen. Sie verschwinden jetzt mit der Tafel.
+
 ## v1.2.4 (6. Dezember 2026)
 
 - YouTube in gespeicherten Tafeln: Wird eine Tafel als Datei vom Rechner geöffnet, meldete YouTube „Fehler 153“. Die Tafel lädt das Video dann jetzt über die Hilfsseite intafel.de/yt.html.
