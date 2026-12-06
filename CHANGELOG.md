@@ -2,6 +2,11 @@
 
 Jede Freigabe bekommt eine Versionsnummer. Sie steht in InTafel auf dem Startbildschirm und unten im Datei-Menü.
 
+## v1.2.4 (6. Dezember 2026)
+
+- YouTube in gespeicherten Tafeln: Wird eine Tafel als Datei vom Rechner geöffnet, meldete YouTube „Fehler 153“. Die Tafel lädt das Video dann jetzt über die Hilfsseite intafel.de/yt.html.
+- Präsentieren im Editor: Der Vollbildmodus gilt jetzt für die ganze Seite statt nur für die Bühne, damit YouTube-Videos dort nicht schwarz bleiben.
+
 ## v1.2.3 (6. Dezember 2026)
 
 - Fragen an Haltepunkten in Audio und Video: Am Ende eines Abschnitts erscheint auf Wunsch eine Frage über dem Bild, die Antwort deckt man im Unterricht auf, auf Wunsch in bis zu drei Stufen. Video-Abschnitte haben jetzt Namen wie bei Audio. YouTube-Videos halten an mehreren Abschnitten an (dafür lädt die Tafel beim Abspielen die Player-Steuerung von youtube.com). Im Druck erscheinen die Fragen nicht.
