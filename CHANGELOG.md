@@ -2,6 +2,10 @@
 
 Jede Freigabe bekommt eine Versionsnummer. Sie steht in InTafel auf dem Startbildschirm und unten im Datei-Menü.
 
+## v1.2.2 (6. Dezember 2026)
+
+- Menü „Weitere Elemente“ mit echten Untermenüs: Mathe (und bei schmalem Fenster auch Zeichnen, Form, Tools und Strukturieren) klappt beim Drüberfahren seitlich auf, wie in einem normalen Fenstermenü. Mit der Tastatur per Pfeil nach rechts.
+
 ## v1.2.1 (6. Dezember 2026)
 
 - Neue Kategorie „Strukturieren“ in der Leiste oben mit Mindmap und Wirkungsgefüge (ein Element, Art umschaltbar). Karte anklicken und mit + Äste anhängen, mit → Karten verbinden, Karten mit Text und Bildern, Pfeile mit Plus, Minus und Text. Anordnen rundherum, nach rechts oder nach unten, danach frei verschiebbar. Aus einer Stichpunktliste bauen, Äste einklappen, Schritt für Schritt aufdecken, Stufen. Die Klasse kann im Unterricht Begriffe ergänzen und auf Karten ziehen.
