@@ -2,6 +2,14 @@
 
 Jede Freigabe bekommt eine Versionsnummer. Sie steht in InTafel auf dem Startbildschirm und unten im Datei-Menü.
 
+## v1.2.1 (6. Dezember 2026)
+
+- Neue Kategorie „Strukturieren“ in der Leiste oben mit Mindmap und Wirkungsgefüge (ein Element, Art umschaltbar). Karte anklicken und mit + Äste anhängen, mit → Karten verbinden, Karten mit Text und Bildern, Pfeile mit Plus, Minus und Text. Anordnen rundherum, nach rechts oder nach unten, danach frei verschiebbar. Aus einer Stichpunktliste bauen, Äste einklappen, Schritt für Schritt aufdecken, Stufen. Die Klasse kann im Unterricht Begriffe ergänzen und auf Karten ziehen.
+- Neu unter Tools: QR-Code für einen Link oder kurzen Text, auf Wunsch mit dem Link als Text darunter. Ein Klick im Unterricht vergrößert ihn auf den ganzen Bildschirm.
+- Drucken und PDF für Abwesende: im Lehrkräfte-Menü unter „Drucken“ oder im Editor unter Datei › Als PDF drucken. Alle Folien, ein Abschnitt oder nur diese Folie; Stand wie an der Tafel, alles aufgedeckt oder ohne Lösungen; 1, 2 oder 4 Folien pro Seite, auf Wunsch mit Notizen.
+- Beispieltafel mit neuen Folien zu Mindmap, Wirkungsgefüge, QR-Code und Drucken; Anleitung ergänzt.
+- InTafel ist jetzt unter https://intafel.de erreichbar.
+
 ## v1.2 (6. Dezember 2026)
 
 - Lesehilfe: Silben farbig und/oder mit Bögen (auch bei Farbenblindheit gut erkennbar), eigene Silbentrennung, weiterer Wort- und Buchstabenabstand, Zeilenabstand „sehr weit“, Lesefenster im LK-Menü unter „Hilfen“.

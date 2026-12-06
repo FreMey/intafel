@@ -10,6 +10,9 @@ Es gibt nichts zu installieren und kein Konto. InTafel läuft komplett im Browse
 
 - Folien mit Text, Listen, Bildern, Karten, Zuordnen, Zeichnen, Tabellen, Formen, Audio, Video und Timer
 - Mathe: Formeln, Funktionsgraphen, Koordinatensysteme, Geometrie
+- Mindmap und Wirkungsgefüge mit Plus und Minus an den Pfeilen, die Klasse kann im Unterricht ergänzen
+- Lesehilfe (Silben, Abstände, OpenDyslexic) und Aufgaben in bis zu drei Stufen
+- QR-Code für Links, Drucken und PDF für Abwesende
 - Inhalte zugedeckt starten lassen und im Unterricht aufdecken
 - Designs, freie Schriften und Hintergründe für die ganze Tafel oder einzelne Folien
 - Abschnitte in der Folienleiste und Foliennotizen im Lehrkräfte-Menü
