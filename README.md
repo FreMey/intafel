@@ -1,0 +1,34 @@
+# InTafel
+
+InTafel macht aus deinem Tafelbild eine interaktive Tafel: Folien mit Karten zum Aufdecken, Zuordnen und Abstimmen, mit Timer, Bildern, Audio, Video und Mathe-Elementen. Gespeichert wird alles in einer einzigen HTML-Datei, die du am Smartboard oder Beamer im Browser zeigst.
+
+**InTafel öffnen:** https://fremey.github.io/intafel/
+
+Es gibt nichts zu installieren und kein Konto. InTafel läuft komplett im Browser, deine Tafeln bleiben auf deinem Gerät.
+
+## Was InTafel kann
+
+- Folien mit Text, Listen, Bildern, Karten, Zuordnen, Zeichnen, Tabellen, Formen, Audio, Video und Timer
+- Mathe: Formeln, Funktionsgraphen, Koordinatensysteme, Geometrie
+- Inhalte zugedeckt starten lassen und im Unterricht aufdecken
+- Designs, freie Schriften und Hintergründe für die ganze Tafel oder einzelne Folien
+- Abschnitte in der Folienleiste und Foliennotizen im Lehrkräfte-Menü
+- PowerPoint (.pptx, .potx) und LibreOffice Impress (.odp, .otp) öffnen und in eine Tafel umwandeln
+- Präsentieren am Smartboard, Beamer oder Handy
+
+Eine ausführliche Anleitung findest du in InTafel auf dem Startbildschirm unter „HowTo: So funktioniert InTafel“.
+
+## So benutzt du es
+
+1. [InTafel öffnen](https://fremey.github.io/intafel/) und eine Vorlage wählen oder eine vorhandene Tafel öffnen.
+2. Folien bauen und mit „Ausprobieren“ testen.
+3. Über Datei › Speichern die Tafel als HTML-Datei herunterladen.
+4. Im Unterricht die Datei im Browser öffnen und präsentieren.
+
+## Versionen
+
+Die aktuelle Versionsnummer steht in InTafel auf dem Startbildschirm und im Datei-Menü. Was sich geändert hat, steht im [CHANGELOG](CHANGELOG.md). Alle Versionen findest du unter [Releases](https://github.com/FreMey/intafel/releases).
+
+## Lizenz
+
+GNU General Public License v3.0, siehe [LICENSE](LICENSE).
