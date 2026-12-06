@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tafel-Baukasten</title>
+<title>InTafel</title>
 <style>
 :root{color-scheme:light;--bg:#e4e4e4;--fl:#f6f6f6;--ink:#1d1d1d;--rahmen:#404040;--linie:#c4c4c4;--blau:#9bafb5;--blau-d:#4f6a72;--hell:#e6ecee;--grau:#6b6b6b;--b:#f3d2a6;--warn:#a3261a;--sel:#2a6fdb}
 *{box-sizing:border-box;min-width:0}
@@ -137,7 +137,7 @@ details summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--grau);
 #eKarten .karten button{display:flex;flex-direction:column;align-items:stretch;gap:2px}
 #eKarten .karten button .mthumb{width:100%;aspect-ratio:16/10;margin-bottom:4px}
 .karten button:disabled .mthumb{opacity:.5}
-.dlg h2{margin:0 0 12px;font-size:20px}
+.dlg h2{margin:0 0 12px;font-size:20px}.howto h3{margin:14px 0 4px;font-size:16px}.howto p{margin:0 0 6px;line-height:1.45}
 .karten{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
 .karten button{text-align:left;padding:10px 12px;min-height:84px;display:flex;flex-direction:column;gap:4px;justify-content:flex-start;border-width:2px}
 .karten button b{font-size:15px;overflow-wrap:anywhere;hyphens:auto}
@@ -195,7 +195,7 @@ html.handy #fliste li{width:auto;margin:0}html.handy #fliste li.abs{max-width:no
     <div id="flaeche">
       <div id="hinweis" aria-live="polite"></div>
       <div id="buehne"><iframe id="vorschau" title="Vorschau der Tafel" allow="fullscreen 'none'"></iframe></div>
-      <div id="leer"><div><h2>Tafel-Baukasten <small id="bkVer" style="font-size:13px;font-weight:400;color:var(--grau)"></small></h2><p>Beginne eine neue Tafel oder öffne eine vorhandene Tafel (.html-Datei). Präsentationen aus LibreOffice (.odp, .otp) oder PowerPoint (.pptx, .potx) kannst du ebenfalls öffnen, sie werden in eine Tafel umgewandelt. Du kannst die Datei auch einfach hierher ziehen.</p><p class="hinweis" id="lWarn" hidden style="color:var(--warn)">Die geöffnete Tafel wird dabei ersetzt. Speichere sie vorher, wenn du sie behalten willst.</p><div class="lab" style="text-align:left;margin:16px 0 6px">Neue Tafel aus einer Vorlage</div><div id="vorlagen"></div><div class="reihe" style="justify-content:center;margin-top:14px"><button id="lOeffnen">Vorhandene Tafel öffnen</button><button id="lZu" hidden>Abbrechen</button></div></div></div>
+      <div id="leer"><div><h2>InTafel <small id="bkVer" style="font-size:13px;font-weight:400;color:var(--grau)"></small></h2><p>InTafel macht aus deinem Tafelbild eine interaktive Tafel: Folien mit Karten zum Aufdecken, Zuordnen und Abstimmen, mit Timer, Bildern, Audio, Video und Mathe-Elementen. Gespeichert wird alles in einer einzigen HTML-Datei, die du am Smartboard oder Beamer im Browser zeigst.</p><p>Beginne eine neue Tafel oder öffne eine vorhandene Tafel (.html-Datei). Präsentationen aus LibreOffice (.odp, .otp) oder PowerPoint (.pptx, .potx) kannst du ebenfalls öffnen, sie werden in eine Tafel umgewandelt. Du kannst die Datei auch einfach hierher ziehen.</p><p class="hinweis" id="lWarn" hidden style="color:var(--warn)">Die geöffnete Tafel wird dabei ersetzt. Speichere sie vorher, wenn du sie behalten willst.</p><div class="lab" style="text-align:left;margin:16px 0 6px">Neue Tafel aus einer Vorlage</div><div id="vorlagen"></div><div class="reihe" style="justify-content:center;margin-top:14px"><button id="lOeffnen">Vorhandene Tafel öffnen</button><button id="lHowto" type="button">HowTo: So funktioniert InTafel</button><button id="lZu" hidden>Abbrechen</button></div></div></div>
     </div>
   </section>
   <div class="spl" id="splR" role="separator" aria-orientation="vertical" aria-label="Breite der Einstellungsleiste" tabindex="0" title="Ziehen: Breite ändern. Ganz nach rechts ziehen: ausblenden."></div>
@@ -247,6 +247,33 @@ html.handy #fliste li{width:auto;margin:0}html.handy #fliste li.abs{max-width:no
   <h2>Tafeleinstellungen</h2>
   <div id="designInhalt"></div>
   <p class="dFertig" style="text-align:right;margin:14px 0 0"><button data-zu class="voll">Fertig</button></p>
+</div></div>
+
+<div class="dlg" id="dHowto" role="dialog" aria-label="HowTo: So funktioniert InTafel"><div style="width:min(720px,100%)">
+  <h2>HowTo: So funktioniert InTafel</h2>
+  <div class="howto">
+  <h3>1. Tafel anlegen</h3>
+  <p>Wähle auf dem Startbildschirm eine Vorlage oder öffne eine vorhandene Tafel (.html). Präsentationen aus PowerPoint (.pptx) und LibreOffice (.odp) werden beim Öffnen umgewandelt, samt Notizen, Abschnitten und Hintergründen. Du kannst Dateien auch einfach ins Fenster ziehen.</p>
+  <h3>2. Folien</h3>
+  <p>Links siehst du alle Folien. Mit <b>+</b> fügst du eine neue Folie ein, durch Ziehen änderst du die Reihenfolge. Mit Abschnitten gliederst du längere Tafeln, Abschnitte lassen sich ein- und ausklappen.</p>
+  <h3>3. Elemente einfügen</h3>
+  <p>Die Leiste oben enthält die wichtigsten Elemente: Text, Liste, Bild, Karte, Ordnen, Zeichnen, Tabelle, Form, Audio, Video und Timer. Hinter <b>Weitere Elemente</b> stecken Mathe (Formeln, Funktionsgraphen, Koordinatensysteme, Geometrie), das Klimadiagramm und eine Übersicht aller Elemente mit Vorschau.</p>
+  <h3>4. Bearbeiten</h3>
+  <p>Klicke ein Element an: Rechts erscheinen seine Einstellungen, darüber die Formatleiste für Schrift, Farbe und Ausrichtung. Ein Rechtsklick öffnet ein Menü mit Kopieren, Ausschneiden und Einfügen. Rückgängig geht mit Strg+Z, Wiederholen mit Strg+Y. Unten links stellst du den Zoom ein.</p>
+  <h3>5. Aufdecken</h3>
+  <p>Elemente können zugedeckt starten und erst im Unterricht aufgedeckt werden. Das stellst du rechts im Bereich Aufdecken ein. Das Auge oben rechts zeigt beim Bearbeiten Zugedecktes an, der Magnet schaltet das Einrasten beim Verschieben an oder aus.</p>
+  <h3>6. Aussehen</h3>
+  <p>Unter <b>Datei › Tafeleinstellungen</b> wählst du Design, Schriften und Hintergrund für die ganze Tafel. Einzelne Folien können einen eigenen Hintergrund bekommen.</p>
+  <h3>7. Notizen</h3>
+  <p>Unter der Folie öffnest du mit <b>Notizen</b> ein Notizfeld für deine Gedanken zur Folie. Im Unterricht findest du die Notizen im Lehrkräfte-Menü.</p>
+  <h3>8. Ausprobieren und Präsentieren</h3>
+  <p>Oben rechts wechselst du zwischen Bearbeiten und Ausprobieren. Beim Ausprobieren verhält sich die Tafel wie im Unterricht, Test-Eingaben werden nicht gespeichert. <b>Präsentieren</b> zeigt die Tafel bildschirmfüllend. Der Knopf <b>LK</b> auf der Folie öffnet das Lehrkräfte-Menü mit Folienliste, Vollbild und Notizen.</p>
+  <h3>9. Speichern</h3>
+  <p><b>Datei › Speichern</b> (Strg+S) lädt die Tafel als HTML-Datei herunter. Diese Datei öffnest du später wieder in InTafel zum Bearbeiten oder direkt im Browser für den Unterricht. Für eine zweite Klasse speicherst du eine eigenständige Kopie, dann bleiben die Eingaben getrennt.</p>
+  <h3>10. Auf dem Handy</h3>
+  <p>Auf kleinen Bildschirmen zeigt InTafel die Folien untereinander und kann sie präsentieren. Bearbeiten geht am Computer oder Tablet.</p>
+  </div>
+  <div class="reihe" style="justify-content:flex-end;margin-top:12px"><button data-zu class="voll">Schließen</button></div>
 </div></div>
 
 <div class="dlg" id="dSchliessen" role="dialog" aria-label="Tafel schließen"><div style="width:min(520px,100%)">
@@ -4548,7 +4575,7 @@ new ResizeObserver(kopfPassen).observe(document.querySelector('header'));addEven
 $('#bOeffnen').onclick=$('#lOeffnen').onclick=()=>$('#dateiIn').click();
 $('#dateiIn').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)oeffneDatei(f)};
 function oeffneDatei(f){if(IMP.istPraes(f)){importDialog(f);return}const r=new FileReader();r.onload=()=>{try{const n=ausHtml(String(r.result));inlineEnde(true);lsSet('bk-notizen','0');M=n;cur=0;selId=null;undo=[];redo=[];modusSetzen('edit');alles();gespMerken();merken();
-  toast('Geöffnet: '+M.titel)}catch(err){toast('Diese Datei lässt sich nicht als Tafel öffnen. Geöffnet werden können Tafeln aus dem Baukasten (.html) und Präsentationen (.odp, .pptx).')}};r.readAsText(f)}
+  toast('Geöffnet: '+M.titel)}catch(err){toast('Diese Datei lässt sich nicht als Tafel öffnen. Geöffnet werden können Tafeln aus InTafel (.html) und Präsentationen (.odp, .pptx).')}};r.readAsText(f)}
 document.addEventListener('dragover',e=>e.preventDefault());
 document.addEventListener('drop',e=>{e.preventDefault();const f=e.dataTransfer.files[0];if(!f)return;if(/\.html?$/i.test(f.name)||f.type==='text/html'||IMP.istPraes(f))oeffneDatei(f);else if(M&&f.type.startsWith('image/'))bildEinbauen(f,null)});
 $('#titelIn').onkeydown=e=>{if(e.key==='Enter')e.target.blur()};
@@ -4559,10 +4586,11 @@ function speicherDialog(){if(!M)return;inlineEnde();$('#sName').value=dateiname(
 $('#bSpeichern').onclick=speicherDialog;
 function dateiMenue(){const c=$('#ctx');if(!c.hidden&&c._datei){ctxSchliessen();return}ctxSchliessen();c._datei=true;const svg=id=>{if(id==='bSchliessen')return'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';if(id==='bUmben')return'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>';const b=$('#'+id);const x=b&&b.querySelector('svg');return x?x.outerHTML:''};
  [['bNeu','Neu …',zeigeStart,''],['bOeffnen','Öffnen …',()=>$('#dateiIn').click(),'.html .odp .pptx'],['bSpeichern','Speichern …',speicherDialog,'Strg+S'],['bDesign','Tafeleinstellungen …',()=>{designDialog();$('#dDesign').classList.add('auf')},''],['bSchliessen','Tafel schließen',schliessenFragen,'']].forEach(([id,t,fn,tip])=>{const b=mk('button');b.type='button';b.setAttribute('role','menuitem');b.innerHTML=svg(id)+'<span></span>';b.lastChild.textContent=t;if(tip){const k=mk('span','pfeilr',tip);k.style.fontSize='12px';b.append(k)}if(!M&&(id==='bDesign'||id==='bSpeichern'||id==='bUmben'||id==='bSchliessen'))b.disabled=true;if(id==='bSchliessen'||id==='bDesign')c.append(mk('hr'));b.onclick=()=>{ctxSchliessen();fn()};c.append(b)});
- {const v=mk('div');v.textContent='Tafel-Baukasten, Version '+BK_VERSION;v.style.cssText='font-size:12px;color:var(--grau);padding:4px 10px 2px';c.append(mk('hr'),v)}
+ {const v=mk('div');v.textContent='InTafel, Version '+BK_VERSION;v.style.cssText='font-size:12px;color:var(--grau);padding:4px 10px 2px';c.append(mk('hr'),v)}
  const r=$('#bDatei').getBoundingClientRect();c.hidden=false;c.style.left=Math.round(r.left)+'px';c.style.top=Math.round(r.bottom+4)+'px';c.querySelector('button:not(:disabled)').focus();
  ctxZu=e=>{if(!c.contains(e.target)&&!$('#bDatei').contains(e.target))ctxSchliessen()};setTimeout(()=>document.addEventListener('pointerdown',ctxZu,true),0)}
-const BK_VERSION='1.0';{const v=$('#bkVer');if(v)v.textContent='Version '+BK_VERSION}
+const BK_VERSION='1.1';{const v=$('#bkVer');if(v)v.textContent='Version '+BK_VERSION}
+$('#lHowto').onclick=()=>{$('#dHowto').classList.add('auf');$('#dHowto [data-zu]').focus({preventScroll:true});$('#dHowto>div').scrollTop=0};
 $('#bDatei').onclick=dateiMenue;
 function schliessenFragen(){if(!M)return;inlineEnde();if(!geaendert()){tafelSchliessen();return}$('#dSchliessen').classList.add('auf');$('#zuAbbr').focus()}
 function tafelSchliessen(){inlineEnde(true);lkZug=false;$('#dSchliessen').classList.remove('auf');M=null;undo=[];redo=[];burst=null;cur=0;selId=null;try{localStorage.removeItem('bk-entwurf');localStorage.removeItem('bk-gesp')}catch(e){}gespH='';
@@ -4573,7 +4601,7 @@ function beispielTafel(){neueTafel();M.titel='Beispieltafel';M.einst=M.einst||{}
  const q=uid('o'),T=t=>`<div class="titel">${t}</div>`,K=(l,t,w,inh,st)=>`<div class="kasten" style="left:${l}px;top:${t}px;width:${w}px${st||''}">${inh}</div>`;
  const bildSvg='data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" preserveAspectRatio="none"><rect width="800" height="450" fill="#cfe3ee"/><path d="M0 250 L120 110 L210 200 L300 80 L420 240 L0 260Z" fill="#8c8c7a"/><path d="M250 115 L300 80 L340 130Z" fill="#fff"/><rect y="250" width="800" height="200" fill="#a8c890"/><path d="M560 300 Q680 280 800 290 L800 450 L520 450Z" fill="#4f8fc0"/><path d="M300 245 C330 300 260 330 340 360 S480 380 540 400" fill="none" stroke="#4f8fc0" stroke-width="14" stroke-linecap="round"/><g fill="#7a5c48"><rect x="150" y="330" width="26" height="22"/><rect x="186" y="320" width="22" height="32"/><rect x="214" y="334" width="30" height="18"/></g></svg>');
  const H=[
- `<section class="slide blau" data-t="Titel"><div class="mitte">Beispieltafel: alle Bausteine</div><div class="unter">Tafel-Baukasten</div></section>`,
+ `<section class="slide blau" data-t="Titel"><div class="mitte">Beispieltafel: alle Bausteine</div><div class="unter">InTafel</div></section>`,
  `<section class="slide" data-t="Leitfrage"><div class="gross" data-lf="1">${M.einst.leitfrage}</div><div class="quelle">Die Leitfrage steht unter „Ganze Tafel“ und erscheint automatisch in neuen Überschriften.</div></section>`,
  `<section class="slide" data-t="Text und Aufdecken">${T('Die Erde in Zahlen')}${K(90,180,1100,'<ul><li data-schritt="1">Die Erde dreht sich in etwa 24 Stunden einmal um sich selbst.</li><li data-schritt="2">Für einen Umlauf um die Sonne braucht sie etwa 365,25 Tage.</li><li data-schritt="3">Die Erdachse ist um etwa 23,4° geneigt.</li></ul>')}<div class="kasten merke" style="left:90px;right:90px;top:560px"><b>Merke:</b> Die Neigung der Erdachse verursacht die Jahreszeiten.</div><div class="kasten akzent-oben" style="left:1230px;width:600px;top:180px;height:330px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:30px">Weitertippen deckt die Punkte links nacheinander auf.</div></section>`,
  `<section class="slide" data-t="Karten">${T('Karten: umdrehen, aufdecken, antworten, markieren')}<button class="flip" style="left:90px;top:180px;width:400px;height:340px"><div class="in"><div class="v">Wetter</div><div class="r"><strong>Wetter</strong>Zustand der Atmosphäre an einem Ort zu einem bestimmten Zeitpunkt.</div></div></button><button class="flip" style="left:520px;top:180px;width:400px;height:340px"><div class="in"><div class="v">Klima</div><div class="r"><strong>Klima</strong>Durchschnittlicher Zustand der Atmosphäre über mindestens 30 Jahre.</div></div></button><div class="deck" style="left:950px;top:180px;width:880px;height:340px"><button class="zu">Regel für Quellen</button><div class="auf"><strong>Immer angeben</strong>Zahlen, Karten und Bilder bekommen eine Quelle.</div></div><button class="quiz" style="left:90px;top:560px;width:830px;height:300px"><span>Der Äquator ist ungefähr 40.000 km lang.</span><span class="tipp">antippen</span><span class="antw ja">Ja: rund 40.075 km</span></button><div class="zkarte" role="button" tabindex="0" data-sym="✓,✗,?" style="left:950px;top:560px;width:880px;height:300px"><div class="txt">Hamburg liegt nördlich von München.</div></div></section>`,

@@ -1,6 +1,12 @@
-# Änderungen am Tafel-Baukasten
+# Änderungen an InTafel
 
-Jede Freigabe bekommt eine Versionsnummer. Sie steht im Baukasten auf dem Startbildschirm und unten im Datei-Menü.
+Jede Freigabe bekommt eine Versionsnummer. Sie steht in InTafel auf dem Startbildschirm und unten im Datei-Menü.
+
+## v1.1 (6. Dezember 2026)
+
+- Neuer Name: Der Tafel-Baukasten heißt jetzt InTafel.
+- Startbildschirm mit kurzer Einleitung, was InTafel ist.
+- Neuer Knopf „HowTo: So funktioniert InTafel“ mit einer Anleitung zu allen Funktionen.
 
 ## v1.0 (6. Dezember 2026)
 
