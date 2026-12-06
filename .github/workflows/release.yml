@@ -1,0 +1,30 @@
+name: Release anlegen
+
+# Legt bei jeder neuen Versionsnummer (BK_VERSION in index.html) automatisch
+# einen Tag und ein Release mit dem passenden Abschnitt aus CHANGELOG.md an.
+on:
+  push:
+    branches: [main]
+    paths: [index.html, CHANGELOG.md]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Version lesen und Release anlegen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V=$(grep -oE "const BK_VERSION='[^']+'" index.html | grep -oE "[0-9][0-9.]*")
+          if [ -z "$V" ]; then echo "Keine Versionsnummer gefunden"; exit 1; fi
+          TAG="v$V"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "$TAG gibt es schon, nichts zu tun."; exit 0
+          fi
+          awk -v t="## $TAG " 'index($0,t)==1{f=1;next} /^## /{if(f)exit} f' CHANGELOG.md > notes.md
+          gh release create "$TAG" --target "$GITHUB_SHA" --title "InTafel $V" --notes-file notes.md
