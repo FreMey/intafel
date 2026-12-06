@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>InTafel: YouTube-Player</title>
+<style>html,body{margin:0;height:100%;background:#000;overflow:hidden}iframe,#p{position:absolute;inset:0;width:100%;height:100%;border:0}</style>
+</head>
+<body>
+<div id="p"></div>
+<script>
+/* InTafel (https://intafel.de), GPLv3. Hilfsseite für gespeicherte Tafeln, die als Datei geöffnet werden:
+   YouTube spielt eingebettete Videos nur ab, wenn die einbettende Seite eine Webadresse hat (sonst Fehler 153).
+   Diese Seite bettet das Video über youtube-nocookie.com ein und meldet Zeit und Zustand per postMessage an die Tafel. */
+(function(){
+ var q={};location.search.slice(1).split('&').forEach(function(t){var i=t.indexOf('=');if(i>0)q[decodeURIComponent(t.slice(0,i))]=decodeURIComponent(t.slice(i+1))});
+ var id=/^[\w-]{11}$/.test(q.v||'')?q.v:'',st=Math.max(0,parseFloat(q.s)||0),en=Math.max(0,parseFloat(q.e)||0);
+ if(!id)return;
+ function an(m){try{parent.postMessage(m,'*')}catch(x){}}
+ if(q.api!=='1'){var f=document.createElement('iframe');f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';
+  f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0&modestbranding=1&playsinline=1'+(st?'&start='+Math.floor(st):'')+(en?'&end='+Math.floor(en):'');
+  document.getElementById('p').replaceWith(f);return}
+ var yp=null,timer=null;
+ function zeit(){try{an({bkyt:'zeit',t:yp.getCurrentTime()})}catch(x){}}
+ window.addEventListener('message',function(e){if(e.source!==parent||!yp||!e.data||typeof e.data!=='object')return;var d=e.data;
+  try{if(d.bkyt==='seek')yp.seekTo(+d.t||0,true);else if(d.bkyt==='play')yp.playVideo();else if(d.bkyt==='pause')yp.pauseVideo()}catch(x){}zeit()});
+ window.onYouTubeIframeAPIReady=function(){
+  yp=new YT.Player('p',{host:'https://www.youtube-nocookie.com',videoId:id,playerVars:{autoplay:1,rel:0,modestbranding:1,playsinline:1,start:Math.floor(st)},events:{
+   onReady:function(){an({bkyt:'bereit'})},
+   onError:function(e){an({bkyt:'fehler',c:e&&e.data})},
+   onStateChange:function(e){zeit();an({bkyt:'zustand',z:e.data});clearInterval(timer);timer=null;if(e.data===1)timer=setInterval(zeit,150)}}})};
+ var s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=function(){an({bkyt:'fehler',c:'api'})};document.head.appendChild(s);
+})();
+</script>
+</body>
+</html>
