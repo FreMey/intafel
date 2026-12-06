@@ -5,7 +5,7 @@ name: Release anlegen
 on:
   push:
     branches: [main]
-    paths: [index.html, CHANGELOG.md]
+    paths: [index.html, CHANGELOG.md, .github/workflows/release.yml]
   workflow_dispatch:
 
 permissions:
