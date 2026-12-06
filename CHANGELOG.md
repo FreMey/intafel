@@ -2,6 +2,12 @@
 
 Jede Freigabe bekommt eine Versionsnummer. Sie steht in InTafel auf dem Startbildschirm und unten im Datei-Menü.
 
+## v1.2.3 (6. Dezember 2026)
+
+- Fragen an Haltepunkten in Audio und Video: Am Ende eines Abschnitts erscheint auf Wunsch eine Frage über dem Bild, die Antwort deckt man im Unterricht auf, auf Wunsch in bis zu drei Stufen. Video-Abschnitte haben jetzt Namen wie bei Audio. YouTube-Videos halten an mehreren Abschnitten an (dafür lädt die Tafel beim Abspielen die Player-Steuerung von youtube.com). Im Druck erscheinen die Fragen nicht.
+- PDFs öffnen: Jede Seite wird eine Folie, wahlweise als Bild (genau wie das Original) oder mit bearbeitbarem Text (Text als Textfelder, Bilder und Flächen als Bild dahinter). Seitenauswahl, neue Tafel oder an die offene Tafel anhängen. Seiten ohne Text (Scans) werden als Bild übernommen.
+- PDF-Import mit pdf.js von Mozilla (Apache License 2.0), liegt im Ordner pdfjs/ auf intafel.de und wird nur beim Öffnen einer PDF geladen.
+
 ## v1.2.2 (6. Dezember 2026)
 
 - Menü „Weitere Elemente“ mit echten Untermenüs: Mathe (und bei schmalem Fenster auch Zeichnen, Form, Tools und Strukturieren) klappt beim Drüberfahren seitlich auf, wie in einem normalen Fenstermenü. Mit der Tastatur per Pfeil nach rechts.

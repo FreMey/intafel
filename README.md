@@ -16,7 +16,8 @@ Es gibt nichts zu installieren und kein Konto. InTafel läuft komplett im Browse
 - Inhalte zugedeckt starten lassen und im Unterricht aufdecken
 - Designs, freie Schriften und Hintergründe für die ganze Tafel oder einzelne Folien
 - Abschnitte in der Folienleiste und Foliennotizen im Lehrkräfte-Menü
-- PowerPoint (.pptx, .potx) und LibreOffice Impress (.odp, .otp) öffnen und in eine Tafel umwandeln
+- PowerPoint (.pptx, .potx), LibreOffice Impress (.odp, .otp) und PDFs öffnen und in eine Tafel umwandeln
+- Fragen an Haltepunkten in Audio und Video, auch bei YouTube
 - Präsentieren am Smartboard, Beamer oder Handy
 
 Eine ausführliche Anleitung findest du in InTafel auf dem Startbildschirm unter „HowTo: So funktioniert InTafel“.
@@ -35,3 +36,5 @@ Die aktuelle Versionsnummer steht in InTafel auf dem Startbildschirm und im Date
 ## Lizenz
 
 GNU General Public License v3.0, siehe [LICENSE](LICENSE).
+
+Für den PDF-Import liegt im Ordner `pdfjs/` [pdf.js](https://github.com/mozilla/pdf.js) 6.5.438 von Mozilla unter der Apache License 2.0 (siehe [pdfjs/LICENSE](pdfjs/LICENSE)), mit den Standardschriften (Foxit, Liberation) und Dekodern samt deren Lizenzdateien.
