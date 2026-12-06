@@ -2,7 +2,7 @@
 
 InTafel macht aus deinem Tafelbild eine interaktive Tafel: Folien mit Karten zum Aufdecken, Zuordnen und Abstimmen, mit Timer, Bildern, Audio, Video und Mathe-Elementen. Gespeichert wird alles in einer einzigen HTML-Datei, die du am Smartboard oder Beamer im Browser zeigst.
 
-**InTafel öffnen:** https://fremey.github.io/intafel/
+**InTafel öffnen:** https://intafel.de
 
 Es gibt nichts zu installieren und kein Konto. InTafel läuft komplett im Browser, deine Tafeln bleiben auf deinem Gerät.
 
@@ -20,7 +20,7 @@ Eine ausführliche Anleitung findest du in InTafel auf dem Startbildschirm unter
 
 ## So benutzt du es
 
-1. [InTafel öffnen](https://fremey.github.io/intafel/) und eine Vorlage wählen oder eine vorhandene Tafel öffnen.
+1. [InTafel öffnen](https://intafel.de) und eine Vorlage wählen oder eine vorhandene Tafel öffnen.
 2. Folien bauen und mit „Ausprobieren“ testen.
 3. Über Datei › Speichern die Tafel als HTML-Datei herunterladen.
 4. Im Unterricht die Datei im Browser öffnen und präsentieren.
