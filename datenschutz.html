@@ -23,6 +23,7 @@ h2{font-size:19px;margin:28px 0 6px}
 .kurz p{margin:0}
 a{color:var(--blau-d)}
 address{font-style:normal}
+#mailZeigen{font:inherit;font-size:15px;background:#fff;border:2px solid var(--rahmen);padding:4px 12px;cursor:pointer}#mailZeigen:hover{background:var(--hell)}
 footer{text-align:center;font-size:14px;color:var(--grau);margin:0 0 30px}
 </style>
 </head>
@@ -35,7 +36,7 @@ footer{text-align:center;font-size:14px;color:var(--grau);margin:0 0 30px}
 <div class="kurz"><p><b>Kurz gesagt:</b> InTafel läuft vollständig in deinem Browser. Es gibt kein Konto, keine Anmeldung, keine Werbung, kein Tracking und keine Analyse-Werkzeuge. Deine Tafeln, Bilder, Präsentationen und PDFs werden nicht hochgeladen, sondern nur in deinem Browser verarbeitet und als Datei auf deinem Gerät gespeichert.</p></div>
 
 <h2>1. Verantwortlicher</h2>
-<address>[NAME]<br>E-Mail: <a href="mailto:[EMAIL]">[EMAIL]</a></address>
+<address>Frederic Meyer<br>E-Mail: <span id="mail"><button type="button" id="mailZeigen">E-Mail-Adresse anzeigen</button><noscript>frederic.meyer+intafel (at) posteo (punkt) de</noscript></span></address>
 
 <h2>2. Hosting durch GitHub Pages</h2>
 <p>intafel.de wird über GitHub Pages bereitgestellt. Anbieter ist GitHub, Inc., 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, USA, sowie GitHub B.V., Prins Bernhardplein 200, 1097 JB Amsterdam, Niederlande. Beim Aufruf der Seite wird laut GitHub deine IP-Adresse aus Sicherheitsgründen protokolliert und gespeichert. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; das berechtigte Interesse liegt in der sicheren und zuverlässigen Bereitstellung der Website.</p>
@@ -58,5 +59,9 @@ footer{text-align:center;font-size:14px;color:var(--grau);margin:0 0 30px}
 <p>InTafel selbst speichert keine personenbezogenen Daten auf einem Server. Zu den Server-Protokollen von GitHub Pages kann ich nur auf GitHub verweisen.</p>
 </main>
 <footer><a href="/">Zurück zu InTafel</a></footer>
+<script>
+/* Adresse erst nach Klick zusammensetzen, damit sie nicht im HTML steht (Schutz vor Adress-Sammlern) */
+document.getElementById('mailZeigen').onclick=function(){var t=['de','posteo'],u=['intafel','meyer','frederic'],a=u[2]+'.'+u[1]+'+'+u[0]+String.fromCharCode(64)+t[1]+'.'+t[0];var l=document.createElement('a');l.href='mailto:'+a;l.textContent=a;var m=document.getElementById('mail');m.innerHTML='';m.appendChild(l)};
+</script>
 </body>
 </html>
