@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /pdfjs/
+Disallow: /yt.html
+
+Sitemap: https://intafel.de/sitemap.xml
