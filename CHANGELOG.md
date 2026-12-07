@@ -2,6 +2,14 @@
 
 Jede Freigabe bekommt eine Versionsnummer. Sie steht in InTafel auf dem Startbildschirm und unten im Datei-Menü.
 
+## v1.2.6 (7. Dezember 2026)
+
+- Untertitel: Die zweite Zeile unter einem Text (z. B. eine Übersetzung) heißt jetzt Untertitel. Der Knopf wechselt zwischen „+ Untertitel hinzufügen“ und „Untertitel entfernen“, bei Texten, Karten und Mindmap-Karten.
+- Untertitel werden jetzt mit verdeckt (z. B. in verdeckten Tabellenzellen) und stehen auf Deckblättern und in Überschriften unter dem Text statt daneben. Auf farbigen Flächen sind sie besser lesbar. Alte Tafeln sind nach dem erneuten Speichern repariert.
+- Lücken im Untertitel öffnen sich zusammen mit den Lücken im Haupttext, der Reihe nach.
+- Lehrkräfte-Menü › Hilfen: Untertitel ein- und ausblenden, Schriftgröße für Text und Untertitel getrennt einstellen, für die ganze Tafel oder nur diese Folie.
+- Mindmap und Wirkungsgefüge mit Start „durcheinander“: Die Karten liegen im Unterricht verstreut ohne Pfeile und Beschriftungen, die Klasse verbindet sie selbst. Umschalten zwischen „Unsere Lösung“ und „Musterlösung“, Mischen, Neu. Beim Aufdecken wandern die Karten Schritt für Schritt an ihren Platz (abschaltbar).
+
 ## v1.2.5 (6. Dezember 2026)
 
 - Nach dem Schließen einer Tafel blieben der Notizen-Knopf und der Knopf zum Ein- und Ausklappen der Formatleiste manchmal auf dem Startbildschirm stehen. Sie verschwinden jetzt mit der Tafel.
