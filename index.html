@@ -5525,7 +5525,7 @@ function dateiMenue(){const c=$('#ctx');if(!c.hidden&&c._datei){ctxSchliessen();
  {const v=mk('div');v.textContent='InTafel, Version '+BK_VERSION;v.style.cssText='font-size:12px;color:var(--grau);padding:4px 10px 2px';c.append(mk('hr'),v)}
  const r=$('#bDatei').getBoundingClientRect();c.hidden=false;c.style.left=Math.round(r.left)+'px';c.style.top=Math.round(r.bottom+4)+'px';c.querySelector('button:not(:disabled)').focus();
  ctxZu=e=>{if(!c.contains(e.target)&&!$('#bDatei').contains(e.target))ctxSchliessen()};setTimeout(()=>document.addEventListener('pointerdown',ctxZu,true),0)}
-const BK_VERSION='1.2.6';{const v=$('#bkVer');if(v)v.textContent='Version '+BK_VERSION}
+const BK_VERSION='1.2.7';{const v=$('#bkVer');if(v)v.textContent='Version '+BK_VERSION}
 $('#lHowto').onclick=()=>{$('#dHowto').classList.add('auf');$('#dHowto [data-zu]').focus({preventScroll:true});$('#dHowto>div').scrollTop=0};
 $('#bDatei').onclick=dateiMenue;
 function schliessenFragen(){if(!M)return;inlineEnde();if(!geaendert()){tafelSchliessen();return}$('#dSchliessen').classList.add('auf');$('#zuAbbr').focus()}

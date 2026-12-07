@@ -2,6 +2,16 @@
 
 Jede Freigabe bekommt eine Versionsnummer. Sie steht in InTafel auf dem Startbildschirm und unten im Datei-Menü.
 
+## v1.2.7 (7. Dezember 2026)
+
+- Neues Startfenster: links „Neu beginnen“ mit den Vorlagen, rechts „Weiterarbeiten“ mit einer Fläche zum Öffnen oder Hineinziehen von Tafeln, PowerPoint, LibreOffice und PDF. Oben „Neu hier?“ mit Beispieltafel und HowTo, unten kurz: kein Konto, läuft im Browser, deine Tafel bleibt auf deinem Gerät. Die Version steht jetzt klein ganz unten.
+- Rechtes Menü bleibt aufgeräumt: Formatierungen (Schrift, Farbe, Fläche, Rahmen, Lesehilfe usw.) stehen nur noch in der Formatleiste über der Folie, auch wenn sie ausgeblendet ist. Zum Formatieren die Leiste über „Format“ einblenden.
+- Beispieltafel: Der Funktionsgraph „Parabeln verschieben“ zeigt Graph und Term sofort, die Regler wirken ohne vorheriges Antippen.
+- YouTube: Das Vorschaubild wird nicht mehr automatisch von Google geladen, sondern erst beim Klick auf „Video abspielen“.
+- InTafel hat ein Symbol (Favicon), auch in gespeicherten Tafeln, und lässt sich auf intafel.de als App installieren.
+- Bessere Auffindbarkeit: Seitentitel, Beschreibung, Vorschaubild für geteilte Links, robots.txt und sitemap.xml.
+- Datenschutzhinweis unter intafel.de/datenschutz.html, verlinkt im Startfenster und im HowTo.
+
 ## v1.2.6 (7. Dezember 2026)
 
 - Untertitel: Die zweite Zeile unter einem Text (z. B. eine Übersetzung) heißt jetzt Untertitel. Der Knopf wechselt zwischen „+ Untertitel hinzufügen“ und „Untertitel entfernen“, bei Texten, Karten und Mindmap-Karten.
