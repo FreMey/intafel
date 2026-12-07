@@ -170,7 +170,7 @@ button.lablage.lumw{flex:0 0 auto;margin-top:10px;min-height:0;border-style:soli
 #eKarten .karten button{display:flex;flex-direction:column;align-items:stretch;gap:2px}
 #eKarten .karten button .mthumb{width:100%;aspect-ratio:16/10;margin-bottom:4px}
 .karten button:disabled .mthumb{opacity:.5}
-.dlg h2{margin:0 0 12px;font-size:20px}.howto h3{margin:14px 0 4px;font-size:16px}.howto p{margin:0 0 6px;line-height:1.45}
+.dlg h2{margin:0 0 12px;font-size:20px}.howto h3{margin:14px 0 4px;font-size:16px}.dsinhalt .stand{margin:0 0 10px;color:var(--grau);font-size:13px}.dsinhalt .kurz{background:var(--hell);padding:10px 14px;margin:0 0 6px}.dsinhalt address{font-style:normal;line-height:1.6}.dsinhalt a{color:var(--blau-d)}.howto p{margin:0 0 6px;line-height:1.45}
 .karten{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
 .karten button{text-align:left;padding:10px 12px;min-height:84px;display:flex;flex-direction:column;gap:4px;justify-content:flex-start;border-width:2px}
 .karten button b{font-size:15px;overflow-wrap:anywhere;hyphens:auto}
@@ -228,7 +228,7 @@ html.handy #fliste li{width:auto;margin:0}html.handy #fliste li.abs{max-width:no
     <div id="flaeche">
       <div id="hinweis" aria-live="polite"></div>
       <div id="buehne"><iframe id="vorschau" title="Vorschau der Tafel" allow="fullscreen 'none'"></iframe></div>
-      <div id="leer"><div><h1>InTafel</h1><p class="lclaim">Interaktive Tafelbilder für Smartboard und Beamer: Karten zum Aufdecken, Zuordnen und Abstimmen, Timer, Medien, Mathe und Lesehilfen. Gespeichert wird alles in einer einzigen HTML-Datei.</p><p class="lneu"><b>Neu hier?</b> <button type="button" class="llink" id="lBeispiel">Beispieltafel ausprobieren</button><span aria-hidden="true">·</span><button id="lHowto" type="button" class="llink">So funktioniert InTafel</button></p><p class="lhandy">Auf dem Handy kannst du Tafeln ansehen und präsentieren. Zum Bauen nimm ein Tablet oder einen Computer.</p><p class="hinweis" id="lWarn" hidden style="color:var(--warn)">Die geöffnete Tafel wird dabei ersetzt. Speichere sie vorher, wenn du sie behalten willst.</p><div class="lspalten"><section class="lsp"><h2>Neu beginnen</h2><div id="vorlagen"></div></section><section class="lsp"><h2>Weiterarbeiten</h2><button id="lOeffnen" type="button" class="lablage"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a1 1 0 0 1 1-1h5l2 2h9a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/></svg><b>Datei öffnen</b><small>oder hierher ziehen</small><span class="lformate"><span><b>InTafel</b> .html</span><span><b>PowerPoint</b> .pptx</span><span><b>LibreOffice</b> .odp</span><span><b>PDF</b></span></span><small>Präsentationen und PDFs werden dabei in eine Tafel umgewandelt.</small></button></section></div><ul class="lvertrauen"><li><b>Kein Konto</b> nötig</li><li><b>Läuft im Browser</b>, nichts zu installieren</li><li><b>Deine Tafel bleibt</b> auf deinem Gerät</li></ul><p class="lver"><span id="bkVer"></span><span aria-hidden="true"> · </span><a href="https://intafel.de/datenschutz.html" target="_blank" rel="noopener">Datenschutz</a></p><div class="reihe" style="justify-content:center;margin-top:10px"><button id="lZu" hidden>Abbrechen</button></div></div></div>
+      <div id="leer"><div><h1>InTafel</h1><p class="lclaim">Interaktive Tafelbilder für Smartboard und Beamer: Karten zum Aufdecken, Zuordnen und Abstimmen, Timer, Medien, Mathe und Lesehilfen. Gespeichert wird alles in einer einzigen HTML-Datei.</p><p class="lneu"><b>Neu hier?</b> <button type="button" class="llink" id="lBeispiel">Beispieltafel ausprobieren</button><span aria-hidden="true">·</span><button id="lHowto" type="button" class="llink">So funktioniert InTafel</button></p><p class="lhandy">Auf dem Handy kannst du Tafeln ansehen und präsentieren. Zum Bauen nimm ein Tablet oder einen Computer.</p><p class="hinweis" id="lWarn" hidden style="color:var(--warn)">Die geöffnete Tafel wird dabei ersetzt. Speichere sie vorher, wenn du sie behalten willst.</p><div class="lspalten"><section class="lsp"><h2>Neu beginnen</h2><div id="vorlagen"></div></section><section class="lsp"><h2>Weiterarbeiten</h2><button id="lOeffnen" type="button" class="lablage"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a1 1 0 0 1 1-1h5l2 2h9a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/></svg><b>Datei öffnen</b><small>oder hierher ziehen</small><span class="lformate"><span><b>InTafel</b> .html</span><span><b>PowerPoint</b> .pptx</span><span><b>LibreOffice</b> .odp</span><span><b>PDF</b></span></span><small>Präsentationen und PDFs werden dabei in eine Tafel umgewandelt.</small></button></section></div><ul class="lvertrauen"><li><b>Kein Konto</b> nötig</li><li><b>Läuft im Browser</b>, nichts zu installieren</li><li><b>Deine Tafel bleibt</b> auf deinem Gerät</li></ul><p class="lver"><span id="bkVer"></span><span aria-hidden="true"> · </span><a href="https://intafel.de/datenschutz.html" id="lDatenschutz">Datenschutz</a></p><div class="reihe" style="justify-content:center;margin-top:10px"><button id="lZu" hidden>Abbrechen</button></div></div></div>
     </div>
   </section>
   <div class="spl" id="splR" role="separator" aria-orientation="vertical" aria-label="Breite der Einstellungsleiste" tabindex="0" title="Ziehen: Breite ändern. Ganz nach rechts ziehen: ausblenden."></div>
@@ -327,9 +327,42 @@ html.handy #fliste li{width:auto;margin:0}html.handy #fliste li.abs{max-width:no
   <h3>11. Auf dem Handy</h3>
   <p>Auf kleinen Bildschirmen zeigt InTafel die Folien untereinander und kann sie präsentieren. Bearbeiten geht am Computer oder Tablet.</p>
   <h3>12. Datenschutz</h3>
-  <p>InTafel läuft komplett in deinem Browser: kein Konto, kein Tracking, deine Tafeln werden nicht hochgeladen. YouTube-Videos laden erst, wenn du auf „Video abspielen“ klickst. Alles Weitere steht im <a href="https://intafel.de/datenschutz.html" target="_blank" rel="noopener">Datenschutzhinweis</a>.</p>
+  <p>InTafel läuft komplett in deinem Browser: kein Konto, kein Tracking, deine Tafeln werden nicht hochgeladen. YouTube-Videos laden erst, wenn du auf „Video abspielen“ klickst. Alles Weitere steht im <a href="https://intafel.de/datenschutz.html" id="hDatenschutz">Datenschutzhinweis</a>.</p>
   </div>
   <div class="reihe" style="justify-content:flex-end;margin-top:12px"><button data-zu class="voll">Schließen</button></div>
+</div></div>
+
+<div class="dlg" id="dDatenschutz" role="dialog" aria-label="Datenschutz"><div style="width:min(720px,100%)">
+  <h2>Datenschutz</h2>
+  <div class="howto dsinhalt">
+<p class="stand">Stand: 7. Dezember 2026</p>
+
+<div class="kurz"><p><b>Kurz gesagt:</b> InTafel läuft vollständig in deinem Browser. InTafel selbst hat kein Konto, keine Anmeldung, keine Werbung, kein Tracking und keine Analyse-Werkzeuge. Was der Anbieter des Webspeichers (GitHub) beim Aufruf protokolliert, steht in Abschnitt 2. Deine Tafeln, Bilder, Präsentationen und PDFs werden nicht hochgeladen, sondern nur in deinem Browser verarbeitet und als Datei auf deinem Gerät gespeichert.</p></div>
+
+<h3>1. Verantwortlicher</h3>
+<address>Frederic Meyer<br>E-Mail: <span id="dsMail"><button type="button" id="dsMailZeigen" class="klein">E-Mail-Adresse anzeigen</button><noscript>frederic.meyer+intafel (at) posteo (punkt) de</noscript></span></address>
+
+<h3>2. Hosting durch GitHub Pages</h3>
+<p>intafel.de wird über GitHub Pages bereitgestellt. Anbieter ist GitHub, Inc., 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, USA, sowie GitHub B.V., Prins Bernhardplein 200, 1097 JB Amsterdam, Niederlande. Beim Aufruf der Seite wird laut GitHub deine IP-Adresse aus Sicherheitsgründen protokolliert und gespeichert. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; das berechtigte Interesse liegt in der sicheren und zuverlässigen Bereitstellung der Website.</p>
+<p>GitHub verarbeitet Daten auch in den USA. GitHub ist nach dem EU-U.S. Data Privacy Framework zertifiziert und nutzt zusätzlich die Standardvertragsklauseln der EU-Kommission. Mehr dazu in der <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement">Datenschutzerklärung von GitHub</a>.</p>
+
+<h3>3. Speicherung im Browser</h3>
+<p>InTafel speichert im Speicher deines Browsers (localStorage) einen Entwurf der gerade geöffneten Tafel sowie Einstellungen, zum Beispiel ob die Formatleiste ein- oder ausgeblendet ist. So geht deine Arbeit nicht verloren, wenn du das Fenster versehentlich schließt. Diese Daten verlassen dein Gerät nicht. Die Speicherung ist für den von dir gewünschten Dienst unbedingt erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG). Du kannst sie jederzeit in den Einstellungen deines Browsers löschen; wenn du in InTafel eine Tafel schließt, wird der Entwurf ebenfalls gelöscht.</p>
+
+<h3>4. YouTube-Videos</h3>
+<p>Enthält eine Tafel ein YouTube-Video, wird zunächst nichts von YouTube geladen, auch kein Vorschaubild. Erst wenn du auf „Video abspielen“ klickst, wird das Video über youtube-nocookie.com eingebunden; damit es an festgelegten Stellen anhalten kann, lädt InTafel dabei auch die Player-Steuerung von youtube.com. Dabei wird deine IP-Adresse an Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland, übermittelt; eine Verarbeitung in den USA ist möglich. Bei gespeicherten Tafeln, die als Datei geöffnet werden, läuft das Video über die Hilfsseite intafel.de/yt.html. Rechtsgrundlage ist deine Einwilligung durch den Klick (Art. 6 Abs. 1 lit. a DSGVO). Mehr dazu in der <a href="https://policies.google.com/privacy">Datenschutzerklärung von Google</a>.</p>
+
+<h3>5. PDFs öffnen</h3>
+<p>Zum Öffnen von PDFs lädt InTafel die Bibliothek pdf.js. Auf intafel.de kommt sie vom eigenen Server. Nur wenn das nicht klappt, zum Beispiel in einer Vorschau außerhalb von intafel.de, wird sie vom Dienst jsDelivr (cdn.jsdelivr.net) geladen; dabei wird deine IP-Adresse an jsDelivr übermittelt. Die PDF-Datei selbst wird in keinem Fall hochgeladen.</p>
+
+<h3>6. Schriften</h3>
+<p>Alle Schriften sind in InTafel eingebettet. Es werden keine Schriften von Google Fonts oder anderen Diensten nachgeladen.</p>
+
+<h3>7. Deine Rechte</h3>
+<p>Du hast das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch gegen Verarbeitungen auf Grundlage berechtigter Interessen (Art. 21). Eine Einwilligung kannst du jederzeit für die Zukunft widerrufen (Art. 7 Abs. 3). Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren (Art. 77 DSGVO).</p>
+<p>InTafel selbst speichert keine personenbezogenen Daten auf einem Server. Zu den Server-Protokollen von GitHub Pages kann ich nur auf GitHub verweisen.</p>
+  </div>
+  <div class="reihe" style="justify-content:space-between;align-items:center;margin-top:12px"><a href="https://intafel.de/datenschutz.html" target="_blank" rel="noopener" style="font-size:13px;color:var(--grau)">Als eigene Seite öffnen</a><button data-zu class="voll">Schließen</button></div>
 </div></div>
 
 <div class="dlg" id="dSchliessen" role="dialog" aria-label="Tafel schließen"><div style="width:min(520px,100%)">
@@ -5527,6 +5560,7 @@ function dateiMenue(){const c=$('#ctx');if(!c.hidden&&c._datei){ctxSchliessen();
  ctxZu=e=>{if(!c.contains(e.target)&&!$('#bDatei').contains(e.target))ctxSchliessen()};setTimeout(()=>document.addEventListener('pointerdown',ctxZu,true),0)}
 const BK_VERSION='1.2.7';{const v=$('#bkVer');if(v)v.textContent='Version '+BK_VERSION}
 $('#lHowto').onclick=()=>{$('#dHowto').classList.add('auf');$('#dHowto [data-zu]').focus({preventScroll:true});$('#dHowto>div').scrollTop=0};
+{const dsAuf=e=>{if(e){if(e.ctrlKey||e.metaKey||e.shiftKey||e.button===1)return;e.preventDefault()}const h=$('#dHowto');if(h)h.classList.remove('auf');$('#dDatenschutz').classList.add('auf');$('#dDatenschutz [data-zu]').focus({preventScroll:true});$('#dDatenschutz>div').scrollTop=0};$('#lDatenschutz').onclick=dsAuf;$('#hDatenschutz').onclick=dsAuf;$('#dsMailZeigen').onclick=()=>{const t=['de','posteo'],u=['intafel','meyer','frederic'],a=u[2]+'.'+u[1]+'+'+u[0]+String.fromCharCode(64)+t[1]+'.'+t[0];const l=mk('a','',a);l.href='mailto:'+a;const m=$('#dsMail');m.innerHTML='';m.append(l)}}
 $('#bDatei').onclick=dateiMenue;
 function schliessenFragen(){if(!M)return;inlineEnde();if(!geaendert()){tafelSchliessen();return}$('#dSchliessen').classList.add('auf');$('#zuAbbr').focus()}
 function tafelSchliessen(){inlineEnde(true);lkZug=false;$('#dSchliessen').classList.remove('auf');M=null;undo=[];redo=[];burst=null;cur=0;selId=null;try{localStorage.removeItem('bk-entwurf');localStorage.removeItem('bk-gesp')}catch(e){}gespH='';
