@@ -1293,7 +1293,7 @@ function untermenue(c,b,lk){let u=c.querySelector('.sub');if(u&&u._von===b)retur
  c.append(u);const cr=c.getBoundingClientRect(),br=b.getBoundingClientRect();let l=cr.width-4;if(cr.right+u.offsetWidth>innerWidth-4)l=-u.offsetWidth+4;u.style.left=l+'px';u.style.top=Math.min(br.top-cr.top-6,innerHeight-cr.top-u.offsetHeight-8)+'px'}
 function elemCtx(x,y){const c=$('#ctx');ctxSchliessen();const em=mEl(selId),vk=verknuepfbar(em),lk=tfVon(em);
  [['ausschn','Ausschneiden',()=>kopieren(true),'','Strg+X'],['kopie','Kopieren',()=>kopieren(false),'','Strg+C'],['einf','Einfügen',clipHolen()?()=>clipEinfuegen():null,'','Strg+V']].forEach(p=>ablageZeile(c,p).onmouseenter=()=>{const u=c.querySelector('.sub');if(u)u.remove()});c.append(mk('hr'));
- [['dup','Duplizieren',duplizieren,'','Strg+D'],...(vk?[['link','Verknüpfen','SUB']]:[]),['oben','Nach vorne holen',()=>ebene('vorne')],['unten','Nach hinten',()=>ebene('hinten')],null,['weg','Löschen',loeschen,'warn']].forEach(p=>{if(!p){c.append(mk('hr'));return}const b=mk('button',p[3]||'');b.type='button';b.setAttribute('role','menuitem');b.innerHTML=IC[p[0]]+'<span></span>';b.lastChild.textContent=p[1];if(p[4]){const k=mk('span','pfeilr',p[4]);k.style.fontSize='12px';b.append(k)}if(p[2]==='SUB'){b.append(mk('span','pfeilr','›'));b.setAttribute('aria-haspopup','true');const zeig=()=>untermenue(c,b,lk);b.onmouseenter=zeig;b.onclick=zeig;b.onkeydown=e=>{if(e.key==='ArrowRight'){e.preventDefault();e.stopPropagation();zeig();const f=c.querySelector('.sub button');if(f)f.focus()}}}else{b.onclick=()=>{ctxSchliessen();p[2]()};b.onmouseenter=()=>{const u=c.querySelector('.sub');if(u)u.remove()}}c.append(b)});
+ [['dup','Duplizieren',duplizieren,'','Strg+D'],...(vk?[['link','Verknüpfen','SUB']]:[]),['oben','Nach vorne holen',()=>ebene('vorne')],['unten','Nach hinten',()=>ebene('hinten')],...(drehbar(em)?[['dreh90','90° drehen',()=>{if(inlineId)inlineEnde();vorAenderung();formDreh(selId,((+(em.dataset.dreh||0))+90)%360,null);markiere();pruefe();panel()}]]:[]),null,['weg','Löschen',loeschen,'warn']].forEach(p=>{if(!p){c.append(mk('hr'));return}const b=mk('button',p[3]||'');b.type='button';b.setAttribute('role','menuitem');b.innerHTML=IC[p[0]]+'<span></span>';b.lastChild.textContent=p[1];if(p[4]){const k=mk('span','pfeilr',p[4]);k.style.fontSize='12px';b.append(k)}if(p[2]==='SUB'){b.append(mk('span','pfeilr','›'));b.setAttribute('aria-haspopup','true');const zeig=()=>untermenue(c,b,lk);b.onmouseenter=zeig;b.onclick=zeig;b.onkeydown=e=>{if(e.key==='ArrowRight'){e.preventDefault();e.stopPropagation();zeig();const f=c.querySelector('.sub button');if(f)f.focus()}}}else{b.onclick=()=>{ctxSchliessen();p[2]()};b.onmouseenter=()=>{const u=c.querySelector('.sub');if(u)u.remove()}}c.append(b)});
  c.hidden=false;const w=c.offsetWidth,h=c.offsetHeight;c.style.left=Math.max(4,Math.min(x,innerWidth-w-4))+'px';c.style.top=Math.max(4,Math.min(y,innerHeight-h-4))+'px';c.querySelector('button:not(:disabled)').focus();
  ctxZu=e=>{if(!c.contains(e.target))ctxSchliessen()};setTimeout(()=>document.addEventListener('pointerdown',ctxZu,true),0)}
 
@@ -1320,6 +1320,9 @@ const FARBEN=[['#404040','dunkel'],['#9bafb5','Graublau'],['#a55f16','Orange'],[
 const STRICH_ART={pfeil:'ende',doppel:'beide',linie:'keine'};
 const FORM_DREHBAR=['pfeil','doppel','rahmen','kreis','blase','denk','symbol','klammer','massstab'];
 const istStrich=m=>!!m&&m.matches&&m.matches('.form[data-form=strich]');
+/* Drehen auch für ruhende Elemente (nicht für Elemente, in denen gezogen oder gezeichnet wird) */
+const DREH_EL='.titel,.kasten,.gross,.mitte,.bildslot,.deck,.flip,.quiz,.zkarte,.tab2,.qr,.vid',DREH_NICHT='[data-punkte],[data-vn],[data-raster],[data-symbol],[data-auswahl],[data-sortier],[data-aussagen],[data-rueckblick]';
+const drehbar=m=>!!m&&m.nodeType===1&&!!m.matches&&(m.matches('.form')?FORM_DREHBAR.includes(m.dataset.form):m.matches(DREH_EL)&&!m.matches(DREH_NICHT)&&!!m.parentElement&&m.parentElement.matches('.slide,section'));
 function strichSvg(o){const [x1,y1,x2,y2]=o.p,d=+o.dicke||6,L=Math.max(d*3.2,16),B=Math.max(d*1.9,9),ang=Math.atan2(y2-y1,x2-x1),cs=Math.cos(ang),sn=Math.sin(ang);
  const kE=o.kopf==='ende'||o.kopf==='beide',kS=o.kopf==='start'||o.kopf==='beide',offen=o.spitze==='offen';let a=[x1,y1],b=[x2,y2];
  if(!offen){if(kE)b=[x2-cs*L*0.7,y2-sn*L*0.7];if(kS)a=[x1+cs*L*0.7,y1+sn*L*0.7]}
@@ -1344,17 +1347,22 @@ function verbAkt(){const s=sec(),fs=fSec();if(!s||!fs||!fDoc())return;
   const a=A?rand(A,ra,rz):[P[0],P[1]],z=Z?rand(Z,rz,ra):[P[2],P[3]],N=[a[0],a[1],z[0],z[1]].map(v=>Math.round(v));
   if(N.some((v,i)=>Math.abs(v-P[i])>0.6))strichSetzeAbs(m.dataset.bk,N)})}
 /* Drehen */
-function formDreh(id,dd,ss){const m=mEl(id);if(!m)return;if(ss==null)ss=m.dataset.spiegel==='1';const ziel=m.querySelector(':scope > svg')&&m.querySelector('.ftext')?'svg':'el';
+function formDreh(id,dd,ss){const m=mEl(id);if(!m)return;if(ss==null)ss=m.dataset.spiegel==='1';
+ if(!m.matches('.form')){const bild=istBild(m);dd=((Math.round(dd)%360)+360)%360;if(!bild)ss=false;
+  beide(id,e=>{if(dd)e.dataset.dreh=dd;else delete e.dataset.dreh;if(ss)e.dataset.spiegel='1';else delete e.dataset.spiegel;e.style.transform=dd?`rotate(${dd}deg)`:'';
+   if(bild){const w=e.querySelector(':scope > .bwrap');if(w)w.style.transform=ss?'scaleX(-1)':''}});return}const ziel=m.querySelector(':scope > svg')&&m.querySelector('.ftext')?'svg':'el';
  beide(id,e=>{e.dataset.dreh=dd;e.dataset.spiegel=ss?'1':'0';const t=ziel==='svg'?e.querySelector(':scope > svg'):e;e.style.transform=ziel==='svg'?(dd?`rotate(${dd}deg)`:''):[dd?`rotate(${dd}deg)`:'',ss?'scaleX(-1)':''].join(' ').trim();if(ziel==='svg'&&t)t.style.transform=ss?'scaleX(-1)':''})}
 /* Griffe beim Bearbeiten: Endpunkte und Drehgriff */
 function formGriffe(){const d=fDoc();if(!d||!d.getElementById('stage'))return;$$('.bk-ende,.bk-dreh',d).forEach(x=>x.remove());const el=fEl(selId),m=mEl(selId);
- if(!el||!m||modus!=='edit'||!m.matches||!m.matches('.form')||el.isContentEditable)return;const st=d.getElementById('stage');
+ if(!el||!m||modus!=='edit'||!m.matches||!drehbar(m)&&!istStrich(m)||el.isContentEditable)return;const st=d.getElementById('stage');
  if(istStrich(m)){const g=d.querySelector('.bk-griff');if(g)g.remove();const P=strichAbs(m);[0,1].forEach(i=>{const h=d.createElement('div');h.className='bk-ende';h.dataset.i=i;h.title=i?'Ende ziehen (auf ein Element: andocken)':'Anfang ziehen (auf ein Element: andocken)';h.style.left=P[i*2]+'px';h.style.top=P[i*2+1]+'px';st.appendChild(h)});return}
- if(!FORM_DREHBAR.includes(m.dataset.form))return;const r=rechteck(el),dd=(+(m.dataset.dreh||0))*Math.PI/180,cx=r.x+r.w/2,cy=r.y+r.h/2,hh=(parseFloat(el.style.height)||el.offsetHeight)/2+40;
+ if(!drehbar(m))return;const r=rechteck(el),dd=(+(m.dataset.dreh||0))*Math.PI/180,cx=r.x+r.w/2,cy=r.y+r.h/2;let hh=(parseFloat(el.style.height)||el.offsetHeight)/2+40;
+ {const y0=cy-Math.cos(dd)*hh,x0=cx+Math.sin(dd)*hh;if(y0<16||y0>bh()-16||x0<16||x0>bw()-16)hh=-hh}
  const h=d.createElement('div');h.className='bk-dreh';h.title='Drehen (mit Umschalttaste in 15°-Schritten)';h.style.left=(cx+Math.sin(dd)*hh)+'px';h.style.top=(cy-Math.cos(dd)*hh)+'px';st.appendChild(h)}
-function formZugStart(e,h){vorAenderung();const m=mEl(selId);if(h.classList.contains('bk-ende'))return{art:'ende',i:+h.dataset.i,P:strichAbs(m)};const r=rechteck(fEl(selId));return{art:'dreh',cx:r.x+r.w/2,cy:r.y+r.h/2}}
+function formZugStart(e,h){vorAenderung();const m=mEl(selId);if(h.classList.contains('bk-ende'))return{art:'ende',i:+h.dataset.i,P:strichAbs(m)};const r=rechteck(fEl(selId)),cx=r.x+r.w/2,cy=r.y+r.h/2,d=fDoc(),sr=d.getElementById('stage').getBoundingClientRect(),k=skala(),x=(e.clientX-sr.left)/k,y=(e.clientY-sr.top)/k;
+ return{art:'dreh',cx,cy,off:(+(m.dataset.dreh||0))-(Math.atan2(y-cy,x-cx)*180/Math.PI+90)}}
 function formZugBewegen(z,e,d){const sr=d.getElementById('stage').getBoundingClientRect(),k=skala();let x=(e.clientX-sr.left)/k,y=(e.clientY-sr.top)/k;
- if(z.art==='dreh'){let a=Math.atan2(y-z.cy,x-z.cx)*180/Math.PI+90;a=((a%360)+360)%360;a=e.shiftKey?Math.round(a/15)*15%360:Math.round(a)%360;formDreh(selId,a,null);formGriffe();markiere();return}
+ if(z.art==='dreh'){let a=Math.atan2(y-z.cy,x-z.cx)*180/Math.PI+90+(z.off||0);a=((a%360)+360)%360;a=e.shiftKey?Math.round(a/15)*15%360:Math.round(a)%360;formDreh(selId,a,null);formGriffe();markiere();return}
  const P=z.P.slice(),o=z.i?[P[0],P[1]]:[P[2],P[3]];if(e.shiftKey){const dx=x-o[0],dy=y-o[1],len=Math.hypot(dx,dy),an=Math.round(Math.atan2(dy,dx)/(Math.PI/12))*(Math.PI/12);x=o[0]+Math.cos(an)*len;y=o[1]+Math.sin(an)*len}
  const fe=fEl(selId);fe.style.pointerEvents='none';const t=d.elementFromPoint(e.clientX,e.clientY);fe.style.pointerEvents='';let ziel=t&&waehlbar(t,fSec());if(ziel&&ziel.parentElement!==fSec())ziel=[...fSec().children].find(c=>c.contains(ziel))||null;
  if(ziel&&(ziel===fe||istStrich(ziel)||!ziel.dataset.bk))ziel=null;$$('.bk-andock',d).forEach(x=>x.classList.remove('bk-andock'));if(ziel)ziel.classList.add('bk-andock');z.ziel=ziel;
@@ -4412,7 +4420,11 @@ function panelElement(p,m){const f=fEl(selId);{const lk=tfVon(m);if(lk){const h=
  if(f&&absolut(f)&&istStrich(m)){const b=abschnittT('Position','Ziehen verschiebt die ganze Linie. Die runden Griffe setzen Anfang und Ende.');b.id='posBox';const g=posGitter();g.lastElementChild.remove();b.append(g,zeileT('Ebene',[knopf('nach vorne',()=>ebene('vorne')),knopf('nach hinten',()=>ebene('hinten'))]));p.append(b);aufdeckPanel(p,m);return}
  if(f&&absolut(f)&&m.matches('.tmr,.stop,.aud')){const b=abschnittT('Position','Auf der Tafel ziehen verschiebt. Die Größe stellst du über die Schriftgröße ein.');b.id='posBox';const g=posGitter();g.lastElementChild.remove();b.append(g,zeileT('Ebene',[knopf('nach vorne',()=>ebene('vorne')),knopf('nach hinten',()=>ebene('hinten'))]));p.append(b);aufdeckPanel(p,m);return}
  if(f&&absolut(f)&&m.matches('.vid'))queueMicrotask(()=>{const pb=$('#posBox');if(pb)pb.append(zeileT('',[knopf('Größe zurücksetzen',()=>{vorAenderung();setzeStil(selId,{left:'60px',top:'20px',width:'1800px',height:'1040px'});neuBauen()})]))});
- if(f&&absolut(f)){const b=abschnittT('Position und Größe','Auf der Tafel ziehen verschiebt, das blaue Quadrat unten rechts ändert die Größe. Pfeiltasten: in 10er-Schritten, mit Umschalttaste in 1er-Schritten.');b.id='posBox';b.append(posGitter());
+ if(f&&absolut(f)){const b=abschnittT('Position und Größe','Auf der Tafel ziehen verschiebt, das blaue Quadrat unten rechts ändert die Größe. Pfeiltasten: in 10er-Schritten, mit Umschalttaste in 1er-Schritten.'+(drehbar(m)&&!m.matches('.form')?' Der runde Griff über dem Element dreht es.':''));b.id='posBox';b.append(posGitter());
+  if(drehbar(m)&&!m.matches('.form')){const dg=+(m.dataset.dreh||0),sp=m.dataset.spiegel==='1',tr=(dd,ss)=>{if(inlineId)inlineEnde();vorAenderung();formDreh(selId,dd,ss);markiere();pruefe();panel()};
+   const zd=zeileT('Drehen',[knopf('↺ 15°',()=>tr((dg-15+360)%360,sp),'klein'),wert(dg+'°'),knopf('↻ 15°',()=>tr((dg+15)%360,sp),'klein'),knopf('0°',()=>tr(0,sp),'klein')],'1fr 0.8fr 1fr 0.8fr');
+   info(zd.querySelector('.lab'),'Dreht das Element um seine Mitte. Auf der Tafel geht es auch mit dem runden Griff über dem Element, mit Umschalttaste in 15°-Schritten. Rechtsklick › „90° drehen“ dreht in Vierteln, z. B. hochkant fotografierte Bilder. 0° stellt es wieder gerade.');b.append(zd);
+   if(istBild(m)){const zs=zeileT('Spiegeln',[(x=>{if(sp)x.classList.add('voll');x.setAttribute('aria-pressed',sp?'true':'false');return x})(knopf('waagrecht spiegeln',()=>tr(dg,!sp),'klein'))],'minmax(0,1fr)');info(zs.querySelector('.lab'),'Spiegelt nur das Bild (links und rechts tauschen). Nochmal antippen hebt es auf.');b.append(zs)}}
   p.append(b)}
  aufdeckPanel(p,m)}
 /* ---------- Text: Format, Lücken, Punkte nacheinander, senkrecht ausrichten ---------- */
@@ -4433,12 +4445,14 @@ const punkte=m=>m.matches('.tab2')?[...m.querySelectorAll('tr')].filter(r=>!r.qu
 function punkteSchritte(m,an){const it=punkte(m);if(!it.length)return;vorAenderung();
  if(an){const base=Math.max(0,...[...sec().querySelectorAll('[data-schritt]')].filter(e=>!it.includes(e)).map(e=>+e.dataset.schritt||0));it.forEach((x,i)=>x.dataset.schritt=base+1+i)}
  else it.forEach(x=>delete x.dataset.schritt);neuBauen()}
-function posGitter(){const f=fEl(selId),g=mk('div');g.id='posGitter';const r=rechteck(f),ein={};
+/* gedrehte Elemente: Felder zeigen die ungedrehten Werte, nicht den umgebenden Kasten */
+function posR(f){return /rotate/.test(f.style.transform||'')?{x:f.offsetLeft,y:f.offsetTop,w:f.offsetWidth,h:f.offsetHeight}:rechteck(f)}
+function posGitter(){const f=fEl(selId),g=mk('div');g.id='posGitter';const r=posR(f),ein={};
  [['x','links',r.x],['y','oben',r.y],['w','Breite',r.w],['h','Höhe',r.h]].forEach(([k,t,v])=>{const i=mk('input');i.type='number';i.step=10;i.value=v;i.dataset.k=k;i.title=t;i.setAttribute('aria-label',t);i.className='zahlfeld';
   i.onchange=()=>{const n=Math.round(+i.value);if(!isFinite(n))return;vorAenderung();normal(selId);const map={x:'left',y:'top',w:'width',h:'height'};setzeStil(selId,{[map[k]]:n+'px'});markiere();pruefe()};ein[k]=i});
  const kl=t=>{const s=mk('span','wert',t);s.style.justifyContent='flex-end';s.style.color='var(--grau)';s.style.fontSize='12px';return s};
  g.append(zeileT('Position',[kl('links'),ein.x,kl('oben'),ein.y],'44px 1fr 42px 1fr'),zeileT('Größe',[kl('Breite'),ein.w,kl('Höhe'),ein.h],'44px 1fr 42px 1fr'));return g}
-function posFelder(){const g=$('#posGitter'),f=fEl(selId);if(!g||!f)return;const r=rechteck(f);$$('input',g).forEach(i=>{if(document.activeElement!==i)i.value=r[i.dataset.k]})}
+function posFelder(){const g=$('#posGitter'),f=fEl(selId);if(!g||!f)return;const r=posR(f);$$('input',g).forEach(i=>{if(document.activeElement!==i)i.value=r[i.dataset.k]})}
 function textTeile(el){const out=[];const lab=n=>{const t=[];let e=n;while(e&&e!==el.parentElement){const c=e.classList;
   if(c.contains('en'))t.push('Untertitel');else if(c.contains('zu'))t.push('Deckblatt');else if(c.contains('auf')&&e!==el)t.push('Inhalt');else if(c.contains('antw'))t.push('Antwort');else if(c.contains('tipp'))t.push('Hinweis');else if(c.contains('fr'))t.push('Frage');else if(c.contains('lo'))t.push('Lösung');else if(c.contains('nr'))t.push('Nummer');else if(c.contains('leg'))t.push('Legende');else if(c.contains('box'))t.push('Häkchen');else if(/\bmk[1-4]\b/.test(e.className))t.push('markiert');else if(e.matches('th'))t.push('Kopfzelle');else if(c.contains('v'))t.push('Vorderseite');else if(c.contains('r'))t.push('Rückseite');else if(e.matches('b,strong'))t.push('fett');else if(e.matches('u'))t.push('unterstrichen');else if(e.matches('small'))t.push('klein');else if(e.matches('i,em'))t.push('kursiv');e=e.parentElement}
   return t.length?'Text ('+[...new Set(t)].reverse().join(', ')+')':'Text'};
@@ -4570,6 +4584,7 @@ $('#fliste').onclick=e=>{if(fzKlickWeg)return;if(e.target.closest('li.neu')){neu
 $('#fliste').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest('li.neu')){e.preventDefault();neueFolieDialog(M.slides.length)}});
 /* Rechtsklickmenü der Folien */
 const IC={
+ dreh90:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 3v5h-5"/></svg>',
  absneu:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18" stroke-width="3"/><path d="M4 11h9M4 16h9"/><path d="M18 12v8M14 16h8"/></svg>',
  absweg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18" stroke-width="3"/><path d="M4 11h16M4 16h16"/><path d="M14 19l6-6" stroke-width="1.5"/></svg>',
  absauf:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>',
