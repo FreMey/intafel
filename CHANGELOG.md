@@ -2,6 +2,15 @@
 
 Jede Freigabe bekommt eine Versionsnummer. Sie steht in InTafel auf dem Startbildschirm und unten im Datei-Menü.
 
+## v1.3 (8. Dezember 2026)
+
+- Ordnen hat jetzt drei Arten: Wertequadrat, Achsenkreuz und Positionslinie. Das Achsenkreuz ist eine neutrale Fläche ohne Farben mit zwei gleichwertigen Achsen, zum Beispiel für den politischen Kompass. Die Positionslinie hat nur eine Achse zwischen zwei Polen, Karten an fast gleicher Stelle rücken übereinander. Rechts im Menü lässt sich die Art unter „Art“ umstellen.
+- Klassenpunkte: Aus Strichlisten der Tafel berechnet InTafel, wo die Klasse im Durchschnitt steht. Für jede Antwort legst du fest, zu welcher Seite sie zeigt. Beliebig viele Punkte (z. B. vorher und nachher), jeder mit eigenem Knopf, Form und Farbe. Ein Pfeil zeigt die Veränderung (abschaltbar). Die Knopfleiste lässt sich auf der Folie verschieben.
+- Drehen: Bilder, Texte, Kästen, Karten, Tabellen, QR-Codes und Videos lassen sich mit dem Drehgriff oder unter „Position“ drehen, im Rechtsklickmenü auch um 90°. Bilder lassen sich zusätzlich spiegeln.
+- Bilder zuschneiden (Knopf in der Formatleiste): Ränder abschneiden, Form abgerundet oder Kreis, oder mit dem Pfad-Werkzeug eine freie Form zeichnen. Zoom und Ausschnitt bleiben wie bisher.
+- Folienübergang „Morphen“: Gleiche Elemente auf zwei Folien gleiten von ihrer alten an die neue Stelle, mit Größe, Drehung und Zuschnitt. Erkannt werden duplizierte Folien und Elemente mit gleichem Text oder Bild. Übergang pro Folie im Rechtsklickmenü der Folienleiste, Dauer in Sekunden in den Tafeleinstellungen.
+- Datenschutzhinweis öffnet sich als Fenster wie das HowTo, ohne zweite Seite.
+
 ## v1.2.7 (7. Dezember 2026)
 
 - Neues Startfenster: links „Neu beginnen“ mit den Vorlagen, rechts „Weiterarbeiten“ mit einer Fläche zum Öffnen oder Hineinziehen von Tafeln, PowerPoint, LibreOffice und PDF. Oben „Neu hier?“ mit Beispieltafel und HowTo, unten kurz: kein Konto, läuft im Browser, deine Tafel bleibt auf deinem Gerät. Die Version steht jetzt klein ganz unten.
