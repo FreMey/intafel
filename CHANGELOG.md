@@ -2,6 +2,19 @@
 
 Jede Freigabe bekommt eine Versionsnummer. Sie steht in InTafel auf dem Startbildschirm und unten im Datei-Menü.
 
+## v1.4 (9. Dezember 2026)
+
+- Arbeitsblätter: Zu jeder Tafel gehört jetzt ein Arbeitsblatt in derselben Datei. Oben links neben „Datei“ schaltest du zwischen Tafel und Arbeitsblatt um. Auf dem Blatt steht alles untereinander, Elemente kommen über dieselbe Leiste wie bei der Tafel; was auf einem Arbeitsblatt nicht geht, ist ausgegraut und nennt beim Zeigen den Grund. Links liegen die Elemente der Tafel nach Folien sortiert und lassen sich ins Blatt ziehen oder mit „+ alle“ übernehmen.
+- Auf dem Arbeitsblatt: Texte mit Formatleiste, Lesehilfe und Silben direkt beim Bearbeiten, Schreibfelder, Lücken, Karten, Quiz, Tabellen, Bilder (auch zugeschnitten), Mindmaps und Mathe (Formeln, Funktionsgraphen mit Werten zum Antippen, Koordinatensysteme, Geometrie). Design und Schrift aus den Einstellungen gelten auch fürs Blatt. Die Beispieltafel hat ein passendes Arbeitsblatt.
+- „Datei › Arbeitsblatt für Geräte“ speichert das Blatt als eigene HTML-Datei für die Klasse: ohne Skripte, ohne Internet, für Laptop, Tablet und Smartboard. Eingaben werden nicht gespeichert. Im Browser gedruckt erscheint es ohne Lösungen.
+- „Datei › Arbeitsblatt drucken“ druckt das Blatt wahlweise ohne oder mit Lösungen.
+- Datei-Menü neu geordnet: Neu, Öffnen, Speichern; darunter „Weitergeben“ mit Tafel drucken, Arbeitsblatt drucken und Arbeitsblatt für Geräte, jeweils mit kurzer Erklärung.
+- „Tafeleinstellungen“ heißen jetzt „Einstellungen“.
+- Schmale Ansichtsleiste unter der Folie: links Notizen, rechts Auge (Verdecktes zeigen), Magnet (Einrasten) und Zoom. Oben rechts bleiben nur Bearbeiten/Ausprobieren, Präsentieren und Einklappen.
+- Textkästen der Tafel können rechts unter „Art“ ein Schreibfeld sein, in das im Unterricht geschrieben wird (nicht gespeichert).
+- „Formatierung entfernen“ steht jetzt im Rechtsklickmenü statt in der Formatleiste.
+- HowTo und Datenschutzhinweis um Arbeitsblätter ergänzt.
+
 ## v1.3 (8. Dezember 2026)
 
 - Ordnen hat jetzt drei Arten: Wertequadrat, Achsenkreuz und Positionslinie. Das Achsenkreuz ist eine neutrale Fläche ohne Farben mit zwei gleichwertigen Achsen, zum Beispiel für den politischen Kompass. Die Positionslinie hat nur eine Achse zwischen zwei Polen, Karten an fast gleicher Stelle rücken übereinander. Rechts im Menü lässt sich die Art unter „Art“ umstellen.
