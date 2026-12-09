@@ -2,6 +2,13 @@
 
 Jede Freigabe bekommt eine Versionsnummer. Sie steht in InTafel auf dem Startbildschirm und unten im Datei-Menü.
 
+## v1.4.1 (9. Dezember 2026)
+
+- Arbeitsblatt bearbeiten: Das Blatt hat einen Rahmen mit fester Höchstbreite und füllt auf großen Bildschirmen nicht mehr die ganze Mitte. Kopf mit Sprungmenü, „Alles zurücksetzen“ und die Leiste „nach oben“ sind schon beim Bearbeiten zu sehen (grau, weil sie nicht bearbeitet werden). Die Sprungknöpfe springen auch beim Bearbeiten.
+- Arbeitsblatt ausprobieren: Das Blatt bleibt an derselben Stelle und in derselben Breite. Linke und rechte Spalte sowie die Knöpfe der Leisten oben bleiben stehen und werden grau; ein Klick darauf führt zurück zum Bearbeiten. Beim Umschalten bleibt die Stelle im Blatt erhalten.
+- Im rechten Menü des Arbeitsblatts fehlt „Weitergeben“; das steht im Datei-Menü.
+- Die Elementleiste springt bei bestimmten Fensterbreiten nicht mehr zwischen „mit Text“ und „ohne Text“ hin und her.
+
 ## v1.4 (9. Dezember 2026)
 
 - Arbeitsblätter: Zu jeder Tafel gehört jetzt ein Arbeitsblatt in derselben Datei. Oben links neben „Datei“ schaltest du zwischen Tafel und Arbeitsblatt um. Auf dem Blatt steht alles untereinander, Elemente kommen über dieselbe Leiste wie bei der Tafel; was auf einem Arbeitsblatt nicht geht, ist ausgegraut und nennt beim Zeigen den Grund. Links liegen die Elemente der Tafel nach Folien sortiert und lassen sich ins Blatt ziehen oder mit „+ alle“ übernehmen.

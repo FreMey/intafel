@@ -264,6 +264,26 @@ html:not(.abtafel) #abSchalter,html:not(.abtafel) .ablabor{display:none!importan
 .abTa{width:100%;font:inherit;font-size:13px}
 
 #abView.test{padding:0;overflow:hidden}
+.abmodus #abView,.abmodus.abtest #abView,#abView.test{padding:18px;overflow:hidden}
+#abTestFrame,.abRahmen{max-width:900px;margin:0 auto;height:100%;box-sizing:border-box;border:1px solid #bbb;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.abRahmen{overflow:auto;background:var(--hg,#eee)}
+.abRahmen .abBlatt{max-width:none;margin:0;border:0;box-shadow:none;padding-bottom:0;min-height:100%;display:flex;flex-direction:column;font-size:18px}
+.abRahmen .abBkopf{padding:10px 16px}.abRahmen .abBt{font-size:1.3em}.abRahmen .abBi{font-size:.9em;margin-top:2px}
+.abRahmen .abBlock{margin:0 6px;padding:8px}.abRahmen .abDz{margin:0 6px}
+.abBnav{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.abBnav button{font:inherit;font-size:.8em;line-height:1.45;padding:4px 8px;border:2px solid var(--rahmen,#404040);background:#fff;color:#222;border-radius:0;min-height:0;height:auto;opacity:.55;cursor:pointer;text-align:left}
+.abBnav button:hover{opacity:.85}
+.abBende{margin:30px 16px 0;opacity:.45;cursor:pointer}
+.abBknopf{display:inline-block;font-weight:bold;padding:6px 14px;border:3px solid var(--rahmen,#404040);background:var(--blau,#9bafb5);color:var(--kopfink,#222)}
+.abBfuss{position:sticky;bottom:0;z-index:4;margin-top:auto;background:#fff;border-top:3px solid var(--rahmen,#404040);font-size:.85em;padding:8px 16px}
+.abBfussLuecke{flex:none;height:30px}
+.abBfuss button{font:inherit;font-weight:bold;color:#222;background:none;border:0;padding:0;min-height:0;height:auto;text-decoration:underline;cursor:pointer;opacity:.55}
+.abBfuss button:hover{opacity:.85}
+.abDecke{position:fixed;z-index:14;background:rgba(222,226,229,.6);-webkit-backdrop-filter:grayscale(1);backdrop-filter:grayscale(1);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.abDecke span{background:#333;color:#fff;font:600 13px/1.2 system-ui,sans-serif;padding:6px 10px;border-radius:4px;opacity:0;transition:opacity .15s;pointer-events:none;white-space:nowrap}
+.abDecke:hover span{opacity:1}
+.abDecke.abLeiste{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
+.abmodus.abtest #werkzeug>:not(.tog):not(#urBox):not(.trennl),.abmodus.abtest #fmtLeiste>*,.abmodus.abtest #abWz>*{opacity:.4;filter:grayscale(1)}
 
 .abaus{opacity:.42}.abaus:hover{opacity:.6}#ctx button.abaus{opacity:.45;cursor:not-allowed}.abmodus #wRasten{display:none!important}
 .abT.art-schreib{background:#fff;border:3px solid var(--rahmen,#404040);padding:8px 10px;color:#888;font-style:italic}
@@ -408,7 +428,7 @@ html.handy #abSchalter{display:none!important}
   <p><b>Datei › Speichern</b> (Strg+S) lädt die Tafel als HTML-Datei herunter. <b>Datei › Tafel drucken</b> erstellt ein PDF für Abwesende: alles aufgedeckt oder ohne Lösungen, 1, 2 oder 4 Folien pro Seite, auf Wunsch mit Notizen. Im Unterricht findest du das im LK-Menü unter <b>Drucken</b>, dort auch mit dem Stand aus der Stunde. Diese Datei öffnest du später wieder in InTafel zum Bearbeiten oder direkt im Browser für den Unterricht. Für eine zweite Klasse speicherst du eine eigenständige Kopie, dann bleiben die Eingaben getrennt.</p>
     <h3>10. Arbeitsblatt</h3>
   <p>Oben links neben <b>Datei</b> schaltest du zwischen Tafel und Arbeitsblatt um. Zu jeder Tafel gehört ein Arbeitsblatt, beides steckt in derselben Datei. Auf dem Arbeitsblatt steht alles untereinander. Elemente fügst du über dieselbe Leiste ein wie bei der Tafel; was auf einem Arbeitsblatt nicht geht, ist ausgegraut, und beim Zeigen darauf steht der Grund. Links liegen die Elemente der Tafel nach Folien sortiert: Ziehe sie ins Blatt oder übernimm mit <b>+ alle</b> eine ganze Folie. Übernommene Elemente sind Kopien, spätere Änderungen an der Tafel ändern das Arbeitsblatt nicht. Ein Textkasten wird rechts unter „Art“ zum Schreibfeld. Formeln, Funktionsgraphen, Koordinatensysteme und Geometrie gibt es auch auf dem Arbeitsblatt.</p>
-  <p>Mit <b>Ausprobieren</b> testest du das Blatt so, wie die Klasse es sieht. <b>Datei › Arbeitsblatt für Geräte</b> speichert es als eigene HTML-Datei für die Klasse. Sie braucht kein Internet und keine Skripte und läuft auf Laptop, Tablet und Smartboard. Eingaben werden darin nicht gespeichert. <b>Datei › Arbeitsblatt drucken</b> druckt das Blatt auf Papier oder als PDF, wahlweise ohne oder mit Lösungen.</p>
+  <p>Mit <b>Ausprobieren</b> testest du das Blatt so, wie die Klasse es sieht. Es bleibt dabei an seinem Platz, die Leisten und Seiten werden grau. Ein Klick darauf bringt dich zurück zum Bearbeiten. <b>Datei › Arbeitsblatt für Geräte</b> speichert es als eigene HTML-Datei für die Klasse. Sie braucht kein Internet und keine Skripte und läuft auf Laptop, Tablet und Smartboard. Eingaben werden darin nicht gespeichert. <b>Datei › Arbeitsblatt drucken</b> druckt das Blatt auf Papier oder als PDF, wahlweise ohne oder mit Lösungen.</p>
   <h3>11. Lesehilfe und Differenzierung</h3>
   <p>Bei Textelementen findest du rechts die <b>Lesehilfe</b>: Silben mit Bögen (wahlweise farbig), mehr Wort- und Buchstabenabstand und die Schrift OpenDyslexic. Unter <b>Differenzierung</b> bekommt ein Element zwei oder drei Fassungen (★, ★★, ★★★), die du im Unterricht per Sternen umschaltest. Im LK-Menü unter <b>Hilfen</b> gibt es das Lesefenster, die Stufe für die ganze Tafel, die Schriftgröße (ganze Tafel oder nur diese Folie) und einen Schalter für Untertitel. <b>Untertitel</b> (z. B. Übersetzungen) fügst du rechts bei Text und Karten hinzu; Lücken im Untertitel öffnen sich zusammen mit denen im Haupttext. Der Stundenverlauf kann Symbole zeigen und als „Zuerst / Dann“ erscheinen.</p>
   <h3>12. Auf dem Handy</h3>
@@ -1874,7 +1894,7 @@ const rechtsZu=()=>SP.rz||!M||modus==='test'||innerWidth<=820;
 function kopfVerteilen(w){DB.style.width='';MB.style.width='';MB.classList.remove('gewandert');if(DB.parentElement!==$('#kopfL'))$('#kopfL').append(DB);if(MB.parentElement!==$('#kopfR'))$('#kopfR').append(MB);$('#kopfR').hidden=!M;requestAnimationFrame(modusPassen)}
 function modusPassen(){const zu=()=>MB.scrollWidth>MB.clientWidth+1||(MB.parentElement&&MB.parentElement.scrollWidth>MB.parentElement.clientWidth+1);MB.classList.remove('kompakt','k1');if(zu()){MB.classList.add('k1');if(zu())MB.classList.add('kompakt')}}
 new ResizeObserver(()=>modusPassen()).observe($('#kopfR'));addEventListener('resize',()=>werkzeug());
-function werkzeug(){werkzeug0();kopfVerteilen($('#werkzeug'));if(AB_AN)abWzPruefen()}
+function werkzeug(){werkzeug0();kopfVerteilen($('#werkzeug'));if(AB_AN)abWzPruefen();requestAnimationFrame(()=>{try{abTestDecken()}catch(e){}})}
 function werkzeug0(){const w=$('#werkzeug');w.innerHTML='';{const kw=$('#kopfWz');if(kw)kw.innerHTML='';const rk=$('#wRechtsK');if(rk)rk.remove()}
  {const b=knopf('',()=>{SP.lz=!SP.lz;spalten()},'tog');b.innerHTML=WI.links;b.title=SP.lz?'Folienleiste einblenden':'Folienleiste ausblenden';b.setAttribute('aria-label','Folienleiste');b.setAttribute('aria-pressed',SP.lz?'false':'true');w.append(b,UR,mk('span','trennl'))}
  if(!M){w.innerHTML='';return}
@@ -1896,16 +1916,16 @@ function werkzeug0(){const w=$('#werkzeug');w.innerHTML='';{const kw=$('#kopfWz'
 function rechtsKnopf(){const b=knopf('',()=>{SP.rz=!SP.rz;spalten()},'tog');b.innerHTML=WI.rechts;b.title=SP.rz?'Einstellungsleiste einblenden':'Einstellungsleiste ausblenden';b.setAttribute('aria-label','Einstellungsleiste');b.setAttribute('aria-pressed',SP.rz?'false':'true');return b}
 /* Was nicht in die Leiste passt, wandert ins Menü */
 function schnellAnpassen(){const box=$('#schnellbox'),mehr=$('#wMehr');const vorher=[...schnellSichtbar].join('|');schnellSichtbar=new Set();if(!box)return;
- const bs=[...box.children];bs.forEach(b=>b.hidden=false);box.classList.remove('kompakt');
+ const bs=[...box.children];bs.forEach(b=>b.hidden=false);box.classList.remove('kompakt');const KZ=$('#kopfzeile');KZ.classList.remove('eng');
  /* Menü „Weitere“ nur, wenn etwas fehlt: zuerst ohne Menü messen, dann Beschriftungen weglassen, erst dann ins Menü */
  const ohneLeiste=ELEM.some(E=>!SCHNELL.some(x=>x[2]===E.n));if(mehr)mehr.hidden=!ohneLeiste;
  const zuEng=()=>box.scrollWidth>box.clientWidth+1;
- if(zuEng())box.classList.add('kompakt');
+ if(zuEng()){KZ.classList.add('eng');if(zuEng())box.classList.add('kompakt')}
  if(zuEng()&&mehr)mehr.hidden=false;
  const W=box.clientWidth;
  let voll=false;bs.forEach(b=>{if(voll||b.offsetLeft-box.offsetLeft+b.offsetWidth>W+1){voll=true;b.hidden=true}else schnellSichtbar.add(b.dataset.n)});
  {let i=bs.length;while(zuEng()&&i>0){const b=bs[--i];if(!b.hidden){b.hidden=true;schnellSichtbar.delete(b.dataset.n)}}}
- if([...schnellSichtbar].join('|')!==vorher){const k=$('#eKarten');if(k)k.dataset.sig=''}$('#kopfzeile').classList.toggle('eng',box.classList.contains('kompakt'))}
+ if([...schnellSichtbar].join('|')!==vorher){const k=$('#eKarten');if(k)k.dataset.sig=''}}
 new ResizeObserver(()=>schnellAnpassen()).observe($('#werkzeug'));
 /* „Weitere Elemente“: bei genug Platz ein Ausklappmenü, sonst die Ansicht mit Vorschaubildern */
 const KLIMA_IC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><rect x="5" y="12" width="3" height="8"/><rect x="10.5" y="9" width="3" height="11"/><rect x="16" y="13" width="3" height="7"/><path d="M4 9c3-4 6-5 8-3s5 2 8-2"/></svg>';
@@ -5860,7 +5880,7 @@ function dateiMenue(){const c=$('#ctx');if(!c.hidden&&c._datei){ctxSchliessen();
  {const v=mk('div');v.textContent='InTafel, Version '+BK_VERSION;v.style.cssText='font-size:12px;color:var(--grau);padding:4px 10px 2px';c.append(mk('hr'),v)}
  const r=$('#bDatei').getBoundingClientRect();c.hidden=false;c.style.left=Math.round(r.left)+'px';c.style.top=Math.round(r.bottom+4)+'px';c.querySelector('button:not(:disabled)').focus();
  ctxZu=e=>{if(!c.contains(e.target)&&!$('#bDatei').contains(e.target))ctxSchliessen()};setTimeout(()=>document.addEventListener('pointerdown',ctxZu,true),0)}
-const BK_VERSION='1.4';{const v=$('#bkVer');if(v)v.textContent='Version '+BK_VERSION}
+const BK_VERSION='1.4.1';{const v=$('#bkVer');if(v)v.textContent='Version '+BK_VERSION}
 $('#lHowto').onclick=()=>{$('#dHowto').classList.add('auf');$('#dHowto [data-zu]').focus({preventScroll:true});$('#dHowto>div').scrollTop=0};
 {const dsAuf=()=>{const h=$('#dHowto');if(h)h.classList.remove('auf');$('#dDatenschutz').classList.add('auf');$('#dDatenschutz [data-zu]').focus({preventScroll:true});$('#dDatenschutz>div').scrollTop=0};$('#lDatenschutz').onclick=dsAuf;$('#hDatenschutz').onclick=dsAuf;$('#dsMailZeigen').onclick=()=>{const t=['de','posteo'],u=['intafel','meyer','frederic'],a=u[2]+'.'+u[1]+'+'+u[0]+String.fromCharCode(64)+t[1]+'.'+t[0];const l=mk('a','',a);l.href='mailto:'+a;const m=$('#dsMail');m.innerHTML='';m.append(l)}}
 $('#bDatei').onclick=dateiMenue;
@@ -5951,8 +5971,8 @@ $('#sKopieren').onclick=async()=>{const html=fertigesHtml();try{await navigator.
 
 /* ---------- Modus ---------- */
 function modusSetzen(m){inlineEnde();modus=m;$('#mEdit').classList.toggle('akt',m==='edit');$('#mTest').classList.toggle('akt',m==='test');selId=null;spalten()}
-$('#mEdit').onclick=()=>{if(!M||modus==='edit')return;modusSetzen('edit');alles()};
-$('#mTest').onclick=()=>{if(!M||modus==='test')return;modusSetzen('test');alles()};
+$('#mEdit').onclick=()=>{if(AB_AN){abTest(false);return}if(!M||modus==='edit')return;modusSetzen('edit');alles()};
+$('#mTest').onclick=()=>{if(AB_AN){abTest(true);return}if(!M||modus==='test')return;modusSetzen('test');alles()};
 $('#bPraes').onclick=()=>{if(!M)return;const R=document.documentElement;R.classList.add('praesD');try{const p=R.requestFullscreen();if(p&&p.catch)p.catch(()=>{R.classList.remove('praesD');passe();toast('Vollbild wurde vom Browser verhindert.')})}catch(e){R.classList.remove('praesD')}if(modus!=='test'){modusSetzen('test');alles()}setTimeout(passe,80)};
 document.addEventListener('fullscreenchange',()=>{const R=document.documentElement;if(!document.fullscreenElement&&R.classList.contains('praesD')){R.classList.remove('praesD');setTimeout(passe,30)}});
 document.addEventListener('fullscreenchange',()=>{passe();if(!document.fullscreenElement)setTimeout(passe,50)});
@@ -6082,10 +6102,34 @@ function abDupl(id){const f=abFind(id);if(!f.b)return;const b=abKopie(f.b);b.id=
 function abWeg(id){const f=abFind(id);if(!f.b)return;vorAenderung();f.A.bl.splice(f.i,1);abSel=f.A.bl[Math.min(f.i,f.A.bl.length-1)]?.id||null;abAlles()}
 
 /* ---------- Modus umschalten ---------- */
-function abModus(an){if(!M){toast('Erst eine Tafel öffnen oder neu beginnen.');return}if(an===AB_AN)return;try{inlineEnde()}catch(e){}if(an){selId=null}AB_AN=an;abSel=null;abZelle=null;
+function abModus(an){if(!M){toast('Erst eine Tafel öffnen oder neu beginnen.');return}if(an===AB_AN)return;try{inlineEnde()}catch(e){}if(an){selId=null}AB_AN=an;abSel=null;abZelle=null;if(an){AB_TEST=modus==='test';if(AB_TEST){modus='edit'}}else if(AB_TEST){AB_TEST=false;modus='test'}abTestKnoepfe();
  document.documentElement.classList.toggle('abmodus',an);$('#abSTafel').classList.toggle('akt',!an);$('#abSAB').classList.toggle('akt',an);$('#abSTafel').setAttribute('aria-pressed',String(!an));$('#abSAB').setAttribute('aria-pressed',String(an));
  fmtOffen=null;try{fmtZu()}catch(e){}try{spalten()}catch(e){}if(an){abDaten();werkzeug();abAlles()}else alles()}
-function abAlles(){if(!M){AB_AN=false;document.documentElement.classList.remove('abmodus');return}abQuelleBau();abAnsicht();abPanel()}
+function abAlles(){if(!M){AB_AN=false;document.documentElement.classList.remove('abmodus');abTestDecken();return}abQuelleBau();abAnsicht();abPanel();requestAnimationFrame(()=>{try{abTestDecken()}catch(e){}})}
+/* ---------- Ausprobieren im AB: Blatt bleibt an seinem Platz, Seiten und Leisten grau ---------- */
+let AB_TEST=false;
+function abTestKnoepfe(){const t=AB_AN?AB_TEST:modus==='test';$('#mEdit').classList.toggle('akt',!t);$('#mTest').classList.toggle('akt',t)}
+/* Stelle im Blatt: erster sichtbarer Block (Reihenfolge wie im Export) und Abstand dazu */
+let AB_POS=null;
+function abPosLesen(){const f=$('#abTestFrame');let sc,bl,top;
+ if(f){const d=f.contentDocument;if(!d||!d.scrollingElement)return null;sc=d.scrollingElement;bl=[...d.querySelectorAll('main .blk')];top=0}
+ else{sc=$('#abView .abRahmen');if(!sc)return null;bl=[...sc.querySelectorAll('.abBlatt>.abBlock')];top=sc.getBoundingClientRect().top}
+ if(!bl.length||bl[0].getBoundingClientRect().top-top>0)return{i:-1,d:sc.scrollTop};
+ for(let i=0;i<bl.length;i++){const r=bl[i].getBoundingClientRect();if(r.bottom-top>1)return{i,d:top-r.top}}return{i:bl.length-1,d:0}}
+function abPosSetzen(){const p=AB_POS;if(!p)return;const f=$('#abTestFrame');let sc,bl,top;
+ if(f){const d=f.contentDocument;if(!d||!d.scrollingElement||!d.body)return;sc=d.scrollingElement;bl=[...d.querySelectorAll('main .blk')];top=0}
+ else{sc=$('#abView .abRahmen');if(!sc)return;bl=[...sc.querySelectorAll('.abBlatt>.abBlock')];top=sc.getBoundingClientRect().top}
+ AB_POS=null;if(p.i<0||!bl[p.i]){sc.scrollTop=p.i<0?p.d:0;return}sc.scrollTop=bl[p.i].getBoundingClientRect().top-top+sc.scrollTop+p.d}
+function abTest(an){if(!AB_AN||!M||an===AB_TEST)return;try{inlineEnde()}catch(e){}try{AB_POS=abPosLesen()}catch(e){AB_POS=null}AB_TEST=an;abSel=null;abZelle=null;abTestKnoepfe();try{fmtZu()}catch(e){}abAlles();try{werkzeug()}catch(e){}}
+function abTestDecken(){$$('.abDecke').forEach(x=>x.remove());const an=!!(AB_AN&&AB_TEST&&M);document.documentElement.classList.toggle('abtest',an);if(!an)return;
+ const R=[],add=e=>{if(!e||e.hidden)return;const r=e.getBoundingClientRect();if(r.width>2&&r.height>2)R.push({left:r.left,top:r.top,width:r.width,height:r.height})};
+ add($('#folien'));add($('#panel'));{const n=R.length;add($('#fmtLeiste'));add($('#abWz'));R.slice(n).forEach(r=>r.leiste=1)}
+ {const w=$('#werkzeug');if(w){const ks=[...w.children].filter(c=>!c.hidden&&c.id!=='urBox'&&!c.classList.contains('tog')&&!c.classList.contains('trennl')&&c.getBoundingClientRect().width>0);
+  if(ks.length){let l=1e9,r=-1e9;ks.forEach(c=>{const q=c.getBoundingClientRect();l=Math.min(l,q.left);r=Math.max(r,q.right)});const q=w.getBoundingClientRect();R.push({left:l-4,top:q.top,width:r-l+8,height:q.height-3,leiste:1})}}}
+ R.forEach(r=>{const d=mk('div','abDecke'+(r.leiste?' abLeiste':''));d.style.cssText=`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;d.title='Klicken: zurück zum Bearbeiten';d.setAttribute('role','button');d.setAttribute('aria-label','Zurück zum Bearbeiten');
+  const s=mk('span','',r.width<220?'✎':'✎ Klicken: zurück zum Bearbeiten');d.append(s);d.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();abTest(false)});document.body.append(d)})}
+addEventListener('resize',()=>requestAnimationFrame(()=>{try{abTestDecken()}catch(e){}}));
+try{const ro=new ResizeObserver(()=>requestAnimationFrame(()=>{try{abTestDecken()}catch(e){}}));['main','#werkzeug','#fmtLeiste','#panel','#folien'].forEach(s=>{const e=document.querySelector(s);if(e)ro.observe(e)})}catch(e){}
 
 /* ---------- Linke Leiste: Elemente der Tafel ---------- */
 function abQuelleBau(){let box=$('#abQuelle');if(!box){box=mk('div');box.id='abQuelle';$('#fliste').after(box)}const sy=box.scrollTop;box.innerHTML='';
@@ -6106,12 +6150,17 @@ function abWzBau(){let w=$('#abWz');if(!w){w=mk('div');w.id='abWz';$('#werkzeug'
  AB_TYPEN.forEach(T=>{const b=knopf('',()=>T.menu?abMatheMenue(b):abNeu(T),'abwk');b.innerHTML=`<span class="abic">${T.ic}</span><span class="blab">${esc(T.n)}</span>`;b.title=T.n+': '+T.tip;b.setAttribute('aria-label',T.n+' einfügen');w.append(b)})}
 
 /* ---------- Mitte: Arbeitsblatt bearbeiten ---------- */
-function abAnsicht(){if(!$('#abMatheCss')){const st=mk('style');st.id='abMatheCss';st.textContent=AB_MATHE_CSS+AB_SIL_CSS;document.head.append(st)}{let st=$('#abThemeCss');if(!st){st=mk('style');st.id='abThemeCss';document.head.append(st)}try{st.textContent=abThemeCss(true);abThemeFonts().forEach(k=>fontDa(document,k))}catch(e){console.error(e)}}let v=$('#abView');if(!v){v=mk('div');v.id='abView';$('#flaeche').append(v);abDnD(v)}const y=v.scrollTop;v.innerHTML='';
- v.classList.toggle('test',modus==='test');if(modus==='test'){const f=document.createElement('iframe');f.id='abTestFrame';f.setAttribute('sandbox','');f.title='Arbeitsblatt ausprobieren';f.srcdoc=abExport().replace(/href="#/g,'href="about:srcdoc#');v.append(f);return}
- const A=abDaten(),blatt=mk('div','abBlatt');const kopf=mk('div','abBkopf');const ti=mk('div','abBt',A.titel||M.titel||'Arbeitsblatt');const inf=mk('div','abBi',A.info||'');kopf.append(ti,inf);kopf.title='Titel und Zeile darunter: rechts unter „Arbeitsblatt“ ändern (nichts ausgewählt).';kopf.onclick=()=>{abSel=null;abMarkiere();abPanel()};blatt.append(kopf);
+function abAnsicht(){if(!$('#abMatheCss')){const st=mk('style');st.id='abMatheCss';st.textContent=AB_MATHE_CSS+AB_SIL_CSS;document.head.append(st)}{let st=$('#abThemeCss');if(!st){st=mk('style');st.id='abThemeCss';document.head.append(st)}try{st.textContent=abThemeCss(true);abThemeFonts().forEach(k=>fontDa(document,k))}catch(e){console.error(e)}}let v=$('#abView');if(!v){v=mk('div');v.id='abView';$('#flaeche').append(v);abDnD(v)}const y0=v.querySelector('.abRahmen'),y=y0?y0.scrollTop:0;v.innerHTML='';
+ const T=AB_AN&&AB_TEST;v.classList.toggle('test',T);if(T){const f=document.createElement('iframe');f.id='abTestFrame';f.setAttribute('sandbox','allow-same-origin');f.title='Arbeitsblatt ausprobieren';f.addEventListener('load',()=>{try{abPosSetzen()}catch(e){}});f.srcdoc=abExport().replace(/href="#/g,'href="about:srcdoc#');v.append(f);return}
+ const A=abDaten(),blatt=mk('div','abBlatt');const kopf=mk('div','abBkopf');const ti=mk('div','abBt',A.titel||M.titel||'Arbeitsblatt');const inf=mk('div','abBi',A.info||'');kopf.append(ti,inf);
+ if(A.nav!==false){const hs=A.bl.filter(b=>b.typ==='ueber');if(hs.length){const nv=mk('div','abBnav');hs.forEach(b=>{const k=mk('button','',b.t||'');k.type='button';k.title='Sprungmenü: entsteht aus den Überschriften. Antippen springt dorthin. Abschalten rechts unter „Sprungmenü“.';
+  k.addEventListener('click',e=>{e.stopPropagation();const el=v.querySelector('.abBlock[data-id="'+b.id+'"]');if(el){const sc=v.querySelector('.abRahmen');sc.scrollTo({top:el.getBoundingClientRect().top-sc.getBoundingClientRect().top+sc.scrollTop-8,behavior:'smooth'})}});nv.append(k)});kopf.append(nv)}}
+ kopf.title='Titel und Zeile darunter: rechts unter „Arbeitsblatt“ ändern (nichts ausgewählt).';kopf.onclick=()=>{abSel=null;abMarkiere();abPanel()};blatt.append(kopf);
  A.bl.forEach((b,i)=>{blatt.append(abZone(i),abBlockBau(b,i))});blatt.append(abZone(A.bl.length));
  if(!A.bl.length)blatt.append(mk('div','ableer','Noch leer. Oben in der Leiste einen Baustein wählen oder links Elemente aus der Tafel hierher ziehen.'));
- v.append(blatt);v.scrollTop=y}
+ if(A.reset!==false){const en=mk('div','abBende');const s=mk('span','abBknopf','Alles zurücksetzen');en.append(s);en.title='Knopf im fertigen Blatt: löscht alle Eingaben. Abschalten rechts unter „Zurücksetzen“.';en.onclick=()=>{abSel=null;abMarkiere();abPanel()};blatt.append(en)}
+ {const fu=mk('div','abBfuss');const a=mk('button','','↑ nach oben');a.type='button';a.title='Leiste im fertigen Blatt: springt nach oben.';a.onclick=e=>{e.stopPropagation();v.querySelector('.abRahmen').scrollTo({top:0,behavior:'smooth'})};fu.append(a);blatt.append(mk('div','abBfussLuecke'),fu)}
+ const rah=mk('div','abRahmen');rah.append(blatt);v.append(rah);rah.scrollTop=y;try{abPosSetzen()}catch(e){}}
 function abZone(i){const z=mk('div','abDz');z.dataset.i=i;return z}
 function abDnD(v){v.addEventListener('dragover',e=>{if(!abDrag&&!abZieh)return;e.preventDefault();e.dataTransfer.dropEffect=abDrag?'copy':'move';let best=null,bd=1e9;v.querySelectorAll('.abDz').forEach(z=>{const r=z.getBoundingClientRect(),d=Math.abs(r.top+r.height/2-e.clientY);if(d<bd){bd=d;best=z}});abDropZeigen(best)});
  v.addEventListener('dragleave',e=>{if(!v.contains(e.relatedTarget))abDropZeigen(null)});
@@ -6180,7 +6229,7 @@ function abPanel(){const p=$('#panel');if(!p)return;const y=p.scrollTop;p.innerH
   a.append(zeileT('Titel',[abIn(A.titel,v=>A.titel=v,M.titel||'Titel')]),zeileT('Zeile darunter',[abIn(A.info,v=>A.info=v,'z. B. Geographie, Klasse 12')]));
   const nv=abKn(A.nav!==false?'an':'aus',()=>{vorAenderung();A.nav=A.nav===false;abPanel()},A.nav!==false,'Sprungmenü aus den Überschriften oben im Export');const rs=abKn(A.reset!==false?'an':'aus',()=>{vorAenderung();A.reset=A.reset===false;abPanel()},A.reset!==false,'Knopf „Alles zurücksetzen“ am Ende des Exports');
   a.append(zeileT('Sprungmenü',[nv]),zeileT('Zurücksetzen',[rs]));
-  const ex=knopf('Für Geräte …',abExportLaden,'voll');ex.title='Speichert das Arbeitsblatt als eigene HTML-Datei für die Geräte der Schüler';a.append(zeileT('Weitergeben',[ex,knopf('Drucken …',abDrucken)],'1fr 1fr'));p.append(a);
+  p.append(a);
   const s=abschnittT('Inhalt','Bausteine oben aus der Leiste einfügen oder links aus der Tafel ziehen. Einen Block antippen zeigt hier seine Einstellungen.');s.append(zeileT('Blöcke',[wert(String(A.bl.length))]));p.append(s);p.scrollTop=y;abFmtBau();return}
  const b=f.b;const T=AB_TYPEN.find(x=>x.k===b.typ&&(b.typ!=='text'&&b.typ!=='karten'||true));const a=abschnittT(abTypName(b),(AB_TYPEN.find(x=>x.k===b.typ)||AB_MATHE.find(x=>x.k===b.typ)||{}).tip||'');
  if(b.typ==='text'){const r=mk('div','tbox');r.style.gridTemplateColumns='repeat(3,minmax(0,1fr))';AB_ARTEN.forEach(([k,t])=>r.append(abKn(t,()=>{vorAenderung();b.art=k;abAlles()},(b.art||'frei')===k)));a.append(zeileT('Art',[r],'minmax(0,1fr)'));
