@@ -2,6 +2,14 @@
 
 Jede Freigabe bekommt eine Versionsnummer. Sie steht in InTafel auf dem Startbildschirm und unten im Datei-Menü.
 
+## v1.5.1 (10. Dezember 2026)
+
+- Karten holen klappt jetzt auch beim Ausprobieren im Editor. Jeder Klick auf „Öffnen“ oder den Holen-Knopf öffnet die Pinnwand in einem eigenen Tab, damit die Karten nicht an eine früher geöffnete Tafel gehen.
+- Das Lesezeichen „→ InTafel“ schließt nach dem Holen den Pinnwand-Tab, der Browser springt zurück zur Tafel. Dafür das Lesezeichen einmal neu anlegen.
+- Überall „Karten“ statt „Kärtchen“: Menü „Karten importieren“, LK-Menü „Karten holen“, Meldungen, Anleitung, HowTo und Datenschutzhinweis.
+- Sammeln: „Alle Karten löschen“ ist jetzt ein Mülleimer-Symbol oben neben dem +, mit Rückfrage „Sicher?“.
+- Anleitung: Schritte für Smartboards und Tablets mit Android (Lesezeichen über die Adresszeile aufrufen).
+
 ## v1.5 (10. Dezember 2026)
 
 - Kärtchen von der Pinnwand holen: Was die Klasse auf ihren Geräten in Oncoo oder auf einer OPSH-Pinnwand schreibt, holt InTafel mit einem Klick an die Tafel. Das geht bei Ordnen › Sammeln, Argumentationswippe, Wertequadrat, Achsenkreuz, Positionslinie, Mindmap und Wirkungsgefüge, beim Bearbeiten und in der gespeicherten Tafel im Unterricht. InTafel ist dabei kein Server: Das Lesezeichen „→ InTafel“ reicht die Kärtchen vom Pinnwand-Fenster an das Tafel-Fenster auf demselben Rechner weiter, ersatzweise per Strg+V.
