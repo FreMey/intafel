@@ -2,6 +2,13 @@
 
 Jede Freigabe bekommt eine Versionsnummer. Sie steht in InTafel auf dem Startbildschirm und unten im Datei-Menü.
 
+## v1.5 (10. Dezember 2026)
+
+- Kärtchen von der Pinnwand holen: Was die Klasse auf ihren Geräten in Oncoo oder auf einer OPSH-Pinnwand schreibt, holt InTafel mit einem Klick an die Tafel. Das geht bei Ordnen › Sammeln, Argumentationswippe, Wertequadrat, Achsenkreuz, Positionslinie, Mindmap und Wirkungsgefüge, beim Bearbeiten und in der gespeicherten Tafel im Unterricht. InTafel ist dabei kein Server: Das Lesezeichen „→ InTafel“ reicht die Kärtchen vom Pinnwand-Fenster an das Tafel-Fenster auf demselben Rechner weiter, ersatzweise per Strg+V.
+- Rechts im Menü steht dafür „Kärtchen importieren“ mit Anleitung, Lesezeichen zum Ziehen, Adresse der Pinnwand, Knopf an der Tafel (neben dem + der Eingabeleiste), Häufigkeit ×2 und Zuordnung der Oncoo-Farben. OPSH-Spalten und Oncoo-Farben, die zu einem Bereich, einer Wippen-Seite oder einem Legendeneintrag passen, landen dort; alles andere bei den noch einzuordnenden Kärtchen. Doppelte Kärtchen kommen nicht noch einmal. Im LK-Menü gibt es „Kärtchen holen“.
+- Arbeitsblatt: QR-Code, Timer, Klimadiagramm, Audio, Positionslinie und YouTube-Videos (als Karte mit Link, lädt nichts vor dem Klick) gehen jetzt auch auf dem Arbeitsblatt.
+- HowTo und Datenschutzhinweis um Kärtchen von Pinnwänden ergänzt.
+
 ## v1.4.1 (9. Dezember 2026)
 
 - Arbeitsblatt bearbeiten: Das Blatt hat einen Rahmen mit fester Höchstbreite und füllt auf großen Bildschirmen nicht mehr die ganze Mitte. Kopf mit Sprungmenü, „Alles zurücksetzen“ und die Leiste „nach oben“ sind schon beim Bearbeiten zu sehen (grau, weil sie nicht bearbeitet werden). Die Sprungknöpfe springen auch beim Bearbeiten.
