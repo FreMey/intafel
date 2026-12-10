@@ -2,6 +2,21 @@
 
 Jede Freigabe bekommt eine Versionsnummer. Sie steht in InTafel auf dem Startbildschirm und unten im Datei-Menü.
 
+## v1.5.2 (10. Dezember 2026)
+
+- Neue Hilfen für den Unterricht: Tippkarte (Karte › Tipps, Tipps nacheinander aufdecken, untereinander oder an einem Ort), Fachbegriffe (Buch in der Formatleiste, Antippen zeigt die Erklärung, optional mit Bild) und Satzbausteine (Text-Menü, Fundus nach Operatoren im rechten Menü, als Kärtchen oder Liste, auf Wunsch zugeklappt).
+- Sammlung (Text-Menü): zeigt alles, was per Rechtsklick „In Sammlung aufnehmen“ markiert ist, oder als Wortspeicher alle Fachbegriffe der Tafel.
+- Links: Kettenglied in der Formatleiste verlinkt ein Element oder markierte Wörter zu einer Folie (Zurück-Knopf einstellbar) oder zu einer Webadresse. Folienvorschau unter Tools.
+- Design „Hoher Kontrast“ (helle, kräftige Schrift auf Schwarz, dicke Linien), auch im LK-Menü umschaltbar. Sterne der Stufen wahlweise unter den Kästen (Einstellungen und LK-Menü); bei Umdrehkarten drehen sie sich mit.
+- Bilder haben eine Bildbeschreibung (gilt für Tafel und Arbeitsblatt), Audios einen aufklappbaren Text zum Mitlesen.
+- Antippen statt Ziehen auch bei Mindmap (lose Karte, dann Ziel) und Wirkungsgefüge (zwei Karten nacheinander = Pfeil). Karten springen beim Verbinden nicht mehr. Das Pfeilzeichen im Wirkungsgefüge ist ein Schalter Plus, Minus, ohne. Eigene Karten haben ein × als Kreis, „Mischen“ verteilt auch sie.
+- Sammeln: × an jeder eigenen Karte, Eingabefeld wahlweise unten. Wertequadrat, Achsenkreuz, Positionslinie, Mindmap und Wirkungsgefüge: Eingabeleiste schon beim Bearbeiten sichtbar und frei verschiebbar. Positionslinie: Fläche frei verschieben und in der Größe ändern.
+- Karten von OPSH: Kartenüberschriften kommen mit („Überschrift: Text“). Hat die Pinnwand so viele Spalten wie die Wippe Felder, kommt jede Spalte auf ihr Feld. Hinweis auf den Teilen-Link mit Passwort. Oncoo-Einstellungen in einem eigenen Untermenü. Das Lesezeichen bitte einmal neu in die Leiste ziehen.
+- Arbeitsblatt: Tippkarte, Satzbausteine, Sammlung und Wortspeicher, Fachbegriffe und Links zu Webadressen; Formatleiste mit Buch und Kettenglied. Die Beispieltafel zeigt alle Neuerungen, auch im Arbeitsblatt.
+- Rechtes Menü: An/Aus-Paare sind jetzt ein Knopf „einschalten“/„ausschalten“.
+- Behoben: Auge und Magnet zeigen wieder, ob sie an sind. Auf älteren Smartboards (ohne :has) stimmen Bild-Hinweis, Untertitel-Umbruch, Wippen-Felder, Quizbild, Bildrahmen und Rückblick.
+- HowTo um die Neuerungen ergänzt.
+
 ## v1.5.1 (10. Dezember 2026)
 
 - Karten holen klappt jetzt auch beim Ausprobieren im Editor. Jeder Klick auf „Öffnen“ oder den Holen-Knopf öffnet die Pinnwand in einem eigenen Tab, damit die Karten nicht an eine früher geöffnete Tafel gehen.
