@@ -2,6 +2,17 @@
 
 Jede Freigabe bekommt eine Versionsnummer. Sie steht in InTafel auf dem Startbildschirm und unten im Datei-Menü.
 
+## v1.5.3 (13. Dezember 2026)
+
+- HowTo neu gegliedert: Reiter Überblick (sechs Schritte), Nachschlagen (Ausklappbereiche je Thema, alle auf- und zuklappbar) und Anleitungen (Tafel im Unterricht und weitergeben, Arbeitsblatt auf die Geräte, Karten von der Pinnwand, Android-Board, Hilfe bei Problemen). Mit Suchzeile, Symbolen und Tastenkürzel-Tabelle. Neu erklärt: Inklusionshilfen, Klassenpunkte, Arbeitsblatt als PDF sichern und abgeben.
+- Das Arbeitsblatt ist optional: Startfenster entsprechend umformuliert.
+- Klick auf den grauen Hintergrund neben der Folie hebt die Auswahl auf und zeigt rechts die Folieneinstellungen.
+- Fenster „Neu“ bei offener Tafel: Klick daneben oder Esc wirkt wie „Abbrechen“, die Tafel dahinter lässt sich nicht mehr versehentlich bearbeiten.
+- Schullogo: Wahl „auf allen Folien“, „ohne blaue Folien“ oder „nur auf blauen Folien“.
+- Beispieltafel zeigt Fach, Klasse, Schule und ein Beispiel-Schullogo.
+- Behoben: Marker-Leiste „untereinander“ zeigte rechts Textoptionen (Art, Untertitel, Differenzierung). Im Arbeitsblatt wirken die Schalter Sprungmenü und Zurücksetzen sofort in der Bearbeiten-Ansicht.
+- Datenschutzhinweis: neue Kontaktadresse.
+
 ## v1.5.2 (10. Dezember 2026)
 
 - Neue Hilfen für den Unterricht: Tippkarte (Karte › Tipps, Tipps nacheinander aufdecken, untereinander oder an einem Ort), Fachbegriffe (Buch in der Formatleiste, Antippen zeigt die Erklärung, optional mit Bild) und Satzbausteine (Text-Menü, Fundus nach Operatoren im rechten Menü, als Kärtchen oder Liste, auf Wunsch zugeklappt).
