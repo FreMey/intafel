@@ -2,6 +2,12 @@
 
 Jede Freigabe bekommt eine Versionsnummer. Sie steht in InTafel auf dem Startbildschirm und unten im Datei-Menü.
 
+## v1.5.4 (13. Dezember 2026)
+
+- Startfenster: neuer Einleitungstext, der zeigt, was InTafel kann (Stunde wie eine Präsentation bauen, aber zum Mitmachen), mit gleichmäßigen Zeilenumbrüchen auf allen Bildschirmgrößen. Neue Beschreibung für Suchmaschinen.
+- Impressum: im Startfenster neben „Datenschutz“, im HowTo und als eigene Seite intafel.de/impressum.html. Anschrift und Mailadresse sind vor Adress-Sammlern geschützt.
+- Datenschutzhinweis verweist für die Anschrift auf das Impressum.
+
 ## v1.5.3 (13. Dezember 2026)
 
 - HowTo neu gegliedert: Reiter Überblick (sechs Schritte), Nachschlagen (Ausklappbereiche je Thema, alle auf- und zuklappbar) und Anleitungen (Tafel im Unterricht und weitergeben, Arbeitsblatt auf die Geräte, Karten von der Pinnwand, Android-Board, Hilfe bei Problemen). Mit Suchzeile, Symbolen und Tastenkürzel-Tabelle. Neu erklärt: Inklusionshilfen, Klassenpunkte, Arbeitsblatt als PDF sichern und abgeben.

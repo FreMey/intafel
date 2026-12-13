@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Impressum | InTafel</title>
+<meta name="description" content="Impressum von InTafel.">
+<link rel="canonical" href="https://intafel.de/impressum.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%234f6a72'/><rect x='5' y='6' width='22' height='16' rx='1.5' fill='%23fff'/><rect x='8' y='9' width='7' height='10' rx='1' fill='%23f3d2a6'/><rect x='17' y='9' width='7' height='10' rx='1' fill='%239bafb5'/><path d='M10.5 22.5l-2 5M21.5 22.5l2 5' stroke='%23fff' stroke-width='2.2' stroke-linecap='round'/></svg>" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<meta name="theme-color" content="#4f6a72">
+<style>
+:root{color-scheme:light;--bg:#e4e4e4;--ink:#1d1d1d;--rahmen:#404040;--blau-d:#4f6a72;--hell:#e6ecee;--grau:#6b6b6b;--linie:#c4c4c4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Helvetica Neue",Helvetica,Arial,sans-serif}
+header{background:var(--blau-d);color:#fff;padding:14px max(5vw,16px)}
+header a{color:#fff;text-decoration:none;font-weight:700;font-size:20px;display:inline-flex;align-items:center;gap:10px}
+main{max-width:760px;margin:24px auto 48px;background:#fff;border:3px solid var(--rahmen);padding:clamp(20px,4vw,40px)}
+h1{margin:0 0 6px;font-size:30px;line-height:1.15}
+.stand{margin:0 0 22px;color:var(--grau);font-size:14px}
+h2{font-size:19px;margin:28px 0 6px}
+.kurz{background:var(--hell);padding:14px 18px;margin:0 0 8px}
+.kurz p{margin:0}
+a{color:var(--blau-d)}
+address{font-style:normal}
+#mailZeigen{font:inherit;font-size:15px;background:#fff;border:2px solid var(--rahmen);padding:4px 12px;cursor:pointer}#mailZeigen:hover{background:var(--hell)}
+footer{text-align:center;font-size:14px;color:var(--grau);margin:0 0 30px}
+.adrR{display:block}.adrR>span{display:block;unicode-bidi:bidi-override;direction:rtl;text-align:left;width:max-content}
+</style>
+</head>
+<body>
+<header><a href="/"><img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%234f6a72'/><rect x='5' y='6' width='22' height='16' rx='1.5' fill='%23fff'/><rect x='8' y='9' width='7' height='10' rx='1' fill='%23f3d2a6'/><rect x='17' y='9' width='7' height='10' rx='1' fill='%239bafb5'/><path d='M10.5 22.5l-2 5M21.5 22.5l2 5' stroke='%23fff' stroke-width='2.2' stroke-linecap='round'/></svg>" width="28" height="28" alt="">InTafel</a></header>
+<main>
+<h1>Impressum</h1>
+<p class="stand">Stand: 13. Dezember 2026</p>
+<address>Frederic Meyer<span class="adrR" data-a="bGVpSyAzNDE0MnwyIGdld25laGNyaUs="><span>2 gewnehcriK</span><span>leiK 34142</span></span>E-Mail: <span id="mail"><button type="button" id="mailZeigen">E-Mail-Adresse anzeigen</button><noscript>intafel (at) posteo (punkt) de</noscript></span></address>
+<p>InTafel ist ein privates, nicht kommerzielles und werbefreies Projekt. Der Quellcode steht unter der GNU General Public License Version&nbsp;3 auf GitHub: <a href="https://github.com/FreMey/intafel" target="_blank" rel="noopener">github.com/FreMey/intafel</a></p>
+<p><b>Inhalte der Tafeln:</b> Tafeln, die mit InTafel erstellt werden, bleiben auf dem Gerät der Person, die sie erstellt. Sie werden nicht an intafel.de übertragen. Für ihren Inhalt ist allein verantwortlich, wer sie erstellt.</p>
+</main>
+<footer><a href="/">Zurück zu InTafel</a> · <a href="datenschutz.html">Datenschutz</a></footer>
+<script>
+/* Adresse erst nach Klick zusammensetzen, damit sie nicht im HTML steht (Schutz vor Adress-Sammlern) */
+document.getElementById('mailZeigen').onclick=function(){var t=['de','posteo'],u=['intafel'],a=u[0]+String.fromCharCode(64)+t[1]+'.'+t[0];var l=document.createElement('a');l.href='mailto:'+a;l.textContent=a;var m=document.getElementById('mail');m.innerHTML='';m.appendChild(l)};
+document.querySelectorAll('.adrR').forEach(function(e){var a=atob(e.dataset.a).split('').reverse().join('').split('|');e.innerHTML='';a.forEach(function(z){var d=document.createElement('span');d.textContent=z;d.style.cssText='display:block;unicode-bidi:normal;direction:ltr';e.appendChild(d)})});
+</script>
+</body>
+</html>
