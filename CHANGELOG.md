@@ -2,6 +2,16 @@
 
 Jede Freigabe bekommt eine Versionsnummer. Sie steht in InTafel auf dem Startbildschirm und unten im Datei-Menü.
 
+## v1.5.5 (17. Dezember 2026)
+
+- Neues Element „Diagramm“ (Weitere Elemente): Säulen, Balken, Linie, Fläche, Kreis, Ring und Bevölkerungspyramide aus einer Tabelle. Tabelle aus Excel, LibreOffice oder Wikipedia einfügen, Werte im rechten Menü prüfen und ändern. Säulen und Balken auch gestapelt, Art jederzeit umschaltbar. 12 Vorlagen mit ausgedachten Beispielwerten.
+- Diagramm im Unterricht: alles sofort, Reihe für Reihe, Wert für Wert oder „erst schätzen“ (die Klasse zieht die Werte auf ihre Vermutung, dann „Echte Werte“ daneben; gestapelt Teil für Teil). Im Arbeitsblatt mit Schritten zum Aufdecken.
+- PowerPoint- und Impress-Diagramme werden beim Übernehmen wahlweise zum Diagramm-Element oder zum Bild.
+- Neues Element „Webseite“ (Weitere Elemente): bettet z. B. Oncoo, GeoGebra, OpenStreetMap oder Gapminder ein, Vorlagen nach Fächern, Hinweise bei Links, die sich nicht einbetten lassen. Lädt erst nach Antippen, Knopf „In neuem Tab öffnen“. Im Arbeitsblatt als Linkkarte. Datenschutzhinweis ergänzt.
+- Blätterpfeile: Bedeckt ein Element fast die ganze Folie, erscheinen am Rand Laschen zum Blättern (Einstellungen › Blätterpfeile). Bilder können beim Antippen blättern.
+- Magnet rastet auch am Folienrand ein.
+- Beispieltafel: Folien zu Diagramm, Bevölkerungspyramide und Webseite, Videofolie mit funktionierendem YouTube-Link.
+
 ## v1.5.4 (13. Dezember 2026)
 
 - Startfenster: neuer Einleitungstext, der zeigt, was InTafel kann (Stunde wie eine Präsentation bauen, aber zum Mitmachen), mit gleichmäßigen Zeilenumbrüchen auf allen Bildschirmgrößen. Neue Beschreibung für Suchmaschinen.
