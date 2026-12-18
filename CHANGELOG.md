@@ -2,6 +2,10 @@
 
 Jede Freigabe bekommt eine Versionsnummer. Sie steht in InTafel auf dem Startbildschirm und unten im Datei-Menü.
 
+## v1.5.6 (18. Dezember 2026)
+
+- Impressum (Seite und Fenster im Editor): Die Anschrift erscheint jetzt wie die Mailadresse erst nach Klick auf „Anschrift anzeigen“. Ohne JavaScript bleibt sie in geschützter Form lesbar.
+
 ## v1.5.5 (17. Dezember 2026)
 
 - Neues Element „Diagramm“ (Weitere Elemente): Säulen, Balken, Linie, Fläche, Kreis, Ring und Bevölkerungspyramide aus einer Tabelle. Tabelle aus Excel, LibreOffice oder Wikipedia einfügen, Werte im rechten Menü prüfen und ändern. Säulen und Balken auch gestapelt, Art jederzeit umschaltbar. 12 Vorlagen mit ausgedachten Beispielwerten.
