@@ -2,6 +2,10 @@
 
 Jede Freigabe bekommt eine Versionsnummer. Sie steht in InTafel auf dem Startbildschirm und unten im Datei-Menü.
 
+## v1.6.6.1 (22. Dezember 2026)
+
+- Fehler behoben: Im Browser-Tab stand „InTafel (Arbeitsversion)“ statt des richtigen Titels.
+
 ## v1.6.6 (22. Dezember 2026)
 
 - Neu: „Fertige Tafeln“ auf dem Startbildschirm. Dort liegen die Beispieltafel, der Kurs „Erste Schritte mit InTafel“, die Vorlagen „Klassische Stunde“ und „Argumentationswippe“, der Escape Room „Das letzte Licht“ und die Schautafel „Flug durchs Sonnensystem“. Kurs, Escape Room und Schautafel werden erst beim Anklicken von intafel.de geladen und brauchen dafür Internet.

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>try{(function(){var h=document.documentElement,L=localStorage,u=L.getItem("intafel-ui")||"klar",d=L.getItem("intafel-ui-hell");if(!d)d=u==="nacht"?"dunkel":(L.getItem("intafel-ui-auto")==="0"?"hell":"auto");if(u==="nacht")u="klar";if(!/^(klassisch|klar|glas)$/.test(u))u="klar";if(u==="klassisch")return;h.setAttribute("data-ui",u);h.className+=" ui-mod";if(d==="dunkel"||(d==="auto"&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches))h.className+=" ui-dunkel"})()}catch(e){document.documentElement.setAttribute("data-ui","klar");document.documentElement.className+=" ui-mod"}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>InTafel (Arbeitsversion)</title>
+<title>InTafel: interaktive Tafelbilder für Smartboard und Beamer</title>
 <meta name="description" content="Bau deine Tafelbilder wie eine Präsentation, nur zum Mitmachen: Die Klasse deckt auf, ordnet, stimmt ab und baut Mindmaps. Kostenlos, ohne Konto, im Browser.">
 <link rel="canonical" href="https://intafel.de/">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%232f6f7e'/><rect x='3.6' y='4.1' width='24.8' height='19.3' rx='5.2' fill='%23fff'/><rect x='5' y='5.5' width='22' height='16.5' rx='4' fill='%23e3f0f2' stroke='%232f6f7e' stroke-width='1.6'/><rect x='8.6' y='9.1' width='6.6' height='9.3' rx='1.8' fill='%232f6f7e'/><rect x='17' y='9.1' width='6.4' height='4' rx='1.4' fill='%238dbdc8'/><rect x='17' y='14.4' width='6.4' height='4' rx='1.4' fill='%238dbdc8'/><path d='M11.5 26.5h9' stroke='%23fff' stroke-width='2.6' stroke-linecap='round'/></svg>" type="image/svg+xml">
@@ -7771,7 +7771,7 @@ function dateiMenue(){const c=$('#ctx');if(!c.hidden&&c._datei){ctxSchliessen();
  {const v=mk('div');v.textContent='InTafel, Version '+BK_VERSION;v.style.cssText='font-size:12px;color:var(--grau);padding:4px 10px 2px';c.append(mk('hr'),v)}
  const r=$('#bDatei').getBoundingClientRect();c.hidden=false;c.style.left=Math.round(r.left)+'px';c.style.top=Math.round(r.bottom+4)+'px';c.querySelector('button:not(:disabled)').focus();
  ctxZu=e=>{if(!c.contains(e.target)&&!$('#bDatei').contains(e.target))ctxSchliessen()};setTimeout(()=>document.addEventListener('pointerdown',ctxZu,true),0)}
-const BK_VERSION='1.6.6';{const v=$('#bkVer');if(v)v.textContent='Version '+BK_VERSION}
+const BK_VERSION='1.6.6.1';{const v=$('#bkVer');if(v)v.textContent='Version '+BK_VERSION}
 $('#lHowto').onclick=()=>{htIcons();htReiter('ueber');const s=$('#htSuche');if(s){s.value='';htSuchen()}$('#dHowto').classList.add('auf');$('#dHowto [data-zu]').focus({preventScroll:true});$('#dHowto>div').scrollTop=0};
 function htReiter(k){document.querySelectorAll('#dHowto .htReiter button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.ht===k)));document.querySelectorAll('#dHowto .howto>section').forEach(s=>s.hidden=s.dataset.ht!==k);$('#dHowto>div').scrollTop=0}
 function htMarkWeg(H){H.querySelectorAll('mark').forEach(m=>{const p=m.parentNode;m.replaceWith(document.createTextNode(m.textContent));p.normalize()})}
