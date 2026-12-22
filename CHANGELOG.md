@@ -2,6 +2,14 @@
 
 Jede Freigabe bekommt eine Versionsnummer. Sie steht in InTafel auf dem Startbildschirm und unten im Datei-Menü.
 
+## v1.6.1 (22. Dezember 2026)
+
+- Tafeln in einem fremden Rahmen (z. B. in der Claude App): Umdrehkarten drehen sich wieder, statt zu blättern. Auch Wischen, Blätterpfeile, Bild-Zoom, Übergänge und Startfolie funktionieren dort jetzt. Ältere Tafeln bekommen die Korrektur, wenn man sie in InTafel öffnet und neu speichert.
+- Timer passt zu den Designs Schlicht, Schlicht dunkel, Wolke und Hoher Kontrast.
+- Balkendiagramm: Lange Zahlen an der Achse werden nicht mehr abgeschnitten.
+- Merkkästen übernehmen beim Wechsel des Designs das neue Aussehen.
+- Impressum und Datenschutz im Editor: Link „Als eigene Seite öffnen“ entfernt.
+
 ## v1.6 (22. Dezember 2026)
 
 - Neuer Look: Oberfläche „Klar“ ist Standard, dazu „Glas“ und „Klassisch“, jeweils hell, dunkel oder wie das Gerät (Datei › Programm-Einstellungen). Neues Logo und App-Symbol in Petrol.
