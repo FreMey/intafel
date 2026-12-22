@@ -2,6 +2,19 @@
 
 Jede Freigabe bekommt eine Versionsnummer. Sie steht in InTafel auf dem Startbildschirm und unten im Datei-Menü.
 
+## v1.6.2 (22. Dezember 2026)
+
+- Neu: Referentenansicht mit zwei Fenstern. Am Board läuft die Tafel, am PC stehen aktuelle Folie, nächste Schritte, Notizen, Uhr, Zeit seit dem Start, Timer, Folienliste und LK-Menü. Start in der gespeicherten Tafel über das Symbol unten im LK-Menü, auf Wunsch automatisch.
+- Referentenansicht im Unterricht: Board anhalten, Lösungen nur am PC zeigen, Bildschirme tauschen, LK-Knopf am Board ausblenden, Webseiten am Board öffnen und vom PC aus schließen. „Karten holen“ und „Drucken“ öffnen sich am PC. Wird die Tafel geschlossen, schließt sich auch die Referentenansicht.
+- Referentenansicht anpassen: Blöcke verschieben, vergrößern, ausblenden, tauschen oder als Tabs zusammenlegen, pro Tafel oder als Standard (Datei › Programm-Einstellungen).
+- Mehrere Elemente auswählen (Rahmen ziehen oder Umschalt+Klick): gemeinsam verschieben, ausrichten, verteilen, gruppieren, duplizieren, löschen.
+- Nach vorne und nach hinten: ein Menü mit ganz oder schrittweise, gleich in Formatleiste, Rechtsklick und rechtem Menü. Was nicht geht, ist ausgegraut.
+- Folien ausblenden: Beim Blättern werden sie übersprungen, über LK-Menü und Folienlinks bleiben sie erreichbar.
+- Bilder: Helligkeit und Kontrast. Tabellen: Zellen verbinden und trennen. Listen: Unterpunkte mit Tab und Umschalt+Tab.
+- LK-Menü: Drucken als Symbol in der untersten Zeile. Folienleiste: gleichmäßiger Abstand um die Vorschaubilder.
+- Import: ausgeblendete Folien aus PowerPoint und Impress bleiben ausgeblendet, der Hinweis zu Notizen stimmt wieder.
+- Beispieltafel: vier neue Folien zu Unterpunkten und verbundenen Zellen, Helligkeit und Kontrast, Referentenansicht und ausgeblendeten Folien.
+
 ## v1.6.1 (22. Dezember 2026)
 
 - Tafeln in einem fremden Rahmen (z. B. in der Claude App): Umdrehkarten drehen sich wieder, statt zu blättern. Auch Wischen, Blätterpfeile, Bild-Zoom, Übergänge und Startfolie funktionieren dort jetzt. Ältere Tafeln bekommen die Korrektur, wenn man sie in InTafel öffnet und neu speichert.

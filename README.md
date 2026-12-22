@@ -19,6 +19,7 @@ Es gibt nichts zu installieren und kein Konto. InTafel läuft komplett im Browse
 - PowerPoint (.pptx, .potx), LibreOffice Impress (.odp, .otp) und PDFs öffnen und in eine Tafel umwandeln
 - Fragen an Haltepunkten in Audio und Video, auch bei YouTube
 - Präsentieren am Smartboard, Beamer oder Handy
+- Referentenansicht: Tafel am Board, Notizen, nächste Schritte und Timer am PC
 
 Eine ausführliche Anleitung findest du in InTafel auf dem Startbildschirm unter „HowTo: So funktioniert InTafel“.
 
