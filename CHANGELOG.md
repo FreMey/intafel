@@ -2,6 +2,18 @@
 
 Jede Freigabe bekommt eine Versionsnummer. Sie steht in InTafel auf dem Startbildschirm und unten im Datei-Menü.
 
+## v1.6.4 (22. Dezember 2026)
+
+- Neu: Digitale Escape Rooms, zum Beispiel für Gruppen mit eigenen Geräten. Rechtsklick › Escape Room macht ein Element einsammelbar oder gibt ihm ein Schloss mit Zahlencode, Lösungswort oder Gegenstand. Das Element „Sammlung“ kann das Inventar zeigen.
+- Escape Rooms: Ein Gegenstand kann erscheinen, sobald eine Ordnen-Aufgabe richtig gelöst ist. Das Prüfen meldet auf Wunsch nur „Gelöst“ oder „Noch nicht richtig“. Blättern lässt sich je Folie sperren, das LK-Menü ganz ausschalten. Codes stehen nicht lesbar in der Datei, sind aber kein echter Schutz.
+- Mehrere Folien markieren (Strg+Klick oder Umschalt+Klick) und ein kopiertes Element auf allen einfügen.
+- Kettenzeichen an verlinkten Elementen lassen sich ausblenden, für die ganze Tafel oder einzeln per Rechtsklick.
+- „Tafel einrichten“ übersichtlicher: Hintergrund einklappbar, Auswahlfelder statt langer Knopfreihen, Bereiche im LK-Menü per Ziehen ordnen. Drucken und Referentenansicht stehen bei den Symbolen und lassen sich abwählen.
+- Formatleiste schließt links und rechts bündig ab, der Pfeil zum Einklappen steht bei zwei Zeilen unten.
+- Morphen: Bilder und Titel mit Untertitel gleiten wieder, statt zu springen. Gedrehte Elemente drehen sich in Firefox richtig herum.
+- Das Erklärfenster eines Fachbegriffs schließt sich beim Blättern.
+- Beispieltafel: drei neue Folien zum Escape Room.
+
 ## v1.6.3 (22. Dezember 2026)
 
 - Bilder: „Punkte mit Infokasten“ und „Vorher und nachher“ lassen sich im Bild-Menü rechts wieder einschalten.
