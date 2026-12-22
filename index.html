@@ -6201,11 +6201,11 @@ function fmtBau(p){const L=$('#fmtLeiste'),Z=$('#fmtZeigen');if(!L)return;const 
  const zu=knopf('',()=>{lsSet('bk-fmt','aus');panel()},'klein fic fweg');zu.innerHTML=FMT_IC.zu;zu.title='Formatierungsleiste ausblenden (zum Formatieren wieder einblenden)';zu.setAttribute('aria-label','Formatierungsleiste ausblenden');L.append(zu);
  fmtTextTip(p,false);
  // leere Abschnitte im rechten Menü entfernen
- [...p.querySelectorAll(':scope > .abschn')].forEach(a=>{if(![...a.children].some(x=>x.tagName!=='H3'))a.remove()});
+ [...p.querySelectorAll(':scope > .abschn')].forEach(a=>{if(![...a.children].some(x=>x.tagName!=='H3'||x.querySelector('input')))a.remove()});
  fmtPop(pops)}
 function fmtWeg(p){/* Leiste ausgeblendet: Formatzeilen trotzdem aus dem rechten Menü nehmen, rechts bleibt es aufgeräumt */
  FMT.forEach(F=>{if(F==='|'||!F.q)return;fmtZeilen(p,F.q).forEach(x=>{if(x.ganz)x.kids.forEach(k=>k.remove());else if(x.z)x.z.remove()})});
- fmtTextTip(p,true);[...p.querySelectorAll(':scope > .abschn')].forEach(a=>{if(![...a.children].some(x=>x.tagName!=='H3'))a.remove()})}
+ fmtTextTip(p,true);[...p.querySelectorAll(':scope > .abschn')].forEach(a=>{if(![...a.children].some(x=>x.tagName!=='H3'||x.querySelector('input')))a.remove()})}
 function fmtTextTip(p,aus){const a=[...p.querySelectorAll(':scope > .abschn')].find(a=>fmtTitel(a)==='Text');const i=a&&a.querySelector(':scope > h3 > .info');if(!i)return;
  const t='Schrift, Größe, Farbe, Ausrichtung und Lesehilfe stellst du in der Formatleiste über der Folie ein.'+(aus?' Sie ist ausgeblendet: oben rechts über der Folie holst du sie mit „Format“ zurück.':'');i.dataset.tip=t;i.setAttribute('aria-label','Info: '+t)}
 function fmtZu(){const P=$('#fmtPop');if(P){P.hidden=true;P.innerHTML=''}$$('#fmtLeiste .fpk').forEach(b=>b.classList.remove('offen'))}
@@ -7522,7 +7522,7 @@ function dateiMenue(){const c=$('#ctx');if(!c.hidden&&c._datei){ctxSchliessen();
  {const v=mk('div');v.textContent='InTafel, Version '+BK_VERSION;v.style.cssText='font-size:12px;color:var(--grau);padding:4px 10px 2px';c.append(mk('hr'),v)}
  const r=$('#bDatei').getBoundingClientRect();c.hidden=false;c.style.left=Math.round(r.left)+'px';c.style.top=Math.round(r.bottom+4)+'px';c.querySelector('button:not(:disabled)').focus();
  ctxZu=e=>{if(!c.contains(e.target)&&!$('#bDatei').contains(e.target))ctxSchliessen()};setTimeout(()=>document.addEventListener('pointerdown',ctxZu,true),0)}
-const BK_VERSION='1.6.2';{const v=$('#bkVer');if(v)v.textContent='Version '+BK_VERSION}
+const BK_VERSION='1.6.3';{const v=$('#bkVer');if(v)v.textContent='Version '+BK_VERSION}
 $('#lHowto').onclick=()=>{htIcons();htReiter('ueber');const s=$('#htSuche');if(s){s.value='';htSuchen()}$('#dHowto').classList.add('auf');$('#dHowto [data-zu]').focus({preventScroll:true});$('#dHowto>div').scrollTop=0};
 function htReiter(k){document.querySelectorAll('#dHowto .htReiter button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.ht===k)));document.querySelectorAll('#dHowto .howto>section').forEach(s=>s.hidden=s.dataset.ht!==k);$('#dHowto>div').scrollTop=0}
 function htMarkWeg(H){H.querySelectorAll('mark').forEach(m=>{const p=m.parentNode;m.replaceWith(document.createTextNode(m.textContent));p.normalize()})}
@@ -7675,7 +7675,7 @@ function beispielTafel(){neueTafel();M.titel='Beispieltafel';M.einst=M.einst||{}
   auf('Ordnen: Sammeln',h=>h.replace('data-art="sammeln" ','data-art="sammeln" data-einpos="unten" ').replace('<section class="slide" ',`<section class="slide"${N2('Sammeln mit Eingabefeld unten: rechts unter „Eingabefeld“ oben oder unten wählen.')} `));
   auf('Ordnen: Achsenkreuz',h=>h.replace('<div class="wq" ','<div class="wq" data-eipos="1,91,30" ').replace('Ganze Karten statt Nummern: rechts unter „Anzeige“.','Ganze Karten statt Nummern: rechts unter „Anzeige“. Die Eingabeleiste ist hier nach links unten verschoben: Element auswählen und die Leiste ziehen.'));
   auf('Ordnen: Positionslinie',h=>h.replace('<div class="wq" ','<div class="wq" data-fpos="0,12,70,55" ').replace('Jeder Punkt hat einen eigenen Knopf.','Jeder Punkt hat einen eigenen Knopf. Die Fläche mit der Linie ist kleiner und verschoben: Element auswählen, Fläche ziehen, blaues Quadrat unten rechts für die Größe.'));
-  auf('Strukturieren: Mindmap',h=>h.replace('<div class="mm" ','<div class="mm" data-leipos="75,92" ').replace('<section class="slide" ',`<section class="slide"${N2('Die Klasse ergänzt Begriffe über die Leiste rechts unten. Im Bearbeiten ist sie sichtbar und lässt sich am Griff ⠿ verschieben. Lose Karte antippen, dann Zielkarte antippen hängt sie an.')} `));
+  auf('Strukturieren: Mindmap',h=>h.replace('<div class="mm" ','<div class="mm" data-leipos="42,92" ').replace('<section class="slide" ',`<section class="slide"${N2('Die Klasse ergänzt Begriffe über die Leiste unten. Im Bearbeiten ist sie sichtbar und lässt sich am Griff ⠿ verschieben. Lose Karte antippen, dann Zielkarte antippen hängt sie an.')} `));
   auf('Audio und Video mit Fragen',h=>h.replace('<div class="aud" ','<div class="aud" data-mitlesen="'+A2('Sprecherin: Heute geht es um das Leben in der Stadt. Wir hören, wie Menschen wohnen, arbeiten und ihre Freizeit verbringen.')+'" ').replace('dann mit Untertiteln.','dann mit Untertiteln. Das Audio hat einen Text zum Mitlesen (rechts unter „Mitlesen“).'));
   auf('Einstellungen für die ganze Tafel',h=>h.replace('Kreidetafel, Modern, Zeitung;','Kreidetafel, Modern, Zeitung, <b>Hoher Kontrast</b> (hell auf Schwarz, kräftige Schrift, dicke Linien);').replace('Startfolie, LK-Menü, Lesefenster.</li>','Startfolie, LK-Menü, Lesefenster, <b>Sterne der Stufen</b> über oder unter dem Kasten.</li><li><b>Im LK-Menü unter Hilfen</b> zusätzlich nur für dieses Gerät: Hoher Kontrast, Sterne unten.</li>'));
   /* Tippkarte */

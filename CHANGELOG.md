@@ -2,6 +2,11 @@
 
 Jede Freigabe bekommt eine Versionsnummer. Sie steht in InTafel auf dem Startbildschirm und unten im Datei-Menü.
 
+## v1.6.3 (22. Dezember 2026)
+
+- Bilder: „Punkte mit Infokasten“ und „Vorher und nachher“ lassen sich im Bild-Menü rechts wieder einschalten.
+- Beispieltafel: Die Eingabeleiste der Mindmap verdeckt keine Karte mehr.
+
 ## v1.6.2 (22. Dezember 2026)
 
 - Neu: Referentenansicht mit zwei Fenstern. Am Board läuft die Tafel, am PC stehen aktuelle Folie, nächste Schritte, Notizen, Uhr, Zeit seit dem Start, Timer, Folienliste und LK-Menü. Start in der gespeicherten Tafel über das Symbol unten im LK-Menü, auf Wunsch automatisch.
