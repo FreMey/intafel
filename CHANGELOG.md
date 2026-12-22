@@ -2,6 +2,17 @@
 
 Jede Freigabe bekommt eine Versionsnummer. Sie steht in InTafel auf dem Startbildschirm und unten im Datei-Menü.
 
+## v1.6.5 (22. Dezember 2026)
+
+- Neu: „Tafeln mit Claude erstellen“ auf dem Startbildschirm. Ein kostenloser Skill für die KI Claude baut nach Fach, Klasse und Thema eine fertige Tafel, die sich in InTafel weiterbearbeiten lässt. Nutzung auf eigene Gefahr.
+- Neu: Durchsichtigkeit. Ein Regler gilt für das ganze Element, ein zweiter nur für die Füllung.
+- Bewegte Bilder (GIF, WebP, APNG, AVIF und SVG) bleiben beim Einfügen und beim Import bewegt.
+- Neues Folien-Design „Escape Room“.
+- Ordnen: Bei „Reihenfolge“ und „Paare“ liegen die Karten im Unterricht von Anfang an gemischt.
+- Impressum und Datenschutz öffnen sich nur noch als Fenster in InTafel. Die bisherigen Adressen führen dorthin.
+- Drucken: Farben des Designs, Mindmap-Linien, Graphen und Figuren fehlen nicht mehr.
+- Fehler behoben: Tafeln, die in InTafel geöffnet und wieder gespeichert wurden, teilten sich im selben Browser ihre Eingaben. Schon betroffene Tafeln bekommen über Speichern › „Als eigenständige Kopie speichern“ wieder eigene.
+
 ## v1.6.4 (22. Dezember 2026)
 
 - Neu: Digitale Escape Rooms, zum Beispiel für Gruppen mit eigenen Geräten. Rechtsklick › Escape Room macht ein Element einsammelbar oder gibt ihm ein Schloss mit Zahlencode, Lösungswort oder Gegenstand. Das Element „Sammlung“ kann das Inventar zeigen.

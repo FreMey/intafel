@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.style.visibility='hidden';location.replace('../#skill')</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tafeln mit Claude erstellen | InTafel</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>
+:root{color-scheme:light dark;--bg:#e9edf1;--fl:#fff;--ink:#17212b;--linie:#d5dce3;--akz:#2f6f7e;--hell:#eef3f6;--grau:#5b6773;--warn:#b4321f}
+@media (prefers-color-scheme:dark){:root{--bg:#10161c;--fl:#1b242d;--ink:#e6ebf0;--linie:#33404c;--akz:#8dbdc8;--hell:#25313c;--grau:#a3afba;--warn:#f0907f}}
+*{box-sizing:border-box}
+body{margin:0;padding:20px 12px;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif}
+main{max-width:720px;margin:auto;background:var(--fl);border:1px solid var(--linie);border-radius:14px;padding:22px 24px}
+h1{margin:0 0 8px;font-size:24px}h2{margin:20px 0 4px;font-size:17px}p{margin:0 0 8px}a{color:var(--akz)}address{font-style:normal}
+.stand{color:var(--grau);font-size:14px}.kurz{background:var(--hell);border-radius:8px;padding:10px 14px;margin:0 0 8px}.kurz p{margin:0;overflow-wrap:anywhere}
+.dsKnopf{font-weight:700}.dsAchtung{border-left:4px solid var(--warn);padding-left:12px}
+.adrR{display:block;margin:2px 0 4px}.adrR .r{display:block;unicode-bidi:bidi-override;direction:rtl;text-align:left;width:max-content}
+nav{max-width:720px;margin:14px auto;text-align:center;font-size:14px}
+</style>
+</head>
+<body>
+<main>
+<h1>Tafeln mit Claude erstellen</h1>
+<p class="stand">Kostenloser Skill für die KI Claude</p>
+<div class="kurz"><p>Du nennst Fach, Klasse und Thema, Claude schlägt einen Folienplan vor und baut daraus eine fertige Tafel. Die Datei öffnest du am Smartboard im Browser. Ändern kannst du sie jederzeit in InTafel.</p></div>
+
+<h2>Einmal einrichten</h2>
+<p><a class="dsKnopf" href="https://intafel.de/skill/intafel-skill.zip" download target="_blank" rel="noopener">Skill herunterladen (ZIP, 2 MB)</a></p>
+<p class="dsAchtung"><b>Nutzung auf eigene Gefahr:</b> Der Skill lädt bei jeder Verwendung Anleitung und Programmcode aus dem öffentlichen <a href="https://github.com/FreMey/intafel" target="_blank" rel="noopener">Repository von InTafel</a>, und Claude führt den Code aus. Im Repository kannst du alles nachlesen.</p>
+<ol>
+<li>In Claude unter „Settings“ › „Capabilities“ die Codeausführung („Code execution and file creation“) einschalten, dazu den Netzzugang („Allow network egress“).</li>
+<li>In der Seitenleiste „Plugins“ öffnen, „Add“ und „Upload plugin“ wählen und die ZIP hochladen. Bei älterer Ansicht: „Customize“ › „Skills“ › „+“ › „Create skill“ › „Upload a skill“.</li>
+<li>Neuen Chat beginnen und zum Beispiel schreiben: „Erstelle mir eine Tafel für Geographie, Klasse 8, zum Thema Wetter und Klima.“</li>
+</ol>
+<p>Die ZIP nicht entpacken. In Schulkonten kann die Verwaltung eigene Skills gesperrt haben.</p>
+
+<h2>Updates</h2>
+<p>Der Skill holt sich bei jeder Verwendung die aktuelle Fassung von InTafel samt Anleitung von GitHub. Du musst ihn also nicht neu herunterladen. Ist GitHub nicht erreichbar, arbeitet er mit der Fassung aus der ZIP.</p>
+
+<h2>Ohne Installation ausprobieren</h2>
+<p>Codeausführung und Netzzugang müssen auch hier eingeschaltet sein. Dann diesen Text in einen neuen Chat kopieren und das Ende anpassen:</p>
+<div class="kurz dsSatz"><p id="skSatz">Lade mit git clone das Repository https://github.com/FreMey/intafel, lies skill/intafel/SKILL.md und erstelle mir nach dieser Anleitung eine Tafel für Geographie, Klasse 8, zum Thema Wetter und Klima.</p></div>
+<p>Das gilt nur für diesen einen Chat.</p>
+
+<h2>Gut zu wissen</h2>
+<ul>
+<li>Claude ist ein Angebot der Firma Anthropic und braucht ein eigenes Konto. Was du dort eingibst, verarbeitet Anthropic, nicht InTafel.</li>
+<li>Gib keine Namen oder andere Daten von Schülerinnen und Schülern ein.</li>
+<li>Prüfe Fakten und Lösungen, bevor du die Tafel im Unterricht einsetzt. Claude kann sich irren.</li>
+</ul>
+</main>
+<nav><a href="../">InTafel</a> · <a href="../datenschutz.html">Datenschutz</a> · <a href="../impressum.html">Impressum</a></nav>
+</body>
+</html>

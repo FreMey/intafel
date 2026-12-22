@@ -1,0 +1,19 @@
+# Arbeitsblatt zur Tafel
+
+Zu jeder Tafel kann ein digitales Arbeitsblatt in derselben Datei gehören. In InTafel wechselt man oben zwischen Tafel und AB und gibt es von dort weiter. Nur anlegen, wenn die Lehrkraft es bestellt.
+
+1. Das Beispiel ansehen. Es steht als JSON in `bk/beispiel.html`:
+   ```
+   python3 -c "import re,json,sys;t=open(sys.argv[1],encoding='utf-8').read();print(json.dumps(json.loads(re.search(r'id=\"bk-einstellungen\"[^>]*>(.*?)</script>',t,re.S)[1])['ab'],ensure_ascii=False,indent=1)[:60000])" "$T/bk/beispiel.html"
+   ```
+2. `ab.json` schreiben: `{"titel":"…","info":"…","nav":true,"reset":true,"bl":[…]}`. `bl` ist die Liste der Bausteine von oben nach unten, jeder mit eindeutiger `id` (Text). Typen und Felder nur so verwenden, wie sie im Beispiel vorkommen.
+3. Mit `--ab ab.json` an den Befehl `bauen` übergeben. Bei einer bestehenden Tafel den Schlüssel `ab` im Block `#bk-einstellungen` ändern (`<` als `\\u003c` schreiben) und `runde` ausführen.
+4. Das AB prüfen: `tafel.html` mit Playwright in `editor.html` öffnen, oben auf AB umschalten, Bildschirmfoto ansehen.
+
+**Typen:** `ueber` Zwischenüberschrift, `text` (mit `art` frei, kasten, aufgabe, merke, zitat, warn oder schreib), `karten`, `check`, `ordnen`, `zuordnen`, `sortieren`, `linie`, `mindmap`, `tabelle`, `bild`, `timer`, `qr`, `kdia`, `audio`, `video` (nur YouTube), `geo`, `graph`, `koord`, `tipps`, `sb` Satzbausteine, `samml` Sammlung oder Wortspeicher. `"samml":1` an einem Baustein nimmt ihn in die Sammlung auf.
+
+**Im Text möglich:** Lücken `<span class="luecke">`, Hilfen `<span class="hilfe">`, Fachbegriffe `<span class="fb" data-def="…">`, Links `<a href="https://…">`.
+
+**Geht im AB nicht:** Links zu Folien, Wippe, Achsenkreuz, Wirkungsgefüge, Zeichnen, Formen, eigene Videodateien. Weglassen und der Lehrkraft nennen.
+
+Dasselbe Bild bekommt in Tafel und AB dieselbe Bildbeschreibung.
