@@ -48,7 +48,7 @@ InTafel (https://intafel.de) ist ein kostenloser Editor für Unterrichtstafeln, 
 - **Sensible Themen** sachlich, ohne drastische Bilder.
 - **Keine Daten von Schülerinnen und Schülern** in Tafeln schreiben.
 
-**Nur auf Wunsch:** Arbeitsblatt, Stufen, Lesehilfe, Escape Room, Folienübergänge, Links, eingebettete Webseiten, PDF.
+**Nur auf Wunsch:** Arbeitsblatt, Stufen, Lesehilfe, Live-Folien, Escape Room, Folienübergänge, Links, eingebettete Webseiten, PDF.
 
 - Stufen: am Element `data-niveaus="2|3"`, Inhalte in `data-nv1` bis `data-nv3`, siehe `zeig "$T" "Differenzierung"`. Nicht `data-stufen`, das gehört zu Diagrammen und Graphen.
 - Lesehilfe: `data-silben="nurfarbe|bogen|farbe"` am Textelement, siehe `zeig "$T" "Lesehilfe"`.

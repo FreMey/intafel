@@ -2,6 +2,24 @@
 
 Jede Freigabe bekommt eine Versionsnummer. Sie steht in InTafel auf dem Startbildschirm und unten im Datei-Menü.
 
+## v1.6.7 (23. Dezember 2026)
+
+- Neu: Live-Folien. Freigegebene Elemente lassen sich im Unterricht verschieben und in der Größe ändern. Einschalten per Rechtsklick auf die Folie oder spontan im LK-Menü, dort auch zurücksetzen.
+- Neu auf Live-Folien: Das blaue Plus legt Notizzettel in fünf Farben, Text, Zeichnungen, Bilder, Timer, Uhr, Ampel, Lautstärke, Arbeitsform, Strichlisten und QR-Codes dazu. „Freie Folie“ öffnet eine leere Fläche. Langes Drücken auf ein Element hebt es hervor, zeigt es auf allen Folien oder löscht es.
+- Neu: Zielscheibe zur Reflexion mit der ganzen Klasse, auf Wunsch mit zweiter Runde zum Vergleich.
+- Neu: Verdecken. Fast jedes Element lässt sich per Rechtsklick abdecken, langes Drücken deckt es im Unterricht auf.
+- Neu: Uhr, Arbeitsform und Lautstärke-Anzeige als Tools.
+- Neu: Vorlage „Stundenbegleiter“ mit fünf Live-Folien unter „Fertige Tafeln“.
+- Neue Zeichenleiste für alle Zeichenflächen, mit einem Radierer für ganze Striche.
+- Timer: Auf Wunsch ertönt am Ende ein Ton (Datei › Tafel einrichten oder LK-Menü).
+- Startbildschirm oben neu gestaltet, Anleitung und Skill stehen jetzt in der Fußzeile. Neues Logo.
+- Rechts im Editor stehen Position, Größe und Durchsichtigkeit in einem gemeinsamen, zugeklappten Menü.
+- Ein Klick auf den orangefarbenen Punkt neben dem Titel öffnet das Speichern. „Blättern sperren“ steht jetzt im Rechtsklick auf die Folie.
+- Ausprobieren vergisst beim Beenden alle Eingaben.
+- Fehler behoben: In schmalen Strichlisten waren die Balken fast gleich lang.
+- Beispieltafel: sechs neue Folien. Kurs „Erste Schritte“: neue Folie zu Live-Folien.
+- Datenschutzhinweise um das Mikrofon und die Speicherung der Eingaben im Browser ergänzt.
+
 ## v1.6.6.1 (22. Dezember 2026)
 
 - Fehler behoben: Im Browser-Tab stand „InTafel (Arbeitsversion)“ statt des richtigen Titels.
