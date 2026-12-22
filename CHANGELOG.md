@@ -2,6 +2,20 @@
 
 Jede Freigabe bekommt eine Versionsnummer. Sie steht in InTafel auf dem Startbildschirm und unten im Datei-Menü.
 
+## v1.6 (22. Dezember 2026)
+
+- Neuer Look: Oberfläche „Klar“ ist Standard, dazu „Glas“ und „Klassisch“, jeweils hell, dunkel oder wie das Gerät (Datei › Programm-Einstellungen). Neues Logo und App-Symbol in Petrol.
+- Neue Folien-Designs: „Schlicht“ (Standard für neue Tafeln), „Schlicht dunkel“ und „Wolke“. Die selten genutzten Designs Kontrast, Sand und Meer sind entfallen; Tafeln, die sie nutzen, behalten sie.
+- Datei-Menü: „Tafel einrichten …“ für die Tafel und „Programm-Einstellungen …“ für diesen Browser (Oberfläche, Design und Schule/Name für neue Tafeln, eigene Designs, Daten löschen). „Weitergeben“ klappt seitlich aus.
+- Formatleiste neu geordnet: Durchgestrichen, Zeilenabstand als Feld mit − und +, Ausrichten als ein Menü (Umschalt+Klick oder langes Drücken: ganz mittig), Pinsel zum Format übertragen und entfernen, Textmarker je Farbe sofort sichtbar oder per Knopf. Lücke, Hilfe, Fachbegriff, Formel und Link stehen im Marker-Menü und schließen sich gegenseitig aus. Die Markierung bleibt beim Öffnen der Menüs erhalten.
+- Füllung, Rahmen und Linie gelten jetzt für alle Elemente gleich: A ist nur die Textfarbe. Formen haben eigene Farben für Umriss, Fläche und Text, Tabellenlinien stehen beim Rahmen. Alte Tafeln sehen unverändert aus.
+- Arbeitsblatt: Formatleiste genauso aufgebaut wie bei der Tafel.
+- Elementleiste: Menüs öffnen beim Darüberfahren mit der Maus.
+- LK-Menü in der Tafel: kleiner und ruhiger, Folienliste mit eigenem Scrollbereich, Hilfen übersichtlich in Zeilen, „Extras“ für PDF und Karten holen.
+- Verlauf als Hintergrund auch kreisförmig, mit Reglern für Mitte und Übergang.
+- Hoher Kontrast und Schlicht dunkel: Vorschaubilder links ebenfalls dunkel, Fotos und eigene Hintergründe bleiben unverändert.
+- Kürzere Erklärungen in den i-Symbolen, HowTo ergänzt. Fehler behoben: schwarzer Balken unter der Folie, Symbol-Formen.
+
 ## v1.5.6 (18. Dezember 2026)
 
 - Impressum (Seite und Fenster im Editor): Die Anschrift erscheint jetzt wie die Mailadresse erst nach Klick auf „Anschrift anzeigen“. Ohne JavaScript bleibt sie in geschützter Form lesbar.
