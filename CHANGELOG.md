@@ -2,6 +2,11 @@
 
 Jede Freigabe bekommt eine Versionsnummer. Sie steht in InTafel auf dem Startbildschirm und unten im Datei-Menü.
 
+## v1.6.7.1 (23. Dezember 2026)
+
+- Neu unter „Fertige Tafeln“: „Whiteout“, ein Escape Room zum Klimawandel für Klasse 9, mit Quellenfolie. Er wird erst beim Anklicken von intafel.de geladen und braucht dafür Internet.
+- Die obere Zeile mit dem Datei-Menü erscheint erst, wenn eine Tafel geöffnet oder angelegt ist.
+
 ## v1.6.7 (23. Dezember 2026)
 
 - Neu: Live-Folien. Freigegebene Elemente lassen sich im Unterricht verschieben und in der Größe ändern. Einschalten per Rechtsklick auf die Folie oder spontan im LK-Menü, dort auch zurücksetzen.
