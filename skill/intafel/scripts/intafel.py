@@ -16,15 +16,15 @@
   python3 intafel.py test TAFEL.html BILDORDNER
       Bildschirmfoto jeder Folie, Skriptfehler, und Rahmentest (blättert beim Antippen eines Elements nichts um?)
 """
-import sys, os, re, json, glob, gzip, shutil, tempfile, zipfile, argparse, html
+import sys, os, re, json, glob, shutil, tempfile, argparse, html
 try:
     from playwright.sync_api import sync_playwright
 except ImportError:
     raise SystemExit('Playwright fehlt. Zuerst ausführen: pip install playwright (falls nötig mit --break-system-packages)')
 
 HIER = os.path.dirname(os.path.abspath(__file__))
-BEIGELEGT = os.path.join(HIER, '..', 'assets', 'intafel.html.gz')
-KATALOG = os.path.join(HIER, '..', 'assets', 'katalog.zip')
+BEIGELEGT = os.path.join(HIER, '..', 'assets', 'intafel.html')
+KATALOG = os.path.join(HIER, '..', 'assets', 'katalog')
 
 
 def chrome():
@@ -52,7 +52,7 @@ def version(text):
 def laden(ordner, datei=None):
     os.makedirs(ordner, exist_ok=True)
     ziel = os.path.join(ordner, 'editor.html')
-    beigelegt = gzip.open(BEIGELEGT, 'rt', encoding='utf-8').read()
+    beigelegt = open(BEIGELEGT, encoding='utf-8').read()
     if datei in (None, 'mitgeliefert'):
         text, woher = beigelegt, 'Skillpaket'
     else:
@@ -147,8 +147,8 @@ def runde(bk, tafel, aus, stil=None):
 
 def holen(bk, ziel, neu=False):
     os.makedirs(ziel, exist_ok=True)
-    if not neu and version(open(bk, encoding='utf-8').read()) == version(gzip.open(BEIGELEGT, 'rt', encoding='utf-8').read()):
-        zipfile.ZipFile(KATALOG).extractall(ziel)
+    if not neu and version(open(bk, encoding='utf-8').read()) == version(open(BEIGELEGT, encoding='utf-8').read()):
+        shutil.copytree(KATALOG, ziel, dirs_exist_ok=True)
         print('fertig (mitgelieferter Katalog):', ziel)
         return
     tmp = os.path.join(tempfile.mkdtemp(), 'vorlage_roh.html')

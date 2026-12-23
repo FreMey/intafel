@@ -2,6 +2,21 @@
 
 Jede Freigabe bekommt eine Versionsnummer. Sie steht in InTafel auf dem Startbildschirm und unten im Datei-Menü.
 
+## v1.6.8 (23. Dezember 2026)
+
+- Neu unter Tools: Zufall. Gruppen auslosen, eine Reihenfolge bestimmen oder Karten ziehen, aus Nummern, eigenen Karten oder einer Klassenliste. Mit Runden, Rückseiten, Farben, „nie zusammen“ und „wer fehlt?“. Auf Live-Folien auch spontan über das blaue Plus.
+- Klassenlisten bleiben im eigenen Browser. Erst wenn du eine in einer Tafel auswählst, kommt eine Kopie in diese Tafel, und beim Speichern lässt sie sich durch Nummern ersetzen.
+- Neu: Links zu Folien können die Folie als Fenster über der aktuellen zeigen, auch von Karten und aus Tabellen heraus. Die Referentenansicht macht mit.
+- Neu: eigene Zeichen und Wörter zum Durchschalten in Tabellen und auf Karten, mit Farben und auf Wunsch mit einem Wert, der von Anfang an dasteht. Zeichen und beschriebene Zellen bleiben nach dem Neuladen stehen.
+- Neu: Fachbegriffe und Links zu Wörtern gehen jetzt auch auf Karten und in Tabellen.
+- Liste, Nummerierung und Absätze lassen sich für einzelne markierte Absätze eines Textkastens einstellen.
+- Folienvorschau behält beim Ziehen das Seitenverhältnis. In der Folienleiste zeigt ein kleines Symbol, wo ein anderer Übergang als der übliche eingestellt ist.
+- Behoben: „Alles aufdecken“ ließ verdeckte Geometrie-Figuren aus, die noch nicht gezeigt waren.
+- Tools und das Plus-Menü der Live-Folien sind nach Zweck sortiert.
+- Beispieltafel: drei neue Folien zu Zufall und eigenen Zeichen. HowTo ergänzt.
+- Freiwillig: Wer InTafel unterstützen möchte, findet im HowTo, im Impressum und auf dem Startbildschirm einen Link zu Ko-fi. Es wird nichts von dort geladen, der Datenschutzhinweis ist ergänzt.
+- Skill für Claude: Das Paket enthält keine weiteren Archive mehr, dadurch lässt es sich wieder in Claude hochladen.
+
 ## v1.6.7.2 (23. Dezember 2026)
 
 - Neu: Schrift ABeeZee zum Lesenlernen, mit rundem a und einem kleinen l, das sich vom großen I unterscheidet. Sie ist wie alle Schriften eingebettet, es wird nichts von Google geladen.
