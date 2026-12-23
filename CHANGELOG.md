@@ -2,6 +2,11 @@
 
 Jede Freigabe bekommt eine Versionsnummer. Sie steht in InTafel auf dem Startbildschirm und unten im Datei-Menü.
 
+## v1.6.7.2 (23. Dezember 2026)
+
+- Neu: Schrift ABeeZee zum Lesenlernen, mit rundem a und einem kleinen l, das sich vom großen I unterscheidet. Sie ist wie alle Schriften eingebettet, es wird nichts von Google geladen.
+- Beispieltafel: Schriftprobe auf der Folie „Textarten“.
+
 ## v1.6.7.1 (23. Dezember 2026)
 
 - Neu unter „Fertige Tafeln“: „Whiteout“, ein Escape Room zum Klimawandel für Klasse 9, mit Quellenfolie. Er wird erst beim Anklicken von intafel.de geladen und braucht dafür Internet.
