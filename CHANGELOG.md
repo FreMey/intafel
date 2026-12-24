@@ -2,6 +2,18 @@
 
 Jede Freigabe bekommt eine Versionsnummer. Sie steht in InTafel auf dem Startbildschirm und unten im Datei-Menü.
 
+## v1.6.9 (24. Dezember 2026)
+
+- Neu: Seitenformat in Datei › Tafel einrichten. 16:9, 4:3 für ältere Beamer oder flexibel: Dann füllt der Hintergrund jeden Bildschirm, ohne dass etwas verdeckt wird. Der Wechsel auf 4:3 verteilt die Elemente neu, zurück auf 16:9 liegt alles wie vorher.
+- Neu: „Auf Geräten ansehen“ zeigt die Tafel auf Smartboard, Laptop, Beamer, Tablet und Handy und nennt, was herausragt oder nicht in seinen Kasten passt.
+- Größere Schrift überlappt nicht mehr: Kästen wachsen in freien Platz, sonst bleibt die Schrift dort kleiner.
+- Neu unter Weitere Elemente: Noten. Melodie, Schlagzeug und Rhythmus schreiben, anhören und Takt für Takt zeigen, auch mit bis zu sechs Stimmen. Dazu Aufgaben: Noten benennen, Noten setzen, Takt vervollständigen.
+- Neu: „Tafel nur zeigen“ auf dem Startbildschirm (intafel.de/#zeigen). Eine gespeicherte Tafel startet sofort im Browser, auch wenn das Gerät keine HTML-Dateien öffnet. Hochgeladen wird nichts, Eingaben sind nach dem Beenden weg. Der Datenschutzhinweis ist ergänzt.
+- Neu beim Drucken: „Schritt für Schritt“ macht aus jedem Aufdeckschritt eine eigene Seite. So lässt sich eine Tafel als PDF nacheinander zeigen.
+- Ist JavaScript gesperrt, zeigt eine neu gespeicherte Tafel jetzt einen Hinweis statt einer leeren Fläche.
+- Behoben: Der Startbildschirm nutzt auf einem hochkant gehaltenen Tablet jetzt den ganzen Bildschirm.
+- Beispieltafel: zwei neue Folien zu Noten. HowTo ergänzt.
+
 ## v1.6.8 (23. Dezember 2026)
 
 - Neu unter Tools: Zufall. Gruppen auslosen, eine Reihenfolge bestimmen oder Karten ziehen, aus Nummern, eigenen Karten oder einer Klassenliste. Mit Runden, Rückseiten, Farben, „nie zusammen“ und „wer fehlt?“. Auf Live-Folien auch spontan über das blaue Plus.
