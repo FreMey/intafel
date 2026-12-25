@@ -2,6 +2,25 @@
 
 Jede Freigabe bekommt eine Versionsnummer. Sie steht in InTafel auf dem Startbildschirm und unten im Datei-Menü.
 
+## v1.7 (25. Dezember 2026)
+
+InTafel lässt sich jetzt einheitlicher bedienen. Das Aussehen bleibt, bestehende Tafeln laufen unverändert weiter.
+
+- Neu: Suche. Die Lupe oben rechts oder Strg+F findet Elemente, Einstellungen, Befehle und Text auf den Folien und springt direkt hin. Die Tasten lassen sich in den Programm-Einstellungen ändern.
+- Neu: Nach dem Speichern sagt InTafel, wenn etwas fehlt oder nicht passt, zum Beispiel ein Bild, ein Linkziel oder Text, der aus seinem Kasten ragt. Du kannst dir die Stellen nacheinander zeigen lassen.
+- Neuer Text und neue Karten sind sofort zum Schreiben offen. Neue Elemente landen nie mehr unten fast außerhalb der Folie. Ein Doppelklick schreibt oder springt in das passende Feld rechts.
+- „Erscheint“ und „Zeigen“ stehen bei jedem Element ganz oben. Ein Element kann mit einem anderen zusammen erscheinen oder davor eingeschoben werden. Zwischen den Schritten entstehen keine Lücken mehr.
+- Alle Arten im Menü Ordnen lassen sich ineinander umwandeln, die Kartentexte kommen mit. Entfällt dabei etwas, fragt InTafel vorher nach.
+- An und aus ist überall ein einziger Knopf, eingeschaltet ist er farbig. Zeilen und Karten löscht man überall mit ×, darunter kommt die nächste dazu. Im Unterricht heißt der Neustart einheitlich „Neu“.
+- Aufzählungen und Nummerierungen gelten nur noch für die Zeilen, die du markiert hast.
+- Weniger zu lesen: Seltene Einstellungen sind eingeklappt, viele i-Knöpfe und doppelte Texte beim Darüberfahren sind weg.
+- Sammlung, Rückblick und Satzbausteine stehen jetzt unter Tools.
+- Das Datei-Menü ist schlanker und klappt beim Darüberfahren auf. „So funktioniert InTafel“ ist jetzt auch dort zu finden. Die Programm-Einstellungen sind neu geordnet.
+- Die Seitenleisten blendest du aus, indem du ihren Rand ganz zur Seite ziehst. Der Knopf zum Einblenden erscheint nur, wenn eine Leiste zu ist.
+- „Deckkraft“ ersetzt „Durchsichtigkeit“: 100 % ist voll sichtbar.
+- Behoben: Ein Doppelklick auf Ampel oder Zufall schrieb die Anzeige als Text in die Tafel. „Alles aufdecken“ und „Alles zudecken“ gelten jetzt auch für Karten mit Tipps.
+- Beispieltafel, HowTo und Arbeitsblatt benutzen dieselben Namen.
+
 ## v1.6.9 (24. Dezember 2026)
 
 - Neu: Seitenformat in Datei › Tafel einrichten. 16:9, 4:3 für ältere Beamer oder flexibel: Dann füllt der Hintergrund jeden Bildschirm, ohne dass etwas verdeckt wird. Der Wechsel auf 4:3 verteilt die Elemente neu, zurück auf 16:9 liegt alles wie vorher.
