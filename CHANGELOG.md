@@ -2,6 +2,21 @@
 
 Jede Freigabe bekommt eine Versionsnummer. Sie steht in InTafel auf dem Startbildschirm und unten im Datei-Menü.
 
+## v1.7.1 (26. Dezember 2026)
+
+- Neu beim Klimadiagramm: „Station suchen“ lädt die Klimawerte von rund 3300 Orten weltweit, für 1961 bis 1990 und 1991 bis 2020 (Deutscher Wetterdienst, CC BY 4.0). Bis zu sechs Orte oder Zeiträume lassen sich vergleichen, zum Umschalten oder in einem Diagramm. Dazu die Darstellungen Atlas und Schulbuch, humide und aride Monate sind markiert.
+- Neu bei Geometrie: Ecken direkt auf der Folie ziehen, sie rasten bei rechten Winkeln und gleichen Längen ein. Neue Formen von Trapez bis Vieleck, genaue Längen und Winkel, Beschriftungen zum Verschieben.
+- Neu bei Noten: Werkzeugleiste direkt an den Noten, Klaviatur und Drumset zum Antippen, Liedtext direkt unter den Noten schreiben, mehrere Noten auf einmal markieren und verschieben. „Takt wiederholen“ setzt jetzt echte Wiederholungszeichen.
+- Neu: Tabellen für Diagramme, Klimadaten, Ordnen, Zufall und Klassenlisten öffnen sich als Fenster am Element, auf Wunsch groß oder minimiert.
+- Neu bei Tabellen: Griffe für ganze Zeilen und Spalten, Einfügen und Löschen per Rechtsklick.
+- Zuschneiden: Verschieben und Zoom direkt am Bild.
+- Arbeitsform: vier weitere Formen (Plenum, Präsentation, Stationen, Stillarbeit). Rechts wählst du, ob Antippen wechselt oder weiterblättert.
+- Punkte auf Bildern können eigene Zeichen haben, die Erklärung unter der Zielscheibe lässt sich ändern.
+- Die Referentenansicht startet auf Wunsch von selbst, immer oder nur bei zweitem Bildschirm.
+- Regler und Textfelder rechts wirken sofort beim Ziehen und Tippen. „Raster“ zeichnet überall feine Linien.
+- Kurs „Erste Schritte mit InTafel“: Schritte und Bilder zeigen jetzt die aktuelle Bedienung.
+- Beispieltafel: neue Folie zu Schlagzeugnoten, Klimadiagramm, Geometrie und Bildpunkte erweitert. HowTo und Datenschutzhinweis ergänzt.
+
 ## v1.7 (25. Dezember 2026)
 
 InTafel lässt sich jetzt einheitlicher bedienen. Das Aussehen bleibt, bestehende Tafeln laufen unverändert weiter.
