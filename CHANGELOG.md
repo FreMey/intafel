@@ -2,6 +2,15 @@
 
 Jede Freigabe bekommt eine Versionsnummer. Sie steht in InTafel auf dem Startbildschirm und unten im Datei-Menü.
 
+## v1.7.3.1 (26. Dezember 2026)
+
+- Das Zitat hat im Design „Standard“ ein großes Anführungszeichen im Rahmen statt eines Namensreiters. Rechts unter „Text“ lässt es sich ausschalten, in anderen Designs einschalten.
+- Reihenfolgen (Ordnen auf der Tafel, Reihenfolge im Arbeitsblatt) änderst du durch Ziehen am Griff oder mit den Pfeiltasten.
+- Bei mehr als vier Möglichkeiten steht rechts ein Ausklappfeld, sonst Knöpfe. Bei der Geometrie zeigt es die Formen als Bild.
+- Einheitlichere Wörter: ganze Sätze vor „einschalten“ und „ausschalten“, überall „Karten“ statt „Kärtchen“, rote Kreuze zum Löschen.
+- Ungesicherte Tafel: Das Fenster „Tafel schließen?“ sieht aus wie alle anderen Rückfragen.
+- Die Beispielfolie zum Klimadiagramm erklärt jetzt auch, wie du Klimadaten importierst.
+
 ## v1.7.3 (26. Dezember 2026)
 
 - Neue Optik: Neue Tafeln starten im Design „Standard“ mit Namensreitern an Merkkasten, Zitat, Warnkasten und Hinweis. Dazu kommt das Design „Textmarker“. „Schlicht“ gibt es weiter, vorhandene Tafeln behalten ihr Design.
