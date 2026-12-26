@@ -2,6 +2,11 @@
 
 Jede Freigabe bekommt eine Versionsnummer. Sie steht in InTafel auf dem Startbildschirm und unten im Datei-Menü.
 
+## v1.7.3.2 (26. Dezember 2026)
+
+- Arbeitsblatt: Die Spaltennamen beim Ordnen in Bereiche sind in allen Designs gut lesbar.
+- Arbeitsblatt drucken: Titel, Tabellenköpfe und Spaltennamen stehen dunkel auf Weiß und werden nicht mehr blassgrau. Im Design „Modern“ gilt das auch für die Überschriften.
+
 ## v1.7.3.1 (26. Dezember 2026)
 
 - Das Zitat hat im Design „Standard“ ein großes Anführungszeichen im Rahmen statt eines Namensreiters. Rechts unter „Text“ lässt es sich ausschalten, in anderen Designs einschalten.
