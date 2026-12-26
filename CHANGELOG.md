@@ -2,6 +2,19 @@
 
 Jede Freigabe bekommt eine Versionsnummer. Sie steht in InTafel auf dem Startbildschirm und unten im Datei-Menü.
 
+## v1.7.2 (26. Dezember 2026)
+
+- Neu: Noten im Arbeitsblatt. Schreiben wie auf der Tafel, die Klasse hört sie sich über einen Abspieler an, angetippte Lücken zeigen die Lösung.
+- Alle Einstellungen stehen in einem Fenster (Datei › Einstellungen): oben „InTafel auf diesem Gerät“, darunter „Diese Tafel“.
+- Das LK-Menü richtest du jetzt an einem Abbild des Menüs ein: Punkte ein- und ausschalten, Bereiche verschieben.
+- Rechtsklick auf Elemente und Folien: kürzere Menüs mit den Gruppen Link, Im Unterricht, Anordnen und Text.
+- Rückfragen sehen überall gleich aus. Beim Umwandeln eines Elements steht vorher da, was entfällt.
+- Fenster haben ihre Knöpfe immer unten rechts und schließen mit Escape.
+- Rechts neben der Folie stehen „Darstellung“ und „Im Unterricht“ bei allen Elementen an derselben Stelle. Im Arbeitsblatt heißen die Einstellungen wie auf der Tafel.
+- Punkte auf Bildern lassen sich im Arbeitsblatt einzeln löschen.
+- Behoben: Die Taste M öffnete das LK-Menü manchmal in anderer Reihenfolge als der Knopf. Abgeschnittene Knopftexte sind wieder ganz zu lesen.
+- Kurs „Erste Schritte mit InTafel“, HowTo und Beispieltafel zeigen die neuen Wege.
+
 ## v1.7.1 (26. Dezember 2026)
 
 - Neu beim Klimadiagramm: „Station suchen“ lädt die Klimawerte von rund 3300 Orten weltweit, für 1961 bis 1990 und 1991 bis 2020 (Deutscher Wetterdienst, CC BY 4.0). Bis zu sechs Orte oder Zeiträume lassen sich vergleichen, zum Umschalten oder in einem Diagramm. Dazu die Darstellungen Atlas und Schulbuch, humide und aride Monate sind markiert.

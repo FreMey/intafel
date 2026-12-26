@@ -10,7 +10,7 @@ Zu jeder Tafel kann ein digitales Arbeitsblatt in derselben Datei gehören. In I
 3. Mit `--ab ab.json` an den Befehl `bauen` übergeben. Bei einer bestehenden Tafel den Schlüssel `ab` im Block `#bk-einstellungen` ändern (`<` als `\\u003c` schreiben) und `runde` ausführen.
 4. Das AB prüfen: `tafel.html` mit Playwright in `editor.html` öffnen, oben auf AB umschalten, Bildschirmfoto ansehen.
 
-**Typen:** `ueber` Zwischenüberschrift, `text` (mit `art` frei, kasten, aufgabe, merke, zitat, warn oder schreib), `karten`, `check`, `ordnen`, `zuordnen`, `sortieren`, `linie`, `mindmap`, `tabelle`, `bild`, `timer`, `qr`, `kdia`, `audio`, `video` (nur YouTube), `geo`, `graph`, `koord`, `tipps`, `sb` Satzbausteine, `samml` Sammlung oder Wortspeicher. `"samml":1` an einem Baustein nimmt ihn in die Sammlung auf.
+**Typen:** `ueber` Zwischenüberschrift, `text` (mit `art` frei, kasten, aufgabe, merke, zitat, warn oder schreib), `karten`, `check`, `ordnen`, `zuordnen`, `sortieren`, `linie`, `mindmap`, `tabelle`, `bild`, `timer`, `qr`, `kdia`, `audio`, `video` (nur YouTube), `geo`, `graph`, `koord`, `tipps`, `sb` Satzbausteine, `samml` Sammlung oder Wortspeicher, `noten` Noten (`at` = die `data-`Angaben des Elements „Noten“ ohne `data-`, `fs` = Notengröße, etwa 22; Anhören geht über einen Abspieler, angetippte Lücken zeigen die Lösung). `"samml":1` an einem Baustein nimmt ihn in die Sammlung auf.
 
 **Im Text möglich:** Lücken `<span class="luecke">`, Hilfen `<span class="hilfe">`, Fachbegriffe `<span class="fb" data-def="…">`, Links `<a href="https://…">`.
 
