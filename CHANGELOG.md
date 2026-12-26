@@ -2,6 +2,19 @@
 
 Jede Freigabe bekommt eine Versionsnummer. Sie steht in InTafel auf dem Startbildschirm und unten im Datei-Menü.
 
+## v1.7.3 (26. Dezember 2026)
+
+- Neue Optik: Neue Tafeln starten im Design „Standard“ mit Namensreitern an Merkkasten, Zitat, Warnkasten und Hinweis. Dazu kommt das Design „Textmarker“. „Schlicht“ gibt es weiter, vorhandene Tafeln behalten ihr Design.
+- Namensreiter lassen sich bei jedem Text einschalten, ein Doppelklick auf den Reiter ändert die Aufschrift.
+- „Glas“ in Petrol und Sand, „Wolke“ in Himmelblau. Tafeln mit der bisherigen „Wolke“ bleiben, wie sie sind.
+- Eigene gezeichnete Symbole statt Emojis für Stundenverlauf, Arbeitsform und Lautstärke. Emojis in vorhandenen Tafeln bleiben erhalten.
+- Karten beim Ordnen werden so groß, wie der Platz es zulässt, Paare rasten als ein Stück ein. Wertequadrat, Achsenkreuz, Positionslinie und Wippe sind klarer gegliedert.
+- Strichlisten wahlweise mit Fünferstrichen. Der Timer läuft als Ring ab, die Ampel hat ein Gehäuse, Karten mit Rückseite zeigen eine umgeknickte Ecke.
+- Knöpfe, Farben und Diagramme folgen überall dem gewählten Design. Bilder, Videos und Webseiten haben denselben Platzhalter.
+- Oberfläche: Wahlknöpfe stehen als eine Leiste zusammen, die Folienleiste ist ruhiger, Ausklappfelder sehen überall gleich aus. Die Nummern beim Aufdecken stehen neben dem Kasten statt auf dem Text.
+- Arbeitsblatt: Das Sprungmenü ist eine Zeile „Inhalt“ zum Aufklappen.
+- Beispieltafel mit Satellitenbildern (Copernicus Sentinel-2) und einem Küstenfoto. Der Kurs „Erste Schritte mit InTafel“ zeigt die neue Oberfläche.
+
 ## v1.7.2 (26. Dezember 2026)
 
 - Neu: Noten im Arbeitsblatt. Schreiben wie auf der Tafel, die Klasse hört sie sich über einen Abspieler an, angetippte Lücken zeigen die Lösung.

@@ -9,7 +9,7 @@
       Version sofort, für eine neuere Version etwa 3 bis 4 Minuten.
   python3 intafel.py zeig ORDNER [NAME ...]
       gibt das HTML der passenden Folien aus Katalog und Beispieltafel aus, ohne NAME das Verzeichnis
-  python3 intafel.py bauen ORDNER FOLIEN.html AUSGABE.html --titel "..." --key tafel-thema-9 [--design Schlicht] [--ab ab.json]
+  python3 intafel.py bauen ORDNER FOLIEN.html AUSGABE.html --titel "..." --key tafel-thema-9 [--design Standard] [--ab ab.json]
       setzt die <section>-Folien ins Grundgerüst, prüft sie durch Öffnen und Speichern in InTafel, setzt das Design
   python3 intafel.py runde ORDNER TAFEL.html AUSGABE.html [DESIGN]
       dasselbe für eine bestehende Tafel, sie behält ohne DESIGN ihr Aussehen
@@ -134,8 +134,10 @@ def runde(bk, tafel, aus, stil=None):
         b, pg, fehler = seite(p, bk)
         oeffnen(pg, tafel)
         if stil:
-            design(pg, 'Schlicht')  # Bausteine im Katalog sind „Schlicht“, erst danach ersetzt InTafel ihre Farben
-            if stil != 'Schlicht':
+            # Bausteine im Katalog tragen das Design neuer Tafeln (seit InTafel 1.7.3 „Standard“), erst danach ersetzt InTafel ihre Farben
+            grund = 'Standard' if tuple(map(int, (version(open(bk, encoding='utf-8').read()) or '0').split('.'))) >= (1, 7, 3) else 'Schlicht'
+            design(pg, grund)
+            if stil not in (grund, 'Standard'):
                 design(pg, stil)
         speichern(pg, aus)
         b.close()
@@ -358,7 +360,7 @@ if __name__ == '__main__':
         for n in ('ordner', 'folien', 'aus'):
             q.add_argument(n)
         q.add_argument('--titel', required=True); q.add_argument('--key', required=True)
-        q.add_argument('--design', default='Schlicht'); q.add_argument('--ab')
+        q.add_argument('--design', default='Standard'); q.add_argument('--ab')
         o = q.parse_args(a[1:])
         bauen(o.ordner, o.folien, o.aus, o.titel, o.key, o.design, o.ab)
     elif a[:1] == ['runde'] and len(a) in (4, 5):

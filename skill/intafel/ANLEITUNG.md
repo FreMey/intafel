@@ -56,7 +56,7 @@ InTafel (https://intafel.de) ist ein kostenloser Editor für Unterrichtstafeln, 
 ## Voreinstellungen, die die Lehrkraft ändern kann
 
 - Quellen stehen im Chat, nicht auf der Tafel (außer unter Bildern und Diagrammen).
-- Design „Schlicht“.
+- Design „Standard“.
 - Bilder bekommen eine kurze Bildbeschreibung im `alt`.
 - Sprache Deutsch.
 
