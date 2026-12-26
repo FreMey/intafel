@@ -2,6 +2,10 @@
 
 Jede Freigabe bekommt eine Versionsnummer. Sie steht in InTafel auf dem Startbildschirm und unten im Datei-Menü.
 
+## v1.7.3.3 (26. Dezember 2026)
+
+- Startseite aufgeräumt: Der Name ist größer, die Beispiele stehen rechts neben dem Text und das Bild sitzt jetzt an der Blankotafel. Die Fußzeile ist schlichter.
+
 ## v1.7.3.2 (26. Dezember 2026)
 
 - Arbeitsblatt: Die Spaltennamen beim Ordnen in Bereiche sind in allen Designs gut lesbar.
