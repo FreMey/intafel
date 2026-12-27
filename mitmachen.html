@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="format-detection" content="telephone=no">
+<title>Mitmachen</title>
+<link rel="icon" href="/favicon.svg">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:#f3f3f1;color:#1d1d1d;font:18px/1.3 "Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+#app{min-height:100%;max-width:560px;margin:0 auto;padding:16px 16px calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px}
+h1{font-size:21px;line-height:1.2;margin:0;color:#24606e;overflow-wrap:anywhere}
+button{font:inherit;color:inherit;background:#fff;border:2px solid #8a979d;border-radius:10px;min-height:52px;padding:4px 12px;cursor:pointer;touch-action:manipulation}
+button.v{background:#24606e;border-color:#24606e;color:#fff;font-weight:700}
+button:focus-visible,.pt:focus-visible{outline:3px solid #1d1d1d;outline-offset:2px}
+.kopf{display:flex;gap:10px;align-items:center}
+.gb{flex:none;width:40px;height:40px;border-radius:50%;background:#24606e;color:#fff;font-weight:700;font-size:21px;display:flex;align-items:center;justify-content:center}
+.wahl{display:grid;grid-template-columns:1fr 1fr;gap:10px}.wahl button{min-height:78px;font-size:32px;font-weight:700}
+.klein{font-size:16px;color:#48565e;margin:0}
+.unten{margin-top:auto;display:flex;gap:10px}.unten button{flex:1}
+.teile{display:flex;flex-direction:column;gap:14px}
+.feld{position:relative;width:100%;aspect-ratio:1;max-height:calc(100vh - 290px);min-height:250px;background:linear-gradient(90deg,#fdf0e8 50%,#e8f1fa 50%);border:2px solid #8a979d;border-radius:8px;touch-action:none;user-select:none;-webkit-user-select:none;overflow:hidden;cursor:crosshair}
+.feld .h{position:absolute;left:0;right:0;top:50%;height:3px;margin-top:-1.5px;background:#1d1d1d}
+.feld .s{position:absolute;top:0;bottom:0;left:50%;border-left:2px dashed #6b6b6b;margin-left:-1px}
+.feld b{position:absolute;font-size:16px;line-height:1.15;background:rgba(255,255,255,.85);border-radius:4px;padding:1px 5px;max-width:46%;overflow-wrap:anywhere;pointer-events:none}
+.feld .o{top:4px;left:50%;transform:translateX(-50%);max-width:90%}.feld .u{bottom:4px;left:50%;transform:translateX(-50%);max-width:90%}
+.feld .l{left:4px;bottom:calc(50% + 5px)}.feld .r{right:4px;bottom:calc(50% + 5px);text-align:right}
+.pt{position:absolute;width:38px;height:38px;margin:-19px 0 0 -19px;padding:0;min-height:0;border:2px solid #fff;border-radius:50%;background:#24606e;color:#fff;font-weight:700;font-size:18px;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(0,0,0,.45);touch-action:none;cursor:grab}
+.pt.a{z-index:2;box-shadow:0 0 0 4px #ffd23f,0 1px 8px rgba(0,0,0,.5)}
+.pt.z{width:46px;height:46px;margin:-23px 0 0 -23px;cursor:grabbing}
+.karte{background:#fff;border:3px solid #24606e;border-radius:10px;padding:10px 13px;font-size:19px;line-height:1.25;min-height:71px;overflow-wrap:anywhere}
+.karte b{margin-right:8px}
+.nr{display:flex;flex-wrap:wrap;gap:7px;justify-content:center}
+.nr button{width:42px;height:42px;min-height:0;padding:0;border-radius:50%;font-weight:700;font-size:18px}
+.nr button.da{border-color:#1f7a3d;color:#1f7a3d}.nr button.v,.nr button.v.da{background:#24606e;border-color:#24606e;color:#fff}
+.qr{background:#fff;border-radius:12px;padding:6px;width:100%;max-width:min(100%,62vh);margin:0 auto}.qr svg{display:block;width:100%}
+.code{text-align:center;font-weight:700;font-size:23px;letter-spacing:.03em;line-height:1.35;overflow-wrap:break-word}
+.hinw{background:#fff4cf;border:2px solid #c99a00;border-radius:10px;padding:10px 13px;margin:0}
+.fuss{text-align:center;font-size:14px}.fuss a{color:#48565e;display:inline-block;padding:6px}
+@media(min-width:700px),(orientation:landscape) and (min-width:560px){
+ #app{max-width:1100px}
+ .teile{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;align-items:start}
+ .feld{max-height:calc(100vh - 160px)}
+ .wahl{grid-template-columns:repeat(5,1fr)}
+ .qr{max-width:min(100%,72vh)}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<noscript>Diese Seite braucht JavaScript.</noscript>
+<script>
+/* QR Code generator library, Copyright (c) Project Nayuki, MIT License, https://www.nayuki.io/page/qr-code-generator-library */
+function bkQrGen(){"use strict";var qrcodegen;!function(t){class e{static encodeText(r,n){const o=t.QrSegment.makeSegments(r);return e.encodeSegments(o,n)}static encodeBinary(r,n){const o=t.QrSegment.makeBytes(r);return e.encodeSegments([o],n)}static encodeSegments(t,n,i=1,a=40,h=-1,l=!0){if(!(e.MIN_VERSION<=i&&i<=a&&a<=e.MAX_VERSION)||h<-1||h>7)throw new RangeError("Invalid value");let u,c;for(u=i;;u++){const r=8*e.getNumDataCodewords(u,n),o=s.getTotalBits(t,u);if(o<=r){c=o;break}if(u>=a)throw new RangeError("Data too long")}for(const t of[e.Ecc.MEDIUM,e.Ecc.QUARTILE,e.Ecc.HIGH])l&&c<=8*e.getNumDataCodewords(u,t)&&(n=t);let d=[];for(const e of t){r(e.mode.modeBits,4,d),r(e.numChars,e.mode.numCharCountBits(u),d);for(const t of e.getData())d.push(t)}o(d.length==c);const f=8*e.getNumDataCodewords(u,n);o(d.length<=f),r(0,Math.min(4,f-d.length),d),r(0,(8-d.length%8)%8,d),o(d.length%8==0);for(let t=236;d.length<f;t^=253)r(t,8,d);let m=[];for(;8*m.length<d.length;)m.push(0);return d.forEach((t,e)=>m[e>>>3]|=t<<7-(7&e)),new e(u,n,m,h)}constructor(t,r,n,s){if(this.version=t,this.errorCorrectionLevel=r,this.modules=[],this.isFunction=[],t<e.MIN_VERSION||t>e.MAX_VERSION)throw new RangeError("Version value out of range");if(s<-1||s>7)throw new RangeError("Mask value out of range");this.size=4*t+17;let i=[];for(let t=0;t<this.size;t++)i.push(!1);for(let t=0;t<this.size;t++)this.modules.push(i.slice()),this.isFunction.push(i.slice());this.drawFunctionPatterns();const a=this.addEccAndInterleave(n);if(this.drawCodewords(a),-1==s){let t=1e9;for(let e=0;e<8;e++){this.applyMask(e),this.drawFormatBits(e);const r=this.getPenaltyScore();r<t&&(s=e,t=r),this.applyMask(e)}}o(0<=s&&s<=7),this.mask=s,this.applyMask(s),this.drawFormatBits(s),this.isFunction=[]}getModule(t,e){return 0<=t&&t<this.size&&0<=e&&e<this.size&&this.modules[e][t]}drawFunctionPatterns(){for(let t=0;t<this.size;t++)this.setFunctionModule(6,t,t%2==0),this.setFunctionModule(t,6,t%2==0);this.drawFinderPattern(3,3),this.drawFinderPattern(this.size-4,3),this.drawFinderPattern(3,this.size-4);const t=this.getAlignmentPatternPositions();t.forEach((e,r)=>{t.forEach((n,o)=>{0==r&&0==o||0==r&&o==t.length-1||r==t.length-1&&0==o||this.drawAlignmentPattern(e,n)})}),this.drawFormatBits(0),this.drawVersion()}drawFormatBits(t){const e=this.errorCorrectionLevel.formatBits<<3|t;let r=e;for(let t=0;t<10;t++)r=r<<1^1335*(r>>>9);const s=21522^(e<<10|r);o(s>>>15==0);for(let t=0;t<=5;t++)this.setFunctionModule(8,t,n(s,t));this.setFunctionModule(8,7,n(s,6)),this.setFunctionModule(8,8,n(s,7)),this.setFunctionModule(7,8,n(s,8));for(let t=9;t<15;t++)this.setFunctionModule(14-t,8,n(s,t));for(let t=0;t<8;t++)this.setFunctionModule(this.size-1-t,8,n(s,t));for(let t=8;t<15;t++)this.setFunctionModule(8,this.size-15+t,n(s,t));this.setFunctionModule(8,this.size-8,!0)}drawVersion(){if(this.version<7)return;let t=this.version;for(let e=0;e<12;e++)t=t<<1^7973*(t>>>11);const e=this.version<<12|t;o(e>>>18==0);for(let t=0;t<18;t++){const r=n(e,t),o=this.size-11+t%3,s=Math.floor(t/3);this.setFunctionModule(o,s,r),this.setFunctionModule(s,o,r)}}drawFinderPattern(t,e){for(let r=-4;r<=4;r++)for(let n=-4;n<=4;n++){const o=Math.max(Math.abs(n),Math.abs(r)),s=t+n,i=e+r;0<=s&&s<this.size&&0<=i&&i<this.size&&this.setFunctionModule(s,i,2!=o&&4!=o)}}drawAlignmentPattern(t,e){for(let r=-2;r<=2;r++)for(let n=-2;n<=2;n++)this.setFunctionModule(t+n,e+r,1!=Math.max(Math.abs(n),Math.abs(r)))}setFunctionModule(t,e,r){this.modules[e][t]=r,this.isFunction[e][t]=!0}addEccAndInterleave(t){const r=this.version,n=this.errorCorrectionLevel;if(t.length!=e.getNumDataCodewords(r,n))throw new RangeError("Invalid argument");const s=e.NUM_ERROR_CORRECTION_BLOCKS[n.ordinal][r],i=e.ECC_CODEWORDS_PER_BLOCK[n.ordinal][r],a=Math.floor(e.getNumRawDataModules(r)/8),h=s-a%s,l=Math.floor(a/s);let u=[];const c=e.reedSolomonComputeDivisor(i);for(let r=0,n=0;r<s;r++){let o=t.slice(n,n+l-i+(r<h?0:1));n+=o.length;const s=e.reedSolomonComputeRemainder(o,c);r<h&&o.push(0),u.push(o.concat(s))}let d=[];for(let t=0;t<u[0].length;t++)u.forEach((e,r)=>{(t!=l-i||r>=h)&&d.push(e[t])});return o(d.length==a),d}drawCodewords(t){if(t.length!=Math.floor(e.getNumRawDataModules(this.version)/8))throw new RangeError("Invalid argument");let r=0;for(let e=this.size-1;e>=1;e-=2){6==e&&(e=5);for(let o=0;o<this.size;o++)for(let s=0;s<2;s++){const i=e-s,a=!(e+1&2)?this.size-1-o:o;!this.isFunction[a][i]&&r<8*t.length&&(this.modules[a][i]=n(t[r>>>3],7-(7&r)),r++)}}o(r==8*t.length)}applyMask(t){if(t<0||t>7)throw new RangeError("Mask value out of range");for(let e=0;e<this.size;e++)for(let r=0;r<this.size;r++){let n;switch(t){case 0:n=(r+e)%2==0;break;case 1:n=e%2==0;break;case 2:n=r%3==0;break;case 3:n=(r+e)%3==0;break;case 4:n=(Math.floor(r/3)+Math.floor(e/2))%2==0;break;case 5:n=r*e%2+r*e%3==0;break;case 6:n=(r*e%2+r*e%3)%2==0;break;case 7:n=((r+e)%2+r*e%3)%2==0;break;default:throw new Error("Unreachable")}!this.isFunction[e][r]&&n&&(this.modules[e][r]=!this.modules[e][r])}}getPenaltyScore(){let t=0;for(let r=0;r<this.size;r++){let n=!1,o=0,s=[0,0,0,0,0,0,0];for(let i=0;i<this.size;i++)this.modules[r][i]==n?(o++,5==o?t+=e.PENALTY_N1:o>5&&t++):(this.finderPenaltyAddHistory(o,s),n||(t+=this.finderPenaltyCountPatterns(s)*e.PENALTY_N3),n=this.modules[r][i],o=1);t+=this.finderPenaltyTerminateAndCount(n,o,s)*e.PENALTY_N3}for(let r=0;r<this.size;r++){let n=!1,o=0,s=[0,0,0,0,0,0,0];for(let i=0;i<this.size;i++)this.modules[i][r]==n?(o++,5==o?t+=e.PENALTY_N1:o>5&&t++):(this.finderPenaltyAddHistory(o,s),n||(t+=this.finderPenaltyCountPatterns(s)*e.PENALTY_N3),n=this.modules[i][r],o=1);t+=this.finderPenaltyTerminateAndCount(n,o,s)*e.PENALTY_N3}for(let r=0;r<this.size-1;r++)for(let n=0;n<this.size-1;n++){const o=this.modules[r][n];o==this.modules[r][n+1]&&o==this.modules[r+1][n]&&o==this.modules[r+1][n+1]&&(t+=e.PENALTY_N2)}let r=0;for(const t of this.modules)r=t.reduce((t,e)=>t+(e?1:0),r);const n=this.size*this.size,s=Math.ceil(Math.abs(20*r-10*n)/n)-1;return o(0<=s&&s<=9),t+=s*e.PENALTY_N4,o(0<=t&&t<=2568888),t}getAlignmentPatternPositions(){if(1==this.version)return[];{const t=Math.floor(this.version/7)+2,e=2*Math.floor((8*this.version+3*t+5)/(4*t-4));let r=[6];for(let n=this.size-7;r.length<t;n-=e)r.splice(1,0,n);return r}}static getNumRawDataModules(t){if(t<e.MIN_VERSION||t>e.MAX_VERSION)throw new RangeError("Version number out of range");let r=(16*t+128)*t+64;if(t>=2){const e=Math.floor(t/7)+2;r-=(25*e-10)*e-55,t>=7&&(r-=36)}return o(208<=r&&r<=29648),r}static getNumDataCodewords(t,r){return Math.floor(e.getNumRawDataModules(t)/8)-e.ECC_CODEWORDS_PER_BLOCK[r.ordinal][t]*e.NUM_ERROR_CORRECTION_BLOCKS[r.ordinal][t]}static reedSolomonComputeDivisor(t){if(t<1||t>255)throw new RangeError("Degree out of range");let r=[];for(let e=0;e<t-1;e++)r.push(0);r.push(1);let n=1;for(let o=0;o<t;o++){for(let t=0;t<r.length;t++)r[t]=e.reedSolomonMultiply(r[t],n),t+1<r.length&&(r[t]^=r[t+1]);n=e.reedSolomonMultiply(n,2)}return r}static reedSolomonComputeRemainder(t,r){let n=r.map(t=>0);for(const o of t){const t=o^n.shift();n.push(0),r.forEach((r,o)=>n[o]^=e.reedSolomonMultiply(r,t))}return n}static reedSolomonMultiply(t,e){if(t>>>8!=0||e>>>8!=0)throw new RangeError("Byte out of range");let r=0;for(let n=7;n>=0;n--)r=r<<1^285*(r>>>7),r^=(e>>>n&1)*t;return o(r>>>8==0),r}finderPenaltyCountPatterns(t){const e=t[1];o(e<=3*this.size);const r=e>0&&t[2]==e&&t[3]==3*e&&t[4]==e&&t[5]==e;return(r&&t[0]>=4*e&&t[6]>=e?1:0)+(r&&t[6]>=4*e&&t[0]>=e?1:0)}finderPenaltyTerminateAndCount(t,e,r){return t&&(this.finderPenaltyAddHistory(e,r),e=0),e+=this.size,this.finderPenaltyAddHistory(e,r),this.finderPenaltyCountPatterns(r)}finderPenaltyAddHistory(t,e){0==e[0]&&(t+=this.size),e.pop(),e.unshift(t)}}function r(t,e,r){if(e<0||e>31||t>>>e!=0)throw new RangeError("Value out of range");for(let n=e-1;n>=0;n--)r.push(t>>>n&1)}function n(t,e){return!!(t>>>e&1)}function o(t){if(!t)throw new Error("Assertion error")}e.MIN_VERSION=1,e.MAX_VERSION=40,e.PENALTY_N1=3,e.PENALTY_N2=3,e.PENALTY_N3=40,e.PENALTY_N4=10,e.ECC_CODEWORDS_PER_BLOCK=[[-1,7,10,15,20,26,18,20,24,30,18,20,24,26,30,22,24,28,30,28,28,28,28,30,30,26,28,30,30,30,30,30,30,30,30,30,30,30,30,30,30],[-1,10,16,26,18,24,16,18,22,22,26,30,22,22,24,24,28,28,26,26,26,26,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28],[-1,13,22,18,26,18,24,18,22,20,24,28,26,24,20,30,24,28,28,26,30,28,30,30,30,30,28,30,30,30,30,30,30,30,30,30,30,30,30,30,30],[-1,17,28,22,16,22,28,26,26,24,28,24,28,22,24,24,30,28,28,26,28,30,24,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30]],e.NUM_ERROR_CORRECTION_BLOCKS=[[-1,1,1,1,1,1,2,2,2,2,4,4,4,4,4,6,6,6,6,7,8,8,9,9,10,12,12,12,13,14,15,16,17,18,19,19,20,21,22,24,25],[-1,1,1,1,2,2,4,4,4,5,5,5,8,9,9,10,10,11,13,14,16,17,17,18,20,21,23,25,26,28,29,31,33,35,37,38,40,43,45,47,49],[-1,1,1,2,2,4,4,6,6,8,8,8,10,12,16,12,17,16,18,21,20,23,23,25,27,29,34,34,35,38,40,43,45,48,51,53,56,59,62,65,68],[-1,1,1,2,4,4,4,5,6,8,8,11,11,16,16,18,16,19,21,25,25,25,34,30,32,35,37,40,42,45,48,51,54,57,60,63,66,70,74,77,81]],t.QrCode=e;class s{static makeBytes(t){let e=[];for(const n of t)r(n,8,e);return new s(s.Mode.BYTE,t.length,e)}static makeNumeric(t){if(!s.isNumeric(t))throw new RangeError("String contains non-numeric characters");let e=[];for(let n=0;n<t.length;){const o=Math.min(t.length-n,3);r(parseInt(t.substring(n,n+o),10),3*o+1,e),n+=o}return new s(s.Mode.NUMERIC,t.length,e)}static makeAlphanumeric(t){if(!s.isAlphanumeric(t))throw new RangeError("String contains unencodable characters in alphanumeric mode");let e,n=[];for(e=0;e+2<=t.length;e+=2){let o=45*s.ALPHANUMERIC_CHARSET.indexOf(t.charAt(e));o+=s.ALPHANUMERIC_CHARSET.indexOf(t.charAt(e+1)),r(o,11,n)}return e<t.length&&r(s.ALPHANUMERIC_CHARSET.indexOf(t.charAt(e)),6,n),new s(s.Mode.ALPHANUMERIC,t.length,n)}static makeSegments(t){return""==t?[]:s.isNumeric(t)?[s.makeNumeric(t)]:s.isAlphanumeric(t)?[s.makeAlphanumeric(t)]:[s.makeBytes(s.toUtf8ByteArray(t))]}static makeEci(t){let e=[];if(t<0)throw new RangeError("ECI assignment value out of range");if(t<128)r(t,8,e);else if(t<16384)r(2,2,e),r(t,14,e);else{if(!(t<1e6))throw new RangeError("ECI assignment value out of range");r(6,3,e),r(t,21,e)}return new s(s.Mode.ECI,0,e)}static isNumeric(t){return s.NUMERIC_REGEX.test(t)}static isAlphanumeric(t){return s.ALPHANUMERIC_REGEX.test(t)}constructor(t,e,r){if(this.mode=t,this.numChars=e,this.bitData=r,e<0)throw new RangeError("Invalid argument");this.bitData=r.slice()}getData(){return this.bitData.slice()}static getTotalBits(t,e){let r=0;for(const n of t){const t=n.mode.numCharCountBits(e);if(n.numChars>=1<<t)return 1/0;r+=4+t+n.bitData.length}return r}static toUtf8ByteArray(t){t=encodeURI(t);let e=[];for(let r=0;r<t.length;r++)"%"!=t.charAt(r)?e.push(t.charCodeAt(r)):(e.push(parseInt(t.substring(r+1,r+3),16)),r+=2);return e}}s.NUMERIC_REGEX=/^[0-9]*$/,s.ALPHANUMERIC_REGEX=/^[A-Z0-9 $%*+.\/:-]*$/,s.ALPHANUMERIC_CHARSET="0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ $%*+-./:",t.QrSegment=s}(qrcodegen||(qrcodegen={})),function(t){!function(t){class e{constructor(t,e){this.ordinal=t,this.formatBits=e}}e.LOW=new e(0,1),e.MEDIUM=new e(1,0),e.QUARTILE=new e(2,3),e.HIGH=new e(3,2),t.Ecc=e}(t.QrCode||(t.QrCode={}))}(qrcodegen||(qrcodegen={})),function(t){!function(t){class e{constructor(t,e){this.modeBits=t,this.numBitsCharCount=e}numCharCountBits(t){return this.numBitsCharCount[Math.floor((t+7)/17)]}}e.NUMERIC=new e(1,[10,12,14]),e.ALPHANUMERIC=new e(2,[9,11,13]),e.BYTE=new e(4,[8,16,16]),e.KANJI=new e(8,[8,10,12]),e.ECI=new e(7,[0,0,0]),t.Mode=e}(t.QrSegment||(t.QrSegment={}))}(qrcodegen||(qrcodegen={}));;return qrcodegen}
+/* „Mitmachen“: Aufgabe und Ergebnis als kurzer Text für QR-Codes. Wird unverändert in der Tafel UND auf der Schülerseite benutzt.
+   LERN, Z und Rechenweg NIE ändern, sonst lesen alte Tafeln und die Seite einander nicht mehr. Neue Fassung = neue Ziffer am Anfang. */
+function bkMitCodec(){
+ var Z='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ-/:+$',A='23456789ABCDEFGHJKLMNPQRSTUVWXYZ',GR='ABCDEFGHJK';
+ var LERN='q6\nSoll die Stadt autofrei werden?\nWirtschaft\nUmwelt\nnegativ\npositiv\nneue Arbeitsplätze in der Region\nhohe Kosten für die Gemeinde\nweniger Verkehr und Lärm\nmehr Einnahmen durch Steuern\nLebensraum für Tiere und Pflanzen geht verloren\nBelastung von Luft, Wasser und Boden\nkürzere Wege, schnellere Verbindungen\nUnternehmen können sich ansiedeln\nFlächen werden versiegelt\nhöhere Preise für Verbraucherinnen und Verbraucher\nnicht nachhaltig, weil der Ausstoß von Abgasen steigt\nTourismus wird gefördert\nMenschen verlieren ihre Heimat\nbessere Versorgung der Bevölkerung mit Strom\nAbhängigkeit von anderen Ländern\nSollte die Bundesregierung das Gesetz ändern?\nWertequadrat: Sollte der Staat eingreifen?\nChancen und Risiken einer Straße am Fluss\nArgumente dafür und dagegen\nschlecht für das Klima, gut für die Wirtschaft\n';
+ function utf(t){return unescape(encodeURIComponent(t))}
+ function rueckUtf(b){return decodeURIComponent(escape(b))}
+ /* Vorhersage Bit für Bit aus den letzten 0 bis 5 Zeichen, danach Bereichskodierung mit 32 Bit */
+ function modell(){var T={},h='',k=1,C=[],p=.5;
+  function lage(){var v=[],q=.5,i,c;C=[];for(i=0;i<6;i++){var s=i+'|'+h.slice(h.length-i)+'|'+k;c=T[s];C.push([s,c]);if(c){var n=c[0]+c[1],K=i<2?.6:.35;q=(c[1]+K*q)/(n+K)}}p=q}
+  lage();return{p:function(){var x=Math.floor(p*65536);return x<32?32:x>65504?65504:x},
+   lern:function(b){for(var i=0;i<6;i++){var c=C[i][1]||(T[C[i][0]]=[0,0]);c[b]+=1;if(c[1-b]>1.5)c[1-b]=c[1-b]/2+.75}k=k*2+b;if(k>255){h=(h+String.fromCharCode(k-256)).slice(-5);k=1}lage()}}}
+ function warm(){var m=modell(),t=utf(LERN),i,b;for(i=0;i<t.length;i++)for(b=7;b>=0;b--)m.lern(t.charCodeAt(i)>>b&1);return m}
+ function packen(t){var m=warm(),s=utf(t)+'\0',lo=0,hi=4294967295,o=[],i,b;
+  for(i=0;i<s.length;i++)for(b=7;b>=0;b--){var bit=s.charCodeAt(i)>>b&1,mi=lo+Math.floor((hi-lo)/65536)*m.p();if(bit)hi=mi;else lo=mi+1;m.lern(bit);
+   while(Math.floor(lo/16777216)===Math.floor(hi/16777216)){o.push(Math.floor(hi/16777216));lo=lo%16777216*256;hi=hi%16777216*256+255}}
+  /* so wenige Bytes wie möglich, die noch im Bereich liegen */
+  if(lo>0)for(i=3;i>=0;i--){var e=Math.pow(256,i),x=Math.ceil(lo/e)*e;if(x<=hi){for(b=3;b>=i;b--)o.push(Math.floor(x/Math.pow(256,b))%256);break}}
+  return o}
+ function entpacken(o){var m=warm(),lo=0,hi=4294967295,x=0,n=0,i,s='',c=1;for(i=0;i<4;i++)x=x*256+(o[n++]||0);
+  while(s.length<6000){var mi=lo+Math.floor((hi-lo)/65536)*m.p(),bit=x<=mi?1:0;if(bit)hi=mi;else lo=mi+1;m.lern(bit);c=c*2+bit;if(c>255){if(c===256)return rueckUtf(s);s+=String.fromCharCode(c-256);c=1}
+   while(Math.floor(lo/16777216)===Math.floor(hi/16777216)){lo=lo%16777216*256;hi=hi%16777216*256+255;x=x%16777216*256+(o[n++]||0)}}
+  return null}
+ function hash(t){var h=7;t=utf(t);for(var i=0;i<t.length;i++)h=(h*131+t.charCodeAt(i))%1048573;return h}
+ function pruef(s){var h=0;for(var i=0;i<s.length;i++)h=(h*37+s.charCodeAt(i)*(i+3))%1021;return A.charAt(h%32)+A.charAt(Math.floor(h/32))}
+ function pr1(s){var h=0;for(var i=0;i<s.length;i++)h=(h+(i*2+3)*(A.indexOf(s.charAt(i))+1))%31;return A.charAt(h)}
+ /* Kennung der Aufgabe: 2 Zeichen, ohne die Zahl der Gruppen */
+ function kenn(T){var h=hash([T.f].concat(T.l,T.k).join('\n'))%1024;return A.charAt(h%32)+A.charAt(Math.floor(h/32))}
+ function putz(t){return String(t==null?'':t).replace(/\s+/g,' ').trim()}
+ function laengeKurz(k){var n=1,L=0,i;/* 170 Werte je Karte, 5 Bit je Zeichen */var bits=k*Math.log(170)/Math.LN2;L=Math.ceil(bits/5-1e-9);return L+3}
+ return{A:A,GR:GR,kenn:kenn,
+  /* T={n Gruppen,f Frage,l [oben,unten,links,rechts],k [Karten]} */
+  auf:function(T){var s=['q'+T.n,putz(T.f)].concat(T.l.map(putz),T.k.map(putz)).join('\n'),o=packen(s),r='1',i;for(i=0;i<o.length;i+=2){var v=i+1<o.length?o[i]*256+o[i+1]:o[i];r+=Z.charAt(v%41)+Z.charAt(Math.floor(v/41)%41);if(i+1<o.length)r+=Z.charAt(Math.floor(v/1681))}return r+pruef(r)},
+  aufLies:function(r){try{r=String(r||'').replace(/^#/,'').toUpperCase();try{if(r.indexOf('%')>=0)r=decodeURIComponent(r)}catch(e){}if(r.charAt(0)!=='1'||r.length<6)return null;var q=r.slice(0,-2);if(pruef(q)!==r.slice(-2))return null;var o=[],i,v;for(i=1;i<q.length;i+=3){var x=q.substr(i,3);v=0;for(var j=x.length-1;j>=0;j--){var w=Z.indexOf(x.charAt(j));if(w<0)return null;v=v*41+w}if(x.length===3)o.push(v>>8,v&255);else o.push(v&255)}
+   var t=entpacken(o);if(!t)return null;var L=t.split('\n');if(L[0].charAt(0)!=='q'||L.length<7)return null;return{n:Math.max(2,Math.min(10,+L[0].slice(1)||6)),f:L[1],l:L.slice(2,6),k:L.slice(6)}}catch(e){return null}},
+  /* p = je Karte [x,y] in Prozent oder null. Der QR-Code trägt die Lage auf 1 % genau */
+  lang:function(g,p,T){var s='IT1'+g+kenn(T);p.forEach(function(v){var n=v?1+Math.round(v[0])*101+Math.round(v[1]):0;s+=A.charAt(n&31)+A.charAt(n>>5&31)+A.charAt(n>>10&31)});return s+pruef(s)},
+  /* zum Eintippen: 13 Stufen je Richtung, alle Karten zusammen als eine Zahl */
+  kurz:function(g,p,T){var B=[],L=laengeKurz(p.length)-3,i,j,s='';for(i=0;i<L;i++)B.push(0);p.forEach(function(v){var c=v?1+Math.round(v[0]/100*12)*13+Math.round(v[1]/100*12):0;for(j=L-1;j>=0;j--){c+=B[j]*170;B[j]=c&31;c=c>>5}});for(i=0;i<L;i++)s+=A.charAt(B[i]);s=g+kenn(T).charAt(0)+s;return s+pr1(s)},
+  laenge:laengeKurz,
+  schoen:function(s){return(s.match(/.{1,4}/g)||[]).join('-')},
+  /* liest beide Fassungen; L = Liste möglicher Aufgaben. Antwort {g,T,p} oder {f:'form'|'zeichen'|'aufgabe'} */
+  lies:function(t,L){var s=String(t||'').toUpperCase().replace(/[\s-]/g,''),i,j,p=[],T;if(s.slice(0,3)==='IT1'){if(pruef(s.slice(0,-2))!==s.slice(-2))return{f:'zeichen'};var g=s.charAt(3),h=s.substr(4,2),q=s.slice(6,-2);for(i=0;i<L.length;i++)if(kenn(L[i])===h&&q.length===L[i].k.length*3){T=L[i];break}if(!T||GR.indexOf(g)<0)return{f:'aufgabe'};
+    for(i=0;i<q.length;i+=3){var n=A.indexOf(q.charAt(i))+32*A.indexOf(q.charAt(i+1))+1024*A.indexOf(q.charAt(i+2));p.push(n?[Math.floor((n-1)/101),(n-1)%101]:null)}return{g:g,T:T,p:p,genau:1}}
+   if(s.length<4||/[^2-9A-HJ-NP-Z]/.test(s))return{f:'form'};if(pr1(s.slice(0,-1))!==s.slice(-1))return{f:'zeichen'};if(GR.indexOf(s.charAt(0))<0)return{f:'zeichen'};
+   for(i=0;i<L.length;i++)if(kenn(L[i]).charAt(0)===s.charAt(1)&&laengeKurz(L[i].k.length)===s.length){T=L[i];break}if(!T)return{f:'aufgabe'};
+   var B=s.slice(2,-1).split('').map(function(c){return A.indexOf(c)});for(i=T.k.length-1;i>=0;i--){var r=0;for(j=0;j<B.length;j++){r=r*32+B[j];B[j]=Math.floor(r/170);r=r%170}p[i]=r?[Math.floor((r-1)/13)/12*100,(r-1)%13/12*100]:null}
+   for(j=0;j<B.length;j++)if(B[j])return{f:'zeichen'};return{g:s.charAt(0),T:T,p:p}},
+  /* QR-Code als Pfad; der Teil hinter # steht im platzsparenden Zeichensatz */
+  qr:function(Q,url,frag,ecc){var S=Q.QrSegment,L=url?S.makeSegments(url).concat(S.makeSegments(frag)):S.makeSegments(frag),q=Q.QrCode.encodeSegments(L,Q.QrCode.Ecc[ecc||'LOW']),n=q.size,p='';for(var y=0;y<n;y++)for(var x=0;x<n;x++)if(q.getModule(x,y)){var w=1;while(x+w<n&&q.getModule(x+w,y))w++;p+='M'+x+' '+y+'h'+w+'v1h-'+w+'z';x+=w}return{n:n,p:p}}}
+}
+
+(function(){
+var C=bkMitCodec(),Q=null,app=document.getElementById('app'),T=null,K='',S=null,akt=0,TIP='';
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function kn(t,c,fn){var b=el('button',c,t);b.type='button';b.addEventListener('click',fn);return b}
+function merk(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+function leer(){while(app.firstChild)app.removeChild(app.firstChild);window.scrollTo(0,0)}
+function kopf(t){var k=el('div','kopf');k.appendChild(el('span','gb',S.g));k.appendChild(el('h1','',t));return k}
+function fuss(){var f=el('div','fuss');[['Impressum','/impressum.html'],['Datenschutz','/datenschutz.html']].forEach(function(l){var a=el('a','',l[0]);a.href=l[1];f.appendChild(a)});return f}
+function laden(){T=C.aufLies(location.hash);
+ if(!T){leer();app.appendChild(el('h1','','Mitmachen'));app.appendChild(el('p','',location.hash.length>1?'Dieser Link ist nicht vollständig. Scannt den Code an der Tafel bitte noch einmal.':'Scannt den QR-Code an der Tafel, dann erscheint hier eure Aufgabe.'));var f=fuss();f.style.marginTop='auto';app.appendChild(f);return}
+ document.title='Mitmachen: '+T.f;K='mitmachen-'+C.kenn(T)+'-'+T.k.length;S=null;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
+ if(!S||!S.p||S.p.length!==T.k.length)S={g:'',p:T.k.map(function(){return null}),z:0};akt=0;while(akt<T.k.length-1&&S.p[akt])akt++;
+ if(!S.g)gruppe();else if(S.z)code();else ordnen()}
+function gruppe(){leer();app.appendChild(el('h1','',T.f));app.appendChild(el('div','','Welche Gruppe seid ihr?'));var w=el('div','wahl');
+ C.GR.slice(0,T.n).split('').forEach(function(g){var b=kn(g,g===S.g?'v':'',function(){S.g=g;merk();ordnen()});b.setAttribute('aria-label','Gruppe '+g);w.appendChild(b)});app.appendChild(w);
+ app.appendChild(el('p','klein','Es wird nichts verschickt. Euer Ergebnis bleibt auf diesem Gerät, bis ihr den Code zeigt.'));var f=fuss();f.style.marginTop='auto';app.appendChild(f)}
+function ordnen(){S.z=0;merk();leer();app.appendChild(kopf(T.f));
+ var t=el('div','teile'),f=el('div','feld'),re=el('div','teile');re.style.display='flex';re.style.gap='14px';re.style.alignItems='stretch';f.appendChild(el('div','s'));f.appendChild(el('div','h'));
+ ['o','u','l','r'].forEach(function(c,i){if(T.l[i])f.appendChild(el('b',c,T.l[i]))});
+ var karte=el('div','karte'),nr=el('div','nr'),tip=el('p','klein'),un=el('div','unten'),zu=kn('Zurück','',function(){if(akt){akt--;zeig()}else gruppe()}),we=kn('','v',function(){if(akt<T.k.length-1){akt++;zeig()}else fertig()});
+ karte.setAttribute('aria-live','polite');tip.style.textAlign='center';
+ function zeig(){[].slice.call(f.querySelectorAll('.pt')).forEach(function(x){f.removeChild(x)});while(nr.firstChild)nr.removeChild(nr.firstChild);while(karte.firstChild)karte.removeChild(karte.firstChild);
+  karte.appendChild(el('b','',String(akt+1)));karte.appendChild(document.createTextNode(T.k[akt]));
+  T.k.forEach(function(k,i){var b=kn(String(i+1),(i===akt?'v':'')+(S.p[i]?' da':''),function(){akt=i;zeig()});b.setAttribute('aria-label','Karte '+(i+1)+(S.p[i]?', eingeordnet':''));nr.appendChild(b);
+   if(S.p[i]){var p=el('div','pt'+(i===akt?' a':''),String(i+1));p.style.left=S.p[i][0]+'%';p.style.top=S.p[i][1]+'%';p.setAttribute('data-i',i);f.appendChild(p)}});
+  var off=S.p.filter(function(x){return!x}).length;tip.textContent=S.p[akt]?'Ziehen verschiebt die Karte.':'Tippt auf die Stelle, an die Karte '+(akt+1)+' gehört.';
+  we.textContent=akt<T.k.length-1?'Nächste Karte':'Fertig'}
+ function fertig(){var o=[];S.p.forEach(function(x,i){if(!x)o.push(i)});if(o.length&&!f._w){f._w=1;akt=o[0];zeig();var h=el('p','hinw',o.length===1?'Karte '+(o[0]+1)+' fehlt noch.':o.length+' Karten fehlen noch.');h.setAttribute('role','alert');var b=kn('Trotzdem Code zeigen','',code);b.style.cssText='display:block;width:100%;margin-top:8px';h.appendChild(b);re.insertBefore(h,re.firstChild);h.scrollIntoView({block:'nearest'});setTimeout(function(){f._w=0;if(h.parentNode)h.parentNode.removeChild(h)},9000);return}code()}
+ var zug=null;function ort(e){var r=f.getBoundingClientRect(),b=2;return[Math.max(3,Math.min(97,(e.clientX-r.left-b)/(r.width-2*b)*100)),Math.max(3,Math.min(97,(e.clientY-r.top-b)/(r.height-2*b)*100))]}
+ function setz(e){S.p[akt]=ort(e).map(function(x){return Math.round(x*10)/10});var p=f.querySelector('.pt.a');if(!p){zeig();p=f.querySelector('.pt.a')}p.style.left=S.p[akt][0]+'%';p.style.top=S.p[akt][1]+'%';p.classList.add('z')}
+ f.addEventListener('pointerdown',function(e){if(e.button>0||zug!=null)return;e.preventDefault();var p=e.target.closest&&e.target.closest('.pt');zug=e.pointerId;try{f.setPointerCapture(zug)}catch(x){}if(p){f._x=e.clientX;f._y=e.clientY;f._los=0;f._p=+p.getAttribute('data-i')}else{f._los=1;setz(e)}});
+ f.addEventListener('pointermove',function(e){if(e.pointerId!==zug)return;if(!f._los&&Math.abs(e.clientX-f._x)+Math.abs(e.clientY-f._y)<6)return;if(!f._los){akt=f._p;zeig()}f._los=1;setz(e)});
+ ['pointerup','pointercancel'].forEach(function(n){f.addEventListener(n,function(e){if(e.pointerId!==zug)return;zug=null;/* nur angetippt: eine offene Karte kommt auch auf eine belegte Stelle, sonst wird der Punkt gewählt */if(!f._los){if(S.p[akt]||n==='pointercancel')akt=f._p;else setz(e)}merk();zeig()})});
+ un.appendChild(zu);un.appendChild(we);t.appendChild(f);re.appendChild(karte);re.appendChild(nr);re.appendChild(tip);t.appendChild(re);app.appendChild(t);app.appendChild(un);zeig()}
+function code(){S.z=1;merk();leer();if(!Q)Q=bkQrGen();app.appendChild(kopf('Fertig! Zeigt diesen Code vorne.'));
+ var t=el('div','teile'),q=el('div','qr'),re=el('div','teile');re.style.display='flex';re.style.gap='14px';re.style.alignItems='stretch';var d=C.qr(Q,'',C.lang(S.g,S.p,T),'MEDIUM');
+ q.innerHTML='<svg viewBox="-3 -3 '+(d.n+6)+' '+(d.n+6)+'" shape-rendering="crispEdges" role="img" aria-label="QR-Code mit eurem Ergebnis"><path d="'+d.p+'"/></svg>';
+ var o=S.p.filter(function(x){return!x}).length,c=el('div','code');C.schoen(C.kurz(S.g,S.p,T)).split('-').forEach(function(x,i,L){var s=el('span','',x+(i<L.length-1?'-':''));s.style.display='inline-block';c.appendChild(s)});
+ if(o)re.appendChild(el('p','hinw',o===1?'Eine Karte ist nicht eingeordnet.':o+' Karten sind nicht eingeordnet.'));re.appendChild(c);var h=el('p','klein','Klappt das Scannen nicht, wird dieser Code eingetippt.');h.style.textAlign='center';re.appendChild(h);
+ t.appendChild(q);t.appendChild(re);app.appendChild(t);
+ var un=el('div','unten'),z=0,v=kn('Von vorn','',function(){if(!z){v.textContent='Sicher?';z=setTimeout(function(){z=0;v.textContent='Von vorn'},3000);return}clearTimeout(z);S={g:'',p:T.k.map(function(){return null}),z:0};akt=0;merk();gruppe()});un.appendChild(v);un.appendChild(kn('Ändern','v',ordnen));app.appendChild(un)}
+window.addEventListener('hashchange',laden);laden()})();
+</script>
+</body>
+</html>
