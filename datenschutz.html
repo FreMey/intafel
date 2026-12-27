@@ -23,9 +23,9 @@ nav{max-width:720px;margin:14px auto;text-align:center;font-size:14px}
 <body>
 <main>
 <h1>Datenschutz</h1>
-<p class="stand">Stand: 26. Dezember 2026</p>
+<p class="stand">Stand: 27. Dezember 2026</p>
 
-<div class="kurz"><p><b>Kurz gesagt:</b> InTafel läuft vollständig in deinem Browser. InTafel selbst hat kein Konto, keine Anmeldung, keine Werbung, kein Tracking und keine Analyse-Werkzeuge. Was der Anbieter des Webspeichers (GitHub) beim Aufruf protokolliert, steht in Abschnitt 2. Deine Tafeln, Bilder, Präsentationen und PDFs werden nicht hochgeladen, sondern nur in deinem Browser verarbeitet und als Datei auf deinem Gerät gespeichert.</p></div>
+<div class="kurz"><p><b>Kurz gesagt:</b> InTafel läuft vollständig in deinem Browser. InTafel selbst hat kein Konto, keine Anmeldung, keine Werbung, kein Tracking und keine Analyse-Werkzeuge. Was der Anbieter des Webspeichers (GitHub) beim Aufruf protokolliert, steht in Abschnitt 2. Deine Tafeln, Dokumente, Bilder, Präsentationen und PDFs werden nicht hochgeladen, sondern nur in deinem Browser verarbeitet und als Datei auf deinem Gerät gespeichert.</p></div>
 
 <h2>1. Verantwortlicher</h2>
 <address>Frederic Meyer (Anschrift im <a href="impressum.html">Impressum</a>)<br>E-Mail: intafel (at) posteo (punkt) de</address>
@@ -36,7 +36,7 @@ nav{max-width:720px;margin:14px auto;text-align:center;font-size:14px}
 <p>Einige fertige Tafeln stecken nicht in InTafel, sondern werden erst beim Anklicken von intafel.de geladen, ebenso die Liste der Klimastationen, wenn du beim Klimadiagramm auf „Station suchen“ klickst. Wonach du darin suchst, verlässt dein Gerät nicht. Das gilt auch, wenn du InTafel als Datei auf deinem Gerät geöffnet hast. Auch dabei erhält GitHub deine IP-Adresse.</p>
 
 <h2>3. Speicherung im Browser</h2>
-<p>InTafel speichert im Speicher deines Browsers (localStorage) einen Entwurf der gerade geöffneten Tafel sowie Einstellungen, zum Beispiel ob die Formatleiste ein- oder ausgeblendet ist. So geht deine Arbeit nicht verloren, wenn du das Fenster versehentlich schließt. Diese Daten verlassen dein Gerät nicht. Die Speicherung ist für den von dir gewünschten Dienst unbedingt erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG). Du kannst sie jederzeit in den Einstellungen deines Browsers löschen; wenn du in InTafel eine Tafel schließt, wird der Entwurf ebenfalls gelöscht.</p>
+<p>InTafel speichert im Speicher deines Browsers (localStorage, für Dokumente IndexedDB) einen Entwurf der gerade geöffneten Datei sowie Einstellungen, zum Beispiel ob die Formatleiste ein- oder ausgeblendet ist, eigene Vorlagen für Dokumente und in Chrome und Edge den Ordner, den du bei „Für den Unterricht speichern“ gewählt hast. So geht deine Arbeit nicht verloren, wenn du das Fenster versehentlich schließt. Diese Daten verlassen dein Gerät nicht. Die Speicherung ist für den von dir gewünschten Dienst unbedingt erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG). Du kannst sie jederzeit in den Einstellungen deines Browsers löschen; wenn du in InTafel eine Datei schließt, wird der Entwurf ebenfalls gelöscht.</p>
 <p>Auch im Unterricht bleibt alles im Browser des Geräts, auf dem die Tafel geöffnet ist: Eingaben der Klasse wie Texte, Strichlisten und Punkte auf der Zielscheibe, dazu Zeichnungen, Notizzettel, eingefügte Bilder und verschobene Elemente. Sie stehen beim nächsten Öffnen wieder da, bis du sie im Lehrkräfte-Menü (LK-Menü) mit „Alle Eingaben zurücksetzen“ löschst. An einem Gerät, das mehrere Personen nutzen, setze die Eingaben nach der Stunde zurück. Bitte achtet darauf, dass in den Eingaben und auf Fotos keine personenbezogenen Angaben stehen.</p>
 <p>Bei „Tafel nur zeigen“ werden Eingaben nicht gespeichert. Sie sind weg, sobald du die Tafel beendest oder die Seite schließt.</p>
 
@@ -49,24 +49,31 @@ nav{max-width:720px;margin:14px auto;text-align:center;font-size:14px}
 <h2>6. Schriften</h2>
 <p>Alle Schriften sind in InTafel eingebettet. Es werden keine Schriften von Google Fonts oder anderen Diensten nachgeladen.</p>
 
-<h2>7. Arbeitsblätter</h2>
+<h2>7. Dokumente und Arbeitsblätter</h2>
+<p>Dokumente schreibst, druckst und wandelst du nur in deinem Browser um. Auch Dateien aus LibreOffice und Word, die du öffnest, werden nicht hochgeladen. Für die Rechtschreibprüfung ist dein Browser zuständig, nicht InTafel. Je nach Einstellung kann er Texte dafür an seinen Anbieter senden.</p>
+<p>Die Liste für einen Serienbrief enthält oft Namen. Sie bleibt nur im Speicher deines Browsers und steht weder in der gespeicherten Datei noch in den Dateien für LibreOffice und Word. Mit „Liste löschen“ verschwindet sie sofort, sonst spätestens beim ersten Öffnen von InTafel, nachdem sie 60 Tage nicht benutzt wurde. Gedruckte Schreiben und als PDF gespeicherte Schreiben enthalten die Namen natürlich. Beachte dafür die Vorgaben deiner Schule.</p>
+<p>Zeichnest du Änderungen auf, stehen der Name, den du dafür einträgst, sowie Datum und Uhrzeit an jeder Änderung. Beides wird mit der Datei weitergegeben, solange die Änderungen nicht übernommen oder verworfen sind.</p>
 <p>Ein Arbeitsblatt steckt in der Tafeldatei und wird wie die Tafel nur auf deinem Gerät gespeichert. Ein exportiertes Arbeitsblatt ist eine einzelne HTML-Datei ohne Skripte. Bilder und Schriften stecken in der Datei, es wird nichts aus dem Internet nachgeladen. Was Schülerinnen und Schüler darin eintragen oder ankreuzen, bleibt nur im geöffneten Browserfenster und ist nach dem Schließen oder Neuladen weg; es wird weder gespeichert noch übertragen.</p>
 
-<h2>8. Karten von Pinnwänden (Oncoo, OPSH)</h2>
+<h2>8. Mitmachen per QR-Code</h2>
+<p>Bei „Mitmachen“ ordnen Gruppen Karten am eigenen Gerät. Der QR-Code an der Tafel führt auf die Seite intafel.de/mitmachen. Beim Aufruf dieser Seite erhält GitHub die IP-Adresse des Geräts (siehe Abschnitt 2). Die Texte der Aufgabe stecken im hinteren Teil des Links (nach dem Zeichen #). Diesen Teil sendet der Browser nicht an den Server, er wird nur auf dem Gerät gelesen.</p>
+<p>Die Seite braucht kein Konto und fragt keine Namen ab, nur den Buchstaben der Gruppe. Was die Gruppe einträgt, bleibt im Speicher des Browsers auf ihrem Gerät (localStorage), damit es nach dem Neuladen noch da ist, und wird nicht übertragen. Löschen lässt es sich mit „Von vorn“ oder in den Einstellungen des Browsers.</p>
+<p>An die Tafel kommt das Ergebnis nur, wenn die Gruppe ihren Code zeigt. Der Code enthält den Buchstaben der Gruppe und die Plätze der Karten. Die Kamera am PC startet erst, wenn du „Ergebnisse einlesen“ öffnest und dein Browser die Erlaubnis hat. Kamerabild und geöffnete Fotos wertet InTafel nur auf deinem Gerät aus, sie werden weder gespeichert noch übertragen. Die Ergebnisse liegen wie andere Eingaben der Klasse im Speicher des Browsers (siehe Abschnitt 3).</p>
+<h2>9. Karten von Pinnwänden (Oncoo, OPSH)</h2>
 <p>InTafel kann Karten übernehmen, die eine Klasse in Oncoo oder auf einer OPSH-Pinnwand geschrieben hat. Dafür öffnet InTafel die Adresse der Pinnwand erst, wenn du auf „Öffnen“ oder „Karten holen“ klickst, und zwar in einem eigenen Browserfenster. Diese Seite lädt dein Browser direkt beim jeweiligen Anbieter. Für die Verarbeitung dort, etwa deiner IP-Adresse und der Inhalte der Pinnwand, ist der Anbieter der Pinnwand verantwortlich, nicht InTafel.</p>
 <p>Das Lesezeichen „→ InTafel“ liest nur die Texte, Farben und Positionen der Karten, die auf der geöffneten Pinnwand zu sehen sind. Es reicht sie direkt an das InTafel-Fenster auf demselben Rechner weiter oder legt sie in die Zwischenablage. Dabei werden keine Daten an InTafel, an GitHub oder an andere Dritte übermittelt.</p>
 <p>Übernommene Karten werden wie Eingaben der Klasse im Speicher des Browsers abgelegt (siehe Abschnitt 3). Holst du sie beim Bearbeiten, werden sie Teil der Tafel und damit der Tafeldatei. Auch die Adresse der Pinnwand speichert InTafel in der Tafel und im Browser, damit sie beim nächsten Mal bereitsteht. Bitte achtet darauf, dass auf den Karten keine Namen oder andere personenbezogenen Angaben stehen.</p>
 
-<h2>9. Eingebettete Webseiten</h2>
+<h2>10. Eingebettete Webseiten</h2>
 <p>In eine Tafel lassen sich andere Webseiten einbetten, zum Beispiel eine Oncoo-Abfrage, ein GeoGebra-Applet oder eine Karte von OpenStreetMap. Welche Seite das ist, legt fest, wer die Tafel erstellt hat. Solange niemand auf den Startknopf tippt, wird von dieser Seite nichts geladen. Erst nach dem Antippen lädt dein Browser die Seite direkt beim jeweiligen Anbieter. Dabei wird deine IP-Adresse an diesen Anbieter übermittelt, und er kann zum Beispiel Cookies setzen. Dasselbe gilt für den Knopf „In neuem Tab öffnen“ und für Links in Arbeitsblättern.</p><p>Für die Verarbeitung dort ist der jeweilige Anbieter verantwortlich, nicht InTafel. Rechtsgrundlage für die Übermittlung ist deine Einwilligung durch das Antippen (Art. 6 Abs. 1 lit. a DSGVO). Die eingebettete Seite läuft abgeschottet und kann die Tafel weder lesen noch verändern.</p>
 
-<h2>10. Mikrofon</h2>
+<h2>11. Mikrofon</h2>
 <p>Die Ampel und die Lautstärke-Anzeige können messen, wie laut es im Raum ist. Dafür fragt dein Browser nach dem Mikrofon, und zwar erst, wenn jemand auf der Tafel auf den Mikrofon-Knopf tippt. InTafel liest dann nur den Pegel aus. Der Ton wird nicht aufgenommen, nicht gespeichert und nicht übertragen. Die Erlaubnis kannst du in den Einstellungen deines Browsers jederzeit zurücknehmen.</p>
 
-<h2>11. Link zu Ko-fi</h2>
+<h2>12. Link zu Ko-fi</h2>
 <p>Wer InTafel freiwillig unterstützen möchte, findet an einigen Stellen einen Link zu Ko-fi (Ko-fi Labs Limited, Großbritannien). Es ist ein einfacher Link: Solange du ihn nicht anklickst, wird nichts von Ko-fi geladen und nichts dorthin übertragen. Nach dem Klick öffnet dein Browser die Seite von Ko-fi in einem neuen Tab. Für die Verarbeitung dort, etwa deiner IP-Adresse und der Angaben bei einer Zahlung, ist Ko-fi verantwortlich. Unterstützt du das Projekt, sehe ich in meinem Ko-fi-Konto die Angaben, die Ko-fi mir dazu anzeigt, zum Beispiel deinen Namen und deine Nachricht. Mehr dazu in der <a href="https://ko-fi.com/home/privacy" target="_blank" rel="noopener noreferrer">Datenschutzerklärung von Ko-fi</a>.</p>
 
-<h2>12. Deine Rechte</h2>
+<h2>13. Deine Rechte</h2>
 <p>Du hast das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch gegen Verarbeitungen auf Grundlage berechtigter Interessen (Art. 21). Eine Einwilligung kannst du jederzeit für die Zukunft widerrufen (Art. 7 Abs. 3). Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren (Art. 77 DSGVO).</p>
 <p>InTafel selbst speichert keine personenbezogenen Daten auf einem Server. Zu den Server-Protokollen von GitHub Pages kann ich nur auf GitHub verweisen.</p>
 </main>

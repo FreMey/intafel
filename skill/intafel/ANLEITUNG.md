@@ -32,6 +32,8 @@ InTafel (https://intafel.de) ist ein kostenloser Editor für Unterrichtstafeln, 
 
 **PowerPoint oder Impress umwandeln:** zuerst darauf hinweisen, dass InTafel .pptx und .odp selbst öffnen kann. Nur neu bauen, wenn das gewünscht ist.
 
+**Arbeitsblatt oder Text auf Papier:** InTafel hat dafür den Modus „Dokument“ (A4-Seiten mit Elementen der Tafel, Druck, PDF, ODT, DOCX). Diese Dokumente legt die Lehrkraft in InTafel selbst an, dieser Skill baut sie nicht.
+
 **Gibt es einen Wunsch in InTafel nicht:** das sagen und den nächstliegenden Baustein vorschlagen. Keine eigenen Elemente erfinden, sie wären in InTafel nicht bearbeitbar.
 
 ## Regeln für gute Tafeln

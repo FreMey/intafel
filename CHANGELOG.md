@@ -2,6 +2,19 @@
 
 Jede Freigabe bekommt eine Versionsnummer. Sie steht in InTafel auf dem Startbildschirm und unten im Datei-Menü.
 
+## v1.8 (27. Dezember 2026)
+
+- Neu: der Modus „Dokument“ für Arbeitsblätter, Klausuren und Briefe auf A4 und A5. Formatvorlagen, Tabellen, Schreiblinien, Fußnoten, Verzeichnisse, Kommentare und die Elemente der Tafel stehen darin bereit. Öffnen und Speichern geht auch für LibreOffice (ODT) und Word (DOCX).
+- Eine Datei kann jetzt neben der Tafel beliebig viele Dokumente und Arbeitsblätter enthalten. Oben hat jeder Teil einen eigenen Tab, neue kommen über „+“ dazu.
+- Dokumente und Arbeitsblätter tragen das Schild „Beta“: Du kannst damit arbeiten, einzelne Dinge ändern sich aber noch. Das gilt auch für die Arbeitsblätter, die es schon länger gibt. Die Tafeln sind fertig.
+- Neu: „Für den Unterricht speichern“ im Datei-Menü legt alles auf einmal ab, die Tafel als HTML und jedes Dokument als PDF, auf Wunsch mit Lösungsblatt. In Chrome und Edge schreibt InTafel direkt in einen Ordner, zum Beispiel auf einen Stick.
+- Neu: „Mitmachen“ bei Wertequadrat, Achsenkreuz, Positionslinie und Argumentationswippe. Gruppen legen die Karten auf ihrem Gerät und zeigen ihr Ergebnis als QR-Code oder kurzen Code. Es bleibt auf den Geräten im Raum, kein Server speichert etwas.
+- Neu: Netzdiagramm, auf der Tafel, im Dokument und im Arbeitsblatt.
+- „Weitergeben“ im Datei-Menü zeigt nur noch, was mit dem gerade offenen Teil geht. Sein Name steht oben.
+- PDFs lassen sich als Tafel oder als Dokument öffnen.
+- Arbeitsblatt drucken: Punkte auf Bildern, Textmarker und Positionslinie behalten ihre Farbe, auch wenn im Druckfenster „Hintergrundgrafiken“ aus ist.
+- Beispieltafel, Anleitung und Datenschutz sind ergänzt.
+
 ## v1.7.3.3 (26. Dezember 2026)
 
 - Startseite aufgeräumt: Der Name ist größer, die Beispiele stehen rechts neben dem Text und das Bild sitzt jetzt an der Blankotafel. Die Fußzeile ist schlichter.
