@@ -10417,7 +10417,7 @@ function dateiMenue(ev){const schwebend=!!(ev&&ev.isTrusted===false),c=$('#ctx')
  {const v=mk('div');v.textContent='InTafel, Version '+BK_VERSION;v.style.cssText='font-size:12px;color:var(--grau);padding:4px 10px 2px';c.append(mk('hr'),v)}
  const r=$('#bDatei').getBoundingClientRect();c.hidden=false;c.style.left=Math.round(r.left)+'px';c.style.top=Math.round(r.bottom+4)+'px';if(!schwebend)c.querySelector('button:not(:disabled)').focus();
  ctxZu=e=>{if(!c.contains(e.target)&&!$('#bDatei').contains(e.target))ctxSchliessen()};setTimeout(()=>document.addEventListener('pointerdown',ctxZu,true),0)}
-const BK_VERSION='1.8';{const v=$('#bkVer');if(v)v.textContent='Version '+BK_VERSION}
+const BK_VERSION='1.8.1';{const v=$('#bkVer');if(v)v.textContent='Version '+BK_VERSION}
 $('#lHowto').onclick=()=>{htIcons();htReiter('ueber');const s=$('#htSuche');if(s){s.value='';htSuchen()}$('#dHowto').classList.add('auf');$('#dHowto [data-zu]').focus({preventScroll:true});$('#dHowto>div').scrollTop=0};
 function htReiter(k){document.querySelectorAll('#dHowto .htReiter button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.ht===k)));document.querySelectorAll('#dHowto .howto>section').forEach(s=>s.hidden=s.dataset.ht!==k);$('#dHowto>div').scrollTop=0}
 function htMarkWeg(H){H.querySelectorAll('mark').forEach(m=>{const p=m.parentNode;m.replaceWith(document.createTextNode(m.textContent));p.normalize()})}
@@ -13677,7 +13677,7 @@ function formen(o,s,G,seiten){const li=[],A=3;
  const r=[];for(const seite of['l','r']){const m=li.filter(q=>q.seite===seite).sort((a,b)=>a.y1-b.y1);let c=null;for(const q of m){if(c&&q.y1<c.y2-.5){c.t.push(q);c.y2=Math.max(c.y2,q.y2)}else{c={seite,y1:q.y1,y2:q.y2,t:[q]};r.push(c)}}}
  return r.sort((a,b)=>a.y1-b.y1)}
 function formCss(f,A,zonen,TW,clear){ /* A: Oberkante des Ankers, alles in Seitenkoordinaten */
- const EZ=.635*CM,mw=Math.max(...f.t.map(q=>q.w)),w=mw>=TW-1?TW:Math.min(TW,mw+EZ),h=f.y2-A;const Zo=f.seite==='l'?zonen||[]:[];const ys=[...new Set([...f.t.flatMap(q=>[q.y1,q.y2]),...Zo.flat().filter(y=>y>f.y1&&y<f.y2)])].sort((a,b)=>a-b),pts=[];
+ const EZ=.635*CM,mw=Math.max(...f.t.map(q=>q.w)),h=f.y2-A;const Zo=(f.seite==='l'?zonen||[]:[]).filter(z=>z[0]<f.y2&&z[1]>f.y1),w=mw>=TW-1?TW:Math.min(TW,mw+(Zo.length?EZ:0));const ys=[...new Set([...f.t.flatMap(q=>[q.y1,q.y2]),...Zo.flat().filter(y=>y>f.y1&&y<f.y2)])].sort((a,b)=>a-b),pts=[];
  for(let i=0;i<ys.length-1;i++){const m=(ys[i]+ys[i+1])/2,e=Math.max(0,...f.t.filter(q=>q.y1<=m&&q.y2>=m).map(q=>q.w))+(Zo.some(z=>z[0]<=m&&z[1]>=m)?EZ:0);pts.push([ys[i]-A,e],[ys[i+1]-A,e])}
  const p2=pts.map(([y,e])=>[Math.max(0,y),e]),X=e=>f.seite==='l'?Math.min(e,w):Math.max(0,w-e),rand=X(0);
  const poly=[[rand,p2[0][0]],...p2.map(([y,e])=>[X(e),y]),[rand,p2[p2.length-1][0]]];

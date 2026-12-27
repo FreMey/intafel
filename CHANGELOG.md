@@ -2,6 +2,10 @@
 
 Jede Freigabe bekommt eine Versionsnummer. Sie steht in InTafel auf dem Startbildschirm und unten im Datei-Menü.
 
+## v1.8.1 (27. Dezember 2026)
+
+- Dokument: Schreiblinien neben einem Bild sind jetzt so lang wie der Text daneben. Bisher waren sie gut einen halben Zentimeter kürzer.
+
 ## v1.8 (27. Dezember 2026)
 
 - Neu: der Modus „Dokument“ für Arbeitsblätter, Klausuren und Briefe auf A4 und A5. Formatvorlagen, Tabellen, Schreiblinien, Fußnoten, Verzeichnisse, Kommentare und die Elemente der Tafel stehen darin bereit. Öffnen und Speichern geht auch für LibreOffice (ODT) und Word (DOCX).
