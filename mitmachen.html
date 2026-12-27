@@ -29,6 +29,17 @@ button:focus-visible,.pt:focus-visible{outline:3px solid #1d1d1d;outline-offset:
 .feld b{position:absolute;font-size:16px;line-height:1.15;background:rgba(255,255,255,.85);border-radius:4px;padding:1px 5px;max-width:46%;overflow-wrap:anywhere;pointer-events:none}
 .feld .o{top:4px;left:50%;transform:translateX(-50%);max-width:90%}.feld .u{bottom:4px;left:50%;transform:translateX(-50%);max-width:90%}
 .feld .l{left:4px;bottom:calc(50% + 5px)}.feld .r{right:4px;bottom:calc(50% + 5px);text-align:right}
+.feld.k{background:#fff}.feld.k .s{border-left:3px solid #1d1d1d}
+.waage{border:2px solid #8a979d;border-radius:8px;overflow:hidden;background:#fff;position:relative}.waage svg{display:block;width:100%}
+.waage b{position:absolute;bottom:4px;font-size:17px;max-width:46%;overflow-wrap:anywhere;line-height:1.1}.waage .l{left:8px}.waage .r{right:8px;text-align:right}
+.gew{display:grid;gap:6px}.gew button{padding:0;font-weight:700;font-size:20px}.gew button.v{background:#24606e!important}
+.lin{background:#fff;border:2px solid #c3cbcf;border-radius:10px;padding:10px 13px 4px;overflow-wrap:anywhere}.lin.fehlt{border-color:#c99a00}
+.spur{position:relative;height:52px;margin:0 16px;touch-action:pan-y;cursor:pointer;user-select:none;-webkit-user-select:none}
+.spur::before{content:"";position:absolute;left:0;right:0;top:25px;height:3px;background:#1d1d1d}
+.spur i{position:absolute;top:18px;height:17px;width:3px;margin-left:-1.5px;background:#1d1d1d}
+.spur .pt{top:26px;cursor:grab}
+.enden{display:flex;justify-content:space-between;gap:20px;font-weight:700;font-size:16px;overflow-wrap:anywhere}.enden span:last-child{text-align:right}
+.fest{position:sticky;bottom:0;background:#f3f3f1;padding:8px 0;margin-bottom:-8px;z-index:5}
 .pt{position:absolute;width:38px;height:38px;margin:-19px 0 0 -19px;padding:0;min-height:0;border:2px solid #fff;border-radius:50%;background:#24606e;color:#fff;font-weight:700;font-size:18px;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(0,0,0,.45);touch-action:none;cursor:grab}
 .pt.a{z-index:2;box-shadow:0 0 0 4px #ffd23f,0 1px 8px rgba(0,0,0,.5)}
 .pt.z{width:46px;height:46px;margin:-23px 0 0 -23px;cursor:grabbing}
@@ -82,28 +93,44 @@ function bkMitCodec(){
  function hash(t){var h=7;t=utf(t);for(var i=0;i<t.length;i++)h=(h*131+t.charCodeAt(i))%1048573;return h}
  function pruef(s){var h=0;for(var i=0;i<s.length;i++)h=(h*37+s.charCodeAt(i)*(i+3))%1021;return A.charAt(h%32)+A.charAt(Math.floor(h/32))}
  function pr1(s){var h=0;for(var i=0;i<s.length;i++)h=(h+(i*2+3)*(A.indexOf(s.charAt(i))+1))%31;return A.charAt(h)}
- /* Kennung der Aufgabe: 2 Zeichen, ohne die Zahl der Gruppen */
- function kenn(T){var h=hash([T.f].concat(T.l,T.k).join('\n'))%1024;return A.charAt(h%32)+A.charAt(Math.floor(h/32))}
+ /* Arten: q Wertequadrat, k Achsenkreuz, l Positionslinie, w Argumentationswippe (dann s = Stufen je Seite, l = [links,rechts,Farbziffer je Karte,eigene Farben]) */
+ function art(T){return T.a||'q'}
+ /* Kennung der Aufgabe: 2 Zeichen, ohne die Zahl der Gruppen; Farben zählen nicht mit */
+ function kenn(T){var a=art(T),h=hash((a==='q'?[T.f]:[a+(T.s||''),T.f]).concat(a==='w'?T.l.slice(0,2):T.l,T.k).join('\n'))%1024;return A.charAt(h%32)+A.charAt(Math.floor(h/32))}
  function putz(t){return String(t==null?'':t).replace(/\s+/g,' ').trim()}
- function laengeKurz(k){var n=1,L=0,i;/* 170 Werte je Karte, 5 Bit je Zeichen */var bits=k*Math.log(170)/Math.LN2;L=Math.ceil(bits/5-1e-9);return L+3}
+ /* Eintippen: so viele Werte hat eine Karte, 5 Bit je Zeichen */
+ function werte(T){var a=art(T);return a==='l'?32:a==='w'?2*T.s+1:170}
+ function laengeKurz(T){return Math.ceil(T.k.length*Math.log(werte(T))/Math.LN2/5-1e-9)+3}
+ function breite(T){var a=art(T);return a==='w'?1:a==='l'?2:3}
  return{A:A,GR:GR,kenn:kenn,
   /* T={n Gruppen,f Frage,l [oben,unten,links,rechts],k [Karten]} */
-  auf:function(T){var s=['q'+T.n,putz(T.f)].concat(T.l.map(putz),T.k.map(putz)).join('\n'),o=packen(s),r='1',i;for(i=0;i<o.length;i+=2){var v=i+1<o.length?o[i]*256+o[i+1]:o[i];r+=Z.charAt(v%41)+Z.charAt(Math.floor(v/41)%41);if(i+1<o.length)r+=Z.charAt(Math.floor(v/1681))}return r+pruef(r)},
+  auf:function(T){var s=[art(T)+T.n+(art(T)==='w'?'.'+T.s:''),putz(T.f)].concat(T.l.map(putz),T.k.map(putz)).join('\n'),o=packen(s),r='1',i;for(i=0;i<o.length;i+=2){var v=i+1<o.length?o[i]*256+o[i+1]:o[i];r+=Z.charAt(v%41)+Z.charAt(Math.floor(v/41)%41);if(i+1<o.length)r+=Z.charAt(Math.floor(v/1681))}return r+pruef(r)},
   aufLies:function(r){try{r=String(r||'').replace(/^#/,'').toUpperCase();try{if(r.indexOf('%')>=0)r=decodeURIComponent(r)}catch(e){}if(r.charAt(0)!=='1'||r.length<6)return null;var q=r.slice(0,-2);if(pruef(q)!==r.slice(-2))return null;var o=[],i,v;for(i=1;i<q.length;i+=3){var x=q.substr(i,3);v=0;for(var j=x.length-1;j>=0;j--){var w=Z.indexOf(x.charAt(j));if(w<0)return null;v=v*41+w}if(x.length===3)o.push(v>>8,v&255);else o.push(v&255)}
-   var t=entpacken(o);if(!t)return null;var L=t.split('\n');if(L[0].charAt(0)!=='q'||L.length<7)return null;return{n:Math.max(2,Math.min(10,+L[0].slice(1)||6)),f:L[1],l:L.slice(2,6),k:L.slice(6)}}catch(e){return null}},
-  /* p = je Karte [x,y] in Prozent oder null. Der QR-Code trägt die Lage auf 1 % genau */
-  lang:function(g,p,T){var s='IT1'+g+kenn(T);p.forEach(function(v){var n=v?1+Math.round(v[0])*101+Math.round(v[1]):0;s+=A.charAt(n&31)+A.charAt(n>>5&31)+A.charAt(n>>10&31)});return s+pruef(s)},
+   var t=entpacken(o);if(!t)return null;var L=t.split('\n');var a=L[0].charAt(0),z=L[0].slice(1).split('.');if('qklw'.indexOf(a)<0||L.length<7)return null;var R={n:Math.max(2,Math.min(10,+z[0]||6)),f:L[1],l:L.slice(2,6),k:L.slice(6)};if(a!=='q')R.a=a;if(a==='w')R.s=Math.max(1,Math.min(4,+z[1]||3));return R}catch(e){return null}},
+  /* p = je Karte [x,y] in Prozent oder null, Positionslinie [x,50], Wippe [Feld von links ab 0,0]. Der QR-Code trägt die Lage auf 1 % genau */
+  lang:function(g,p,T){var s='IT1'+g+kenn(T);var B=breite(T);p.forEach(function(v){var n=v?1+(B===3?Math.round(v[0])*101+Math.round(v[1]):Math.round(v[0])):0;for(var i=0;i<B;i++)s+=A.charAt(n>>5*i&31)});return s+pruef(s)},
   /* zum Eintippen: 13 Stufen je Richtung, alle Karten zusammen als eine Zahl */
-  kurz:function(g,p,T){var B=[],L=laengeKurz(p.length)-3,i,j,s='';for(i=0;i<L;i++)B.push(0);p.forEach(function(v){var c=v?1+Math.round(v[0]/100*12)*13+Math.round(v[1]/100*12):0;for(j=L-1;j>=0;j--){c+=B[j]*170;B[j]=c&31;c=c>>5}});for(i=0;i<L;i++)s+=A.charAt(B[i]);s=g+kenn(T).charAt(0)+s;return s+pr1(s)},
+  kurz:function(g,p,T){var B=[],L=laengeKurz(T)-3,b=werte(T),i,j,s='';for(i=0;i<L;i++)B.push(0);p.forEach(function(v){var c=v?1+(b===170?Math.round(v[0]/100*12)*13+Math.round(v[1]/100*12):b===32?Math.round(v[0]/100*30):v[0]):0;for(j=L-1;j>=0;j--){c+=B[j]*b;B[j]=c&31;c=c>>5}});for(i=0;i<L;i++)s+=A.charAt(B[i]);s=g+kenn(T).charAt(0)+s;return s+pr1(s)},
   laenge:laengeKurz,
   schoen:function(s){return(s.match(/.{1,4}/g)||[]).join('-')},
   /* liest beide Fassungen; L = Liste möglicher Aufgaben. Antwort {g,T,p} oder {f:'form'|'zeichen'|'aufgabe'} */
-  lies:function(t,L){var s=String(t||'').toUpperCase().replace(/[\s-]/g,''),i,j,p=[],T;if(s.slice(0,3)==='IT1'){if(pruef(s.slice(0,-2))!==s.slice(-2))return{f:'zeichen'};var g=s.charAt(3),h=s.substr(4,2),q=s.slice(6,-2);for(i=0;i<L.length;i++)if(kenn(L[i])===h&&q.length===L[i].k.length*3){T=L[i];break}if(!T||GR.indexOf(g)<0)return{f:'aufgabe'};
-    for(i=0;i<q.length;i+=3){var n=A.indexOf(q.charAt(i))+32*A.indexOf(q.charAt(i+1))+1024*A.indexOf(q.charAt(i+2));p.push(n?[Math.floor((n-1)/101),(n-1)%101]:null)}return{g:g,T:T,p:p,genau:1}}
+  lies:function(t,L){var s=String(t||'').toUpperCase().replace(/[\s-]/g,''),i,j,p=[],T;if(s.slice(0,3)==='IT1'){if(pruef(s.slice(0,-2))!==s.slice(-2))return{f:'zeichen'};var g=s.charAt(3),h=s.substr(4,2),q=s.slice(6,-2);for(i=0;i<L.length;i++)if(kenn(L[i])===h&&q.length===L[i].k.length*breite(L[i])){T=L[i];break}if(!T||GR.indexOf(g)<0)return{f:'aufgabe'};
+    var W=breite(T);for(i=0;i<q.length;i+=W){var n=0;for(j=W-1;j>=0;j--)n=n*32+A.indexOf(q.charAt(i+j));p.push(!n?null:W===3?[Math.floor((n-1)/101),(n-1)%101]:W===2?[Math.min(100,n-1),50]:[Math.min(2*T.s,n)-1,0])}return{g:g,T:T,p:p,genau:1}}
    if(s.length<4||/[^2-9A-HJ-NP-Z]/.test(s))return{f:'form'};if(pr1(s.slice(0,-1))!==s.slice(-1))return{f:'zeichen'};if(GR.indexOf(s.charAt(0))<0)return{f:'zeichen'};
-   for(i=0;i<L.length;i++)if(kenn(L[i]).charAt(0)===s.charAt(1)&&laengeKurz(L[i].k.length)===s.length){T=L[i];break}if(!T)return{f:'aufgabe'};
-   var B=s.slice(2,-1).split('').map(function(c){return A.indexOf(c)});for(i=T.k.length-1;i>=0;i--){var r=0;for(j=0;j<B.length;j++){r=r*32+B[j];B[j]=Math.floor(r/170);r=r%170}p[i]=r?[Math.floor((r-1)/13)/12*100,(r-1)%13/12*100]:null}
+   for(i=0;i<L.length;i++)if(kenn(L[i]).charAt(0)===s.charAt(1)&&laengeKurz(L[i])===s.length){T=L[i];break}if(!T)return{f:'aufgabe'};
+   var B=s.slice(2,-1).split('').map(function(c){return A.indexOf(c)});for(i=T.k.length-1;i>=0;i--){var r=0,b=werte(T);for(j=0;j<B.length;j++){r=r*32+B[j];B[j]=Math.floor(r/b);r=r%b}p[i]=!r?null:b===170?[Math.floor((r-1)/13)/12*100,(r-1)%13/12*100]:b===32?[(r-1)/30*100,50]:[r-1,0]}
    for(j=0;j<B.length;j++)if(B[j])return{f:'zeichen'};return{g:s.charAt(0),T:T,p:p}},
+  /* Farbe der Seiten: 1 = links dafür, -1 = rechts dafür, 0 = neutral */
+  seiten:function(l,r){var N=function(t){return putz(t).toLowerCase()},P=['pro','dafür','vorteile','vorteil','plus','ja','chancen'],G=['contra','kontra','dagegen','nachteile','nachteil','minus','nein','risiken'];l=N(l);r=N(r);return P.indexOf(l)>=0&&G.indexOf(r)>=0?1:G.indexOf(l)>=0&&P.indexOf(r)>=0?-1:0},
+  /* Wippe als Bild: o={s Stufen,W,H,g Seitenfarbe,K [{t,z,f Fläche,r Rand,c Schrift}],rund,gerade,zahl Zahlen unter dem Balken} */
+  wippe:function(o){var n=2*o.s,W=o.W,H=o.H,X=W*.05,sp=(W-2*X)/n,S=[],i,m=1,su=0,u=o.zahl?H*.17:H*.1,bh=Math.max(4,H*.022),dr=Math.min(H*.12,W*.07);for(i=0;i<n;i++)S.push([]);
+   (o.K||[]).forEach(function(k){if(k.z<0||k.z>=n)return;S[k.z].push(k);m=Math.max(m,S[k.z].length);su+=k.z<o.s?o.s-k.z:-(k.z-o.s+1)});
+   var y=H-u-dr,b=Math.min(sp*.8,H*.17,(y-H*(o.oben||.16))/(m*1.08)),lim=Math.min(Math.atan(Math.min(H*.1,W*.07)/(W*.45)),Math.asin(Math.min(1,(X+(sp-b)/2)/(m*b*1.08))))*180/Math.PI,w=o.gerade?0:-lim*(Math.exp(su/n*2)-1)/(Math.exp(su/n*2)+1),F=['#dbe7dc','#eddfd9'],h='<svg viewBox="0 0 '+W+' '+H+'" aria-hidden="true">';
+   if(o.g){if(o.g<0)F.reverse();h+='<rect width="'+W/2+'" height="'+H+'" fill="'+F[0]+'"/><rect x="'+W/2+'" width="'+W/2+'" height="'+H+'" fill="'+F[1]+'"/>'}
+   h+='<path d="M'+W/2+' '+y+'l'+dr*.72+' '+dr+'h'+-dr*1.44+'z" fill="'+o.b+'"/><g transform="rotate('+w.toFixed(2)+' '+W/2+' '+y+')"><rect x="'+X+'" y="'+(y-bh)+'" width="'+(W-2*X)+'" height="'+bh+'" rx="'+bh/2+'" fill="'+o.b+'"/>';
+   S.forEach(function(L,i){var x=X+sp*(i+.5);if(o.zahl)h+='<text x="'+x+'" y="'+(y+H*.055)+'" font-size="'+Math.min(sp*.36,H*.05)+'" font-weight="700" text-anchor="middle" fill="#3c474d">'+(i<o.s?'+'+(o.s-i):'\u2212'+(i-o.s+1))+'</text>';
+    L.forEach(function(k,j){var by=y-bh-(j+1)*b*1.08;h+=(o.rund?'<circle cx="'+x+'" cy="'+(by+b/2)+'" r="'+b*.47+'" fill="'+k.f+'" stroke="#fff" stroke-width="'+b*.06+'"/>':'<rect x="'+(x-b/2)+'" y="'+by+'" width="'+b+'" height="'+b+'" rx="'+b*.16+'" fill="'+k.f+'" stroke="'+k.r+'" stroke-width="'+Math.max(1.5,b*.06)+'"/>')+'<text x="'+x+'" y="'+(by+b*.68)+'" font-size="'+b*.52+'" font-weight="700" text-anchor="middle" fill="'+(k.c||'#1d1d1d')+'">'+k.t+'</text>'})});
+   return h+'</g></svg>'},
   /* QR-Code als Pfad; der Teil hinter # steht im platzsparenden Zeichensatz */
   qr:function(Q,url,frag,ecc){var S=Q.QrSegment,L=url?S.makeSegments(url).concat(S.makeSegments(frag)):S.makeSegments(frag),q=Q.QrCode.encodeSegments(L,Q.QrCode.Ecc[ecc||'LOW']),n=q.size,p='';for(var y=0;y<n;y++)for(var x=0;x<n;x++)if(q.getModule(x,y)){var w=1;while(x+w<n&&q.getModule(x+w,y))w++;p+='M'+x+' '+y+'h'+w+'v1h-'+w+'z';x+=w}return{n:n,p:p}}}
 }
@@ -124,29 +151,50 @@ function laden(){T=C.aufLies(location.hash);
 function gruppe(){leer();app.appendChild(el('h1','',T.f));app.appendChild(el('div','','Welche Gruppe seid ihr?'));var w=el('div','wahl');
  C.GR.slice(0,T.n).split('').forEach(function(g){var b=kn(g,g===S.g?'v':'',function(){S.g=g;merk();ordnen()});b.setAttribute('aria-label','Gruppe '+g);w.appendChild(b)});app.appendChild(w);
  app.appendChild(el('p','klein','Es wird nichts verschickt. Euer Ergebnis bleibt auf diesem Gerät, bis ihr den Code zeigt.'));var f=fuss();f.style.marginTop='auto';app.appendChild(f)}
-function ordnen(){S.z=0;merk();leer();app.appendChild(kopf(T.f));
- var t=el('div','teile'),f=el('div','feld'),re=el('div','teile');re.style.display='flex';re.style.gap='14px';re.style.alignItems='stretch';f.appendChild(el('div','s'));f.appendChild(el('div','h'));
- ['o','u','l','r'].forEach(function(c,i){if(T.l[i])f.appendChild(el('b',c,T.l[i]))});
+function ordnen(){if(T.a==='l'){linie();return}S.z=0;merk();leer();app.appendChild(kopf(T.f));
+ var WI=T.a==='w',t=el('div','teile'),f=WI?el('div','waage'):el('div','feld'+(T.a?' k':'')),re=el('div','teile');re.style.display='flex';re.style.gap='14px';re.style.alignItems='stretch';if(!WI){f.appendChild(el('div','s'));f.appendChild(el('div','h'));
+ ['o','u','l','r'].forEach(function(c,i){if(T.l[i])f.appendChild(el('b',c,T.l[i]))})}
+ var gew=WI?el('div','gew'):null,sg=WI?C.seiten(T.l[0],T.l[1]):0;if(WI){gew.style.gridTemplateColumns='repeat('+2*T.s+',1fr)';for(var gi=0;gi<2*T.s;gi++)(function(z){var g=z<T.s?T.s-z:-(z-T.s+1),b=kn((g>0?'+':'\u2212')+Math.abs(g),'',function(){S.p[akt]=S.p[akt]&&S.p[akt][0]===z?null:[z,0];merk();zeig()});b.style.background=sg?((sg>0)===(z<T.s)?'#dbe7dc':'#eddfd9'):'#fff';b.setAttribute('aria-label',(z<T.s?T.l[0]:T.l[1])+' '+Math.abs(g));gew.appendChild(b)})(gi)}
  var karte=el('div','karte'),nr=el('div','nr'),tip=el('p','klein'),un=el('div','unten'),zu=kn('Zurück','',function(){if(akt){akt--;zeig()}else gruppe()}),we=kn('','v',function(){if(akt<T.k.length-1){akt++;zeig()}else fertig()});
  karte.setAttribute('aria-live','polite');tip.style.textAlign='center';
- function zeig(){[].slice.call(f.querySelectorAll('.pt')).forEach(function(x){f.removeChild(x)});while(nr.firstChild)nr.removeChild(nr.firstChild);while(karte.firstChild)karte.removeChild(karte.firstChild);
+ function zeig(){if(WI)waage();[].slice.call(f.querySelectorAll('.pt')).forEach(function(x){f.removeChild(x)});while(nr.firstChild)nr.removeChild(nr.firstChild);while(karte.firstChild)karte.removeChild(karte.firstChild);
   karte.appendChild(el('b','',String(akt+1)));karte.appendChild(document.createTextNode(T.k[akt]));
   T.k.forEach(function(k,i){var b=kn(String(i+1),(i===akt?'v':'')+(S.p[i]?' da':''),function(){akt=i;zeig()});b.setAttribute('aria-label','Karte '+(i+1)+(S.p[i]?', eingeordnet':''));nr.appendChild(b);
-   if(S.p[i]){var p=el('div','pt'+(i===akt?' a':''),String(i+1));p.style.left=S.p[i][0]+'%';p.style.top=S.p[i][1]+'%';p.setAttribute('data-i',i);f.appendChild(p)}});
-  var off=S.p.filter(function(x){return!x}).length;tip.textContent=S.p[akt]?'Ziehen verschiebt die Karte.':'Tippt auf die Stelle, an die Karte '+(akt+1)+' gehört.';
+   if(S.p[i]&&!WI){var p=el('div','pt'+(i===akt?' a':''),String(i+1));p.style.left=S.p[i][0]+'%';p.style.top=S.p[i][1]+'%';p.setAttribute('data-i',i);f.appendChild(p)}});
+  var off=S.p.filter(function(x){return!x}).length;tip.textContent=WI?(S.p[akt]?'Ein anderes Feld verschiebt die Karte.':'Wie schwer wiegt Karte '+(akt+1)+'? Tippt auf ein Feld.'):S.p[akt]?'Ziehen verschiebt die Karte.':'Tippt auf die Stelle, an die Karte '+(akt+1)+' gehört.';
   we.textContent=akt<T.k.length-1?'Nächste Karte':'Fertig'}
+ function waage(){var K=[];S.p.forEach(function(x,i){if(x){var c=farbe(i);K.push({t:i+1,z:x[0],f:c[0],r:c[1]})}});f.innerHTML=C.wippe({s:T.s,W:600,H:330,g:sg,K:K,b:'#24606e',oben:.04});f.appendChild(el('b','l',T.l[0]));f.appendChild(el('b','r',T.l[1]));if(sg)[].forEach.call(f.querySelectorAll('b'),function(b,i){b.style.color=(sg>0)===(i===0)?'#1c5a2c':'#97301a'});
+  [].forEach.call(gew.children,function(b,z){var an=S.p[akt]&&S.p[akt][0]===z;b.className=an?'v':'';b.setAttribute('aria-pressed',an?'true':'false')});var c=farbe(akt);karte.style.background=c[0];karte.style.borderColor=c[1]}
  function fertig(){var o=[];S.p.forEach(function(x,i){if(!x)o.push(i)});if(o.length&&!f._w){f._w=1;akt=o[0];zeig();var h=el('p','hinw',o.length===1?'Karte '+(o[0]+1)+' fehlt noch.':o.length+' Karten fehlen noch.');h.setAttribute('role','alert');var b=kn('Trotzdem Code zeigen','',code);b.style.cssText='display:block;width:100%;margin-top:8px';h.appendChild(b);re.insertBefore(h,re.firstChild);h.scrollIntoView({block:'nearest'});setTimeout(function(){f._w=0;if(h.parentNode)h.parentNode.removeChild(h)},9000);return}code()}
  var zug=null;function ort(e){var r=f.getBoundingClientRect(),b=2;return[Math.max(3,Math.min(97,(e.clientX-r.left-b)/(r.width-2*b)*100)),Math.max(3,Math.min(97,(e.clientY-r.top-b)/(r.height-2*b)*100))]}
  function setz(e){S.p[akt]=ort(e).map(function(x){return Math.round(x*10)/10});var p=f.querySelector('.pt.a');if(!p){zeig();p=f.querySelector('.pt.a')}p.style.left=S.p[akt][0]+'%';p.style.top=S.p[akt][1]+'%';p.classList.add('z')}
- f.addEventListener('pointerdown',function(e){if(e.button>0||zug!=null)return;e.preventDefault();var p=e.target.closest&&e.target.closest('.pt');zug=e.pointerId;try{f.setPointerCapture(zug)}catch(x){}if(p){f._x=e.clientX;f._y=e.clientY;f._los=0;f._p=+p.getAttribute('data-i')}else{f._los=1;setz(e)}});
+ if(!WI)f.addEventListener('pointerdown',function(e){if(e.button>0||zug!=null)return;e.preventDefault();var p=e.target.closest&&e.target.closest('.pt');zug=e.pointerId;try{f.setPointerCapture(zug)}catch(x){}if(p){f._x=e.clientX;f._y=e.clientY;f._los=0;f._p=+p.getAttribute('data-i')}else{f._los=1;setz(e)}});
  f.addEventListener('pointermove',function(e){if(e.pointerId!==zug)return;if(!f._los&&Math.abs(e.clientX-f._x)+Math.abs(e.clientY-f._y)<6)return;if(!f._los){akt=f._p;zeig()}f._los=1;setz(e)});
  ['pointerup','pointercancel'].forEach(function(n){f.addEventListener(n,function(e){if(e.pointerId!==zug)return;zug=null;/* nur angetippt: eine offene Karte kommt auch auf eine belegte Stelle, sonst wird der Punkt gewählt */if(!f._los){if(S.p[akt]||n==='pointercancel')akt=f._p;else setz(e)}merk();zeig()})});
- un.appendChild(zu);un.appendChild(we);t.appendChild(f);re.appendChild(karte);re.appendChild(nr);re.appendChild(tip);t.appendChild(re);app.appendChild(t);app.appendChild(un);zeig()}
+ un.appendChild(zu);un.appendChild(we);t.appendChild(f);re.appendChild(karte);if(WI)re.appendChild(gew);re.appendChild(nr);re.appendChild(tip);t.appendChild(re);app.appendChild(t);app.appendChild(un);zeig()}
+/* Farben der Karten auf der Wippe: Ziffer je Karte, Mischung wie auf der Tafel */
+var WF=['#0072b2','#e69f00','#009e73','#d55e00','#cc79a7','#56b4e9','#f0e442','#555555'];
+function farbe(i){var n=+String(T.l[2]||'').charAt(i)||0;if(!n)return['#fff','#24606e'];var h=WF[n-1];String(T.l[3]||'').split(' ').forEach(function(x){if(x.charAt(0)===String(n)&&/^\d[0-9a-f]{6}$/i.test(x))h='#'+x.slice(1)});
+ var c=[1,3,5].map(function(k){return parseInt(h.substr(k,2),16)}),m=function(z,a){return'rgb('+c.map(function(v){return Math.round(v*(1-a)+z*a)}).join()+')'};return[m(255,.72),m(0,.18)]}
+/* Positionslinie: alle Aussagen untereinander, je Aussage ein Schieber */
+function linie(){S.z=0;merk();leer();app.appendChild(kopf(T.f));var hin=el('p','klein','Tippt bei jeder Aussage auf die Linie. Ziehen verschiebt den Punkt.'),en=function(){var e=el('div','enden');e.appendChild(el('span','',T.l[2]));e.appendChild(el('span','',T.l[3]));return e},Z=[],warn=null;app.appendChild(hin);app.appendChild(en());
+ T.k.forEach(function(k,i){var z=el('div','lin'),x=el('div',''),sp=el('div','spur'),p=el('div','pt',String(i+1)),zug=null;x.appendChild(el('b','',(i+1)+'  '));x.appendChild(document.createTextNode(k));z.appendChild(x);[0,25,50,75,100].forEach(function(v){var m=el('i');m.style.left=v+'%';sp.appendChild(m)});
+  p.tabIndex=0;p.setAttribute('role','slider');p.setAttribute('aria-label',k);p.setAttribute('aria-valuemin',0);p.setAttribute('aria-valuemax',100);sp.appendChild(p);z.appendChild(sp);app.appendChild(z);Z.push(z);
+  var zeig=function(){var v=S.p[i];p.style.left=(v?v[0]:50)+'%';p.style.opacity=v?'':'0';if(v){z.classList.remove('fehlt');p.setAttribute('aria-valuenow',Math.round(v[0]))}},setz=function(e){var r=sp.getBoundingClientRect();S.p[i]=[Math.round(Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100))*10)/10,50];zeig()};
+  /* quer ziehen setzt den Punkt, senkrecht scrollt die Seite */
+  sp.addEventListener('pointerdown',function(e){if(e.button>0)return;zug=e.pointerId;sp._x=e.clientX;try{sp.setPointerCapture(zug)}catch(q){}});
+  sp.addEventListener('pointermove',function(e){if(e.pointerId!==zug||!sp._los&&Math.abs(e.clientX-sp._x)<4)return;sp._los=1;p.classList.add('z');setz(e)});
+  sp.addEventListener('pointerup',function(e){if(e.pointerId!==zug)return;zug=null;sp._los=0;p.classList.remove('z');setz(e);merk()});
+  sp.addEventListener('pointercancel',function(){zug=null;sp._los=0;p.classList.remove('z');merk()});
+  p.addEventListener('keydown',function(e){var d={ArrowLeft:-2,ArrowDown:-2,ArrowRight:2,ArrowUp:2}[e.key];if(!d)return;e.preventDefault();var v=S.p[i]||[50,50];S.p[i]=[Math.max(0,Math.min(100,v[0]+d)),50];zeig();merk()});zeig()});
+ if(T.k.length>3)app.appendChild(en());
+ var un=el('div','unten fest');un.appendChild(kn('Zurück','',gruppe));un.appendChild(kn('Fertig','v',function(){var o=[];S.p.forEach(function(x,i){if(!x)o.push(i)});if(!o.length||warn){code();return}o.forEach(function(i){Z[i].classList.add('fehlt')});
+  warn=el('p','hinw',o.length===1?'Aussage '+(o[0]+1)+' fehlt noch.':o.length+' Aussagen fehlen noch.');warn.setAttribute('role','alert');var b=kn('Trotzdem Code zeigen','',code);b.style.cssText='display:block;width:100%;margin-top:8px';warn.appendChild(b);app.insertBefore(warn,Z[o[0]]);warn.scrollIntoView({block:'center'});setTimeout(function(){if(warn&&warn.parentNode)warn.parentNode.removeChild(warn);warn=null},9000)}));app.appendChild(un)}
 function code(){S.z=1;merk();leer();if(!Q)Q=bkQrGen();app.appendChild(kopf('Fertig! Zeigt diesen Code vorne.'));
  var t=el('div','teile'),q=el('div','qr'),re=el('div','teile');re.style.display='flex';re.style.gap='14px';re.style.alignItems='stretch';var d=C.qr(Q,'',C.lang(S.g,S.p,T),'MEDIUM');
  q.innerHTML='<svg viewBox="-3 -3 '+(d.n+6)+' '+(d.n+6)+'" shape-rendering="crispEdges" role="img" aria-label="QR-Code mit eurem Ergebnis"><path d="'+d.p+'"/></svg>';
  var o=S.p.filter(function(x){return!x}).length,c=el('div','code');C.schoen(C.kurz(S.g,S.p,T)).split('-').forEach(function(x,i,L){var s=el('span','',x+(i<L.length-1?'-':''));s.style.display='inline-block';c.appendChild(s)});
- if(o)re.appendChild(el('p','hinw',o===1?'Eine Karte ist nicht eingeordnet.':o+' Karten sind nicht eingeordnet.'));re.appendChild(c);var h=el('p','klein','Klappt das Scannen nicht, wird dieser Code eingetippt.');h.style.textAlign='center';re.appendChild(h);
+ if(o)re.appendChild(el('p','hinw',T.a==='l'?(o===1?'Eine Aussage fehlt.':o+' Aussagen fehlen.'):o===1?'Eine Karte ist nicht eingeordnet.':o+' Karten sind nicht eingeordnet.'));re.appendChild(c);var h=el('p','klein','Klappt das Scannen nicht, wird dieser Code eingetippt.');h.style.textAlign='center';re.appendChild(h);
  t.appendChild(q);t.appendChild(re);app.appendChild(t);
  var un=el('div','unten'),z=0,v=kn('Von vorn','',function(){if(!z){v.textContent='Sicher?';z=setTimeout(function(){z=0;v.textContent='Von vorn'},3000);return}clearTimeout(z);S={g:'',p:T.k.map(function(){return null}),z:0};akt=0;merk();gruppe()});un.appendChild(v);un.appendChild(kn('Ändern','v',ordnen));app.appendChild(un)}
 window.addEventListener('hashchange',laden);laden()})();
