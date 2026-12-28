@@ -11,6 +11,8 @@
       gibt das HTML der passenden Folien aus Katalog und Beispieltafel aus, ohne NAME das Verzeichnis
   python3 intafel.py bauen ORDNER FOLIEN.html AUSGABE.html --titel "..." --key tafel-thema-9 [--design Standard] [--ab ab.json]
       setzt die <section>-Folien ins Grundgerüst, prüft sie durch Öffnen und Speichern in InTafel, setzt das Design
+  python3 intafel.py dazu ORDNER TAFEL.html FOLIEN.html AUSGABE.html
+      hängt weitere <section>-Folien an eine bestehende Tafel an, etwa die nächste Stunde einer Einheit
   python3 intafel.py runde ORDNER TAFEL.html AUSGABE.html [DESIGN]
       dasselbe für eine bestehende Tafel, sie behält ohne DESIGN ihr Aussehen
   python3 intafel.py test TAFEL.html BILDORDNER
@@ -80,6 +82,8 @@ def klick(pg, sel):
 
 def speichern(pg, ziel):
     klick(pg, '#bSpeichern')
+    # Liegt ein Dokument auf einer Folie, zeichnet InTafel vorher dessen Elemente, das kann etwas dauern
+    pg.wait_for_selector('#dSpeichern.auf', timeout=120000)
     pg.wait_for_timeout(300)
     with pg.expect_download() as dl:
         klick(pg, '#sLos')
@@ -272,14 +276,38 @@ def zeig(ordner, namen):
             print(re.sub(r'data:[\w/+.-]+;base64,[A-Za-z0-9+/=]{80,}', 'data:…gekürzt…', s))
 
 
-def bauen(ordner, quelle, aus, titel, key, stil, ab):
-    if not re.fullmatch(r'[a-z0-9-]+', key):
-        raise SystemExit('--key nur aus Kleinbuchstaben, Ziffern und Bindestrichen')
+def neue_folien(quelle, davor=()):
     neu = folien(open(quelle, encoding='utf-8').read())
     if not neu:
         raise SystemExit('Keine <section>-Folien in ' + quelle)
     if any('…gekürzt…' in s for s in neu):
         raise SystemExit('Gekürzte Bilddaten aus "zeig" übernommen: Bild neu einsetzen')
+    # Gleiche data-id heißt gleiche Eingaben, gewollt nur bei der zweiten Runde von „Sammeln“ (data-gl="1")
+    alle = [m for m in re.findall(r'<[^>]*\sdata-id="[^"]*"[^>]*>', ''.join([*davor, *neu])) if 'data-gl="1"' not in m]
+    ids = [re.search(r'\sdata-id="([^"]*)"', m)[1] for m in alle]
+    doppelt = sorted({i for i in ids if ids.count(i) > 1})
+    if doppelt:
+        raise SystemExit('data-id mehrfach vergeben: ' + ', '.join(doppelt))
+    return neu
+
+
+def dazu(ordner, tafel, quelle, aus):
+    t = open(tafel, encoding='utf-8').read()
+    # nur die Folien am Stück ab der ersten, in den Skripten dahinter kommt <section> auch vor
+    m = re.search(r'<section\b.*?</section>(?:\s*(?:<!--.*?-->\s*)*<section\b.*?</section>)*', t, flags=re.S)
+    if not m:
+        raise SystemExit('Keine Folien in ' + tafel)
+    neu = neue_folien(quelle, [m.group(0)])
+    roh = os.path.join(tempfile.mkdtemp(), 'roh.html')
+    open(roh, 'w', encoding='utf-8').write(t[:m.end()] + '\n\n' + '\n\n'.join(neu) + t[m.end():])
+    runde(os.path.join(ordner, 'editor.html'), roh, aus)
+    print(len(neu), 'Folien angehängt')
+
+
+def bauen(ordner, quelle, aus, titel, key, stil, ab):
+    if not re.fullmatch(r'[a-z0-9-]+', key):
+        raise SystemExit('--key nur aus Kleinbuchstaben, Ziffern und Bindestrichen')
+    neu = neue_folien(quelle)
     t = open(os.path.join(ordner, 'bk', 'vorlage.html'), encoding='utf-8').read()
     a, z = t.index('<section'), t.rindex('</section>') + len('</section>')
     t = t[:a] + '\n\n'.join(neu) + t[z:]
@@ -303,14 +331,15 @@ def bauen(ordner, quelle, aus, titel, key, stil, ab):
 
 
 SEL = ('.flip,.deck,.quiz,.zkarte,.tipps,.kliste,.ord,.wq,.mm:not([data-folie]),.tmr button,.vid[data-src*="/"],.aud,.ampel,'
-       '.koord,.luecke,.hknopf,.fb,.tab2 td.verd,.tab2 td.sym,.bildslot[data-zoom]')
+       '.koord,.fvor[data-dok],.luecke,.hknopf,.fb,.tab2 td.verd,.tab2 td.sym,.bildslot[data-zoom]')
 ZEIG = """i=>{document.querySelector('#fl').onclick({target:document.querySelector('#fl [data-go="'+i+'"]')});document.querySelector('#mAuf').click()}"""
+OHNE_BLATT = "[...document.querySelectorAll('.slide.on .fvor[data-dok]')].filter(v => !v.querySelector('.fvbild img')).map(v => v.dataset.dok)"
 WO = "[...document.querySelectorAll('#stage>.slide')].findIndex(s=>s.classList.contains('on'))"
 
 
 def test(tafel, bilder):
     os.makedirs(bilder, exist_ok=True)
-    fehler, blaettert = [], 0
+    fehler, blaettert, fehlt = [], 0, 0
     with sync_playwright() as p:
         b = browser(p)
         pg = b.new_page(viewport={'width': 1600, 'height': 900})
@@ -326,6 +355,9 @@ def test(tafel, bilder):
         for i in range(n):
             f.evaluate(ZEIG, i); pg.wait_for_timeout(700)
             pg.screenshot(path=os.path.join(bilder, 'folie-%02d.png' % (i + 1)))
+            for name in f.evaluate(OHNE_BLATT):
+                fehlt += 1
+                print('Folie', i + 1, 'zeigt ein Dokument, das nicht in der Datei ist:', name)
             e = f.locator('.slide.on').locator(SEL)
             for j in range(e.count()):
                 f.evaluate(ZEIG, i)
@@ -342,6 +374,8 @@ def test(tafel, bilder):
     print(n, 'Folien, Bilder in', bilder)
     print('Skriptfehler:', fehler or 'keine')
     print('Rahmentest:', blaettert, 'Fehler')
+    if fehlt:
+        print('Dokumente auf Folien:', fehlt, 'fehlen, das Blatt mit blatt.py dazubauen')
 
 
 if __name__ == '__main__':
@@ -363,6 +397,8 @@ if __name__ == '__main__':
         q.add_argument('--design', default='Standard'); q.add_argument('--ab')
         o = q.parse_args(a[1:])
         bauen(o.ordner, o.folien, o.aus, o.titel, o.key, o.design, o.ab)
+    elif a[:1] == ['dazu'] and len(a) == 5:
+        dazu(*a[1:])
     elif a[:1] == ['runde'] and len(a) in (4, 5):
         runde(editor(), *a[2:])
     elif a[:1] == ['test'] and len(a) == 3:

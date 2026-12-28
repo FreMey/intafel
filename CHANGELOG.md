@@ -2,6 +2,36 @@
 
 Jede Freigabe bekommt eine Versionsnummer. Sie steht in InTafel auf dem Startbildschirm und unten im Datei-Menü.
 
+## v1.8.2 (28. Dezember 2026)
+
+Für Unterrichtseinheiten
+- Neu: Unterabschnitte. Eine Datei kann eine ganze Einheit enthalten, mit einem Abschnitt je Stunde und einem Unterabschnitt je Phase. Auf Wunsch öffnet die Tafel mit einer Übersicht, auf der du die Stunde antippst.
+- Neu: das Element „Dokument“ unter Tools. Es legt ein Dokument aus derselben Datei auf die Folie, etwa das Arbeitsblatt der Stunde. Im Unterricht öffnet Antippen es groß, mit Zoom, Stufen und Lösungen.
+- Beim Speichern lassen sich die Lösungen in den Dokumenten weglassen, wenn die Datei an die Klasse geht.
+
+Mitmachen und Sammeln
+- Neu: „Fragebogen“ unter Tools. Bis zu zehn Fragen mit einem einzigen QR-Code, für Gruppen oder einzeln.
+- „Mitmachen“ geht jetzt auch bei Strichliste, Einordnen, Sammeln, Bereichen, Paaren und Reihenfolge (im Fragebogen) sowie bei Mindmap und Wirkungsgefüge. Dort schickt die Klasse eigene Karten.
+- Sammeln ohne Bereiche nutzt die ganze Folie. Dazu kommen Runden, zum Beispiel vor und nach einem Film, eine zweite Folie mit denselben Karten und die Tabelle mit Spalten und Zeilen.
+
+Dokument
+- Lesehilfe mit farbigen Silben, Silbenbögen und größeren Abständen, auf Wunsch nur für eine Stufe.
+- Fachbegriffe stehen in einer Liste für die ganze Datei. Erklärungen erscheinen im Wortspeicher, unten auf der Seite oder zum Ausfüllen.
+- Tipps zu Aufgaben: als eigenes Tippblatt, unter der Aufgabe oder am Ende.
+- Die Silbentrennung der Lesehilfe ist überall genauer, auch auf Tafel und Arbeitsblatt.
+
+Öffnen
+- Mehrere Dateien lassen sich zusammen öffnen: Präsentationen werden eine Tafel, Texte werden Dokumente.
+- Vorlagen aus PowerPoint und Impress: Ihre Folien stehen danach beim + zur Auswahl.
+- Muster im Hintergrund von Präsentationen werden als Hintergrund übernommen, nicht mehr als viele einzelne Linien.
+
+Skill für Claude
+- Der Skill baut jetzt auch Arbeitsblätter zum Ausdrucken, allein oder zusammen mit einer Tafel, und plant auf Wunsch ganze Einheiten. Wer ihn schon installiert hat, lädt ihn am besten einmal neu.
+
+Außerdem
+- Der Stundenverlauf hat beim Bearbeiten dieselben Ecken wie am Board.
+- Beispieltafel, Anleitung und Datenschutz sind ergänzt.
+
 ## v1.8.1 (27. Dezember 2026)
 
 - Dokument: Schreiblinien neben einem Bild sind jetzt so lang wie der Text daneben. Bisher waren sie gut einen halben Zentimeter kürzer.

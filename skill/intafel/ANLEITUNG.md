@@ -1,18 +1,27 @@
-# Interaktive Tafeln mit InTafel
+# Tafeln und Arbeitsblätter mit InTafel
 
 InTafel (https://intafel.de) ist ein kostenloser Editor für Unterrichtstafeln, der im Browser läuft. Dieser Skill baut Tafeln als einzelne HTML-Datei: am Smartboard im Browser öffnen, fertig. Die Lehrkraft kann jede Tafel in InTafel öffnen und selbst weiterbearbeiten. Damit das klappt, kommt jeder Baustein unverändert aus dem Katalog von InTafel, nie aus dem Gedächtnis.
 
+Der Skill baut auch **Arbeitsblätter zum Ausdrucken**, allein oder mit einer Tafel zusammen in einer Datei. „Arbeitsblatt“, „AB“ und „Arbeitsbogen“ meinen immer das Blatt auf Papier. Ein digitales Arbeitsblatt für Geräte nur, wenn „digital“, „interaktiv“ oder „für Tablets“ gesagt wird.
+
+- **Nur ein Arbeitsblatt:** `references/arbeitsblatt-papier.md` lesen und nach dem Ablauf dort arbeiten.
+- **Nur eine Tafel:** Ablauf unten. Kein Arbeitsblatt ungefragt anlegen.
+- **Beides:** beide Anleitungen lesen, einen gemeinsamen Folienplan schicken, zuerst die Tafel bauen und prüfen, dann das Blatt dazu. Auf der Aufgabenfolie das Element „Dokument“ vorsehen, damit sich das Blatt am Board öffnen und besprechen lässt.
+
 ## Weitere Dateien (im selben Ordner)
 
+- `references/unterricht.md`: Stunde planen, Hilfen für schwächere Lernende, alle beteiligen, ganze Einheiten. **Vor dem Folienplan lesen.**
 - `references/bausteine.md`: alle Bausteine mit Einsatz und Angaben. **Vor dem Folienplan lesen.**
 - `references/gestaltung.md`: Maße, Schriftgrößen, Design, Farben, Hintergründe. **Vor dem Bauen lesen.**
-- `references/arbeitsblatt.md`: nur lesen, wenn ein Arbeitsblatt bestellt ist.
-- `scripts/intafel.py`: Werkzeug für alle Schritte. Ohne Angaben gestartet, zeigt es die Hilfe.
+- `references/arbeitsblatt-papier.md`: lesen, wenn ein Arbeitsblatt bestellt ist.
+- `references/arbeitsblatt-digital.md`: nur lesen, wenn ein digitales Arbeitsblatt bestellt ist.
+- `scripts/intafel.py`: Werkzeug für alle Schritte der Tafel. Ohne Angaben gestartet, zeigt es die Hilfe.
+- `scripts/blatt.py`: Werkzeug für das Arbeitsblatt zum Ausdrucken.
 
-## Ablauf
+## Ablauf für Tafeln
 
-1. **Klären.** Fach, Klasse, Thema, Dauer, vorhandenes Material. Dazu einmal fragen, was auf der Titelfolie stehen soll (Schule, Name) oder ob die Zeile wegbleibt. Fehlt sonst etwas Wesentliches, kurz nachfragen.
-2. **Folienplan schicken und Zustimmung abwarten.** Nummerierte Liste: Folie, Inhalt, Baustein (z. B. „Strichliste mit Daten“), nach Abschnitten der Stunde gruppiert (z. B. Einstieg, Erarbeitung, Sicherung). Vorschläge kennzeichnen: „mit Notizen“, „mit Lücken“, „in Stufen“.
+1. **Klären.** Fach, Klasse, Thema, Dauer, vorhandenes Material. Dazu einmal fragen, was auf der Titelfolie stehen soll (Schule, Name) oder ob die Zeile wegbleibt, und ob es in der Klasse etwas zu beachten gibt (z. B. Leseschwäche, Deutsch als Zweitsprache). Geplant wird eine einzelne Stunde, eine Einheit nur auf Wunsch. Fehlt sonst etwas Wesentliches, kurz nachfragen.
+2. **Folienplan schicken und Zustimmung abwarten.** Zuerst Leitfrage und Lernziel in zwei Zeilen, dann eine nummerierte Liste: Folie, Inhalt, Baustein (z. B. „Strichliste mit Daten“), nach Abschnitten der Stunde gruppiert (z. B. Einstieg, Erarbeitung, Sicherung), mit Minuten. Vorschläge kennzeichnen: „mit Notizen“, „mit Lücken“, „in Stufen“.
 3. **Recherchieren.** Fakten, Zahlen und Zitate nur aus überprüfbaren Quellen oder dem Material der Lehrkraft, nichts aus dem Gedächtnis. Material, das wörtlich bleiben soll, nicht umformulieren.
 4. **InTafel bereitstellen.** `S` ist `scripts/intafel.py` neben dieser Anleitung, `T` ein neuer Arbeitsordner, beide mit vollem Pfad:
    ```
@@ -26,13 +35,15 @@ InTafel (https://intafel.de) ist ein kostenloser Editor für Unterrichtstafeln, 
    ```
    Der `key` muss je Tafel eindeutig sein, darunter speichert der Browser die Eingaben. Bricht der Befehl ab, liegt der Fehler in den Folien.
 6. **Prüfen.** `python3 "$S" test tafel.html bilder` und dann **jedes** Bild ansehen: Passt der Text, überlappt nichts, haben Merkkästen und Zitate Farbe und Streifen? Erwartet sind „Skriptfehler: keine“ und „Rahmentest: 0 Fehler“. Jede Folie muss ohne die vorherige verständlich sein. Fehler in `folien.html` beheben und neu bauen.
-7. **Übergeben.** Die HTML-Datei liefern. Auf Wunsch zusätzlich als Artifact veröffentlichen, wenn das hier möglich ist. Dazu ein bis zwei Sätze: im Browser öffnen, zum Bearbeiten auf intafel.de laden. Danach die Quellenliste mit Links. Nennt die `SKILL.md`, über die du hierher gekommen bist, eine andere Nummer als „Starter 1“, auf die neue Fassung unter https://intafel.de/skill/ hinweisen.
+7. **Übergeben.** Die HTML-Datei liefern. Auf Wunsch zusätzlich als Artifact veröffentlichen, wenn das hier möglich ist. Dazu ein bis zwei Sätze: im Browser öffnen, zum Bearbeiten auf intafel.de laden. Danach die Quellenliste mit Links. Nennt die `SKILL.md`, über die du hierher gekommen bist, eine andere Nummer als „Starter 2“, auf die neue Fassung unter https://intafel.de/skill/ hinweisen.
+
+**Folien anhängen** (z. B. die nächste Stunde einer Einheit): `python3 "$S" dazu "$T" alt.html neue-folien.html neu.html`, dann prüfen.
 
 **Bestehende Tafel ändern:** die Datei der Lehrkraft nehmen (nicht eine alte Fassung aus dem Gespräch, sie kann in InTafel weitergearbeitet haben), nur die betroffenen `<section>` ändern, dann `python3 "$S" runde "$T" alt.html neu.html` und prüfen. Design und Einstellungen bleiben so erhalten.
 
 **PowerPoint oder Impress umwandeln:** zuerst darauf hinweisen, dass InTafel .pptx und .odp selbst öffnen kann. Nur neu bauen, wenn das gewünscht ist.
 
-**Arbeitsblatt oder Text auf Papier:** InTafel hat dafür den Modus „Dokument“ (A4-Seiten mit Elementen der Tafel, Druck, PDF, ODT, DOCX). Diese Dokumente legt die Lehrkraft in InTafel selbst an, dieser Skill baut sie nicht.
+**Anderer Text auf Papier** (Elternbrief, Protokoll): InTafel hat dafür den Modus „Dokument“, die Lehrkraft schreibt ihn dort selbst.
 
 **Gibt es einen Wunsch in InTafel nicht:** das sagen und den nächstliegenden Baustein vorschlagen. Keine eigenen Elemente erfinden, sie wären in InTafel nicht bearbeitbar.
 
@@ -50,7 +61,9 @@ InTafel (https://intafel.de) ist ein kostenloser Editor für Unterrichtstafeln, 
 - **Sensible Themen** sachlich, ohne drastische Bilder.
 - **Keine Daten von Schülerinnen und Schülern** in Tafeln schreiben.
 
-**Nur auf Wunsch:** Arbeitsblatt, Stufen, Lesehilfe, Live-Folien, Escape Room, Folienübergänge, Links, eingebettete Webseiten, PDF.
+**Nur auf Wunsch:** Ganze Einheit, Arbeitsblatt (Papier oder digital), Live-Folien, Escape Room, Folienübergänge, Links, eingebettete Webseiten, PDF.
+
+**Hilfen vorschlagen, wenn die Lerngruppe sie braucht** (`references/unterricht.md`): Stufen, Tippkarten, Fachbegriffe, Wortspeicher, Satzbausteine, Lesehilfe. Eingebaut wird, was im Folienplan bestätigt ist.
 
 - Stufen: am Element `data-niveaus="2|3"`, Inhalte in `data-nv1` bis `data-nv3`, siehe `zeig "$T" "Differenzierung"`. Nicht `data-stufen`, das gehört zu Diagrammen und Graphen.
 - Lesehilfe: `data-silben="nurfarbe|bogen|farbe"` am Textelement, siehe `zeig "$T" "Lesehilfe"`.

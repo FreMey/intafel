@@ -12,6 +12,8 @@ Es gibt nichts zu installieren und kein Konto. InTafel läuft komplett im Browse
 - Mathe: Formeln, Funktionsgraphen, Koordinatensysteme, Geometrie
 - Mindmap und Wirkungsgefüge mit Plus und Minus an den Pfeilen, die Klasse kann im Unterricht ergänzen
 - Lesehilfe (Silben, Abstände, OpenDyslexic) und Aufgaben in bis zu drei Stufen
+- Mitmachen per QR-Code: Gruppen oder Einzelne antworten am eigenen Gerät, auch auf mehrere Fragen in einem Fragebogen
+- Ganze Unterrichtseinheiten in einer Datei, mit Auswahl der Stunde am Board
 - QR-Code für Links, Drucken und PDF für Abwesende
 - Inhalte zugedeckt starten lassen und im Unterricht aufdecken
 - Designs, freie Schriften und Hintergründe für die ganze Tafel oder einzelne Folien
@@ -41,3 +43,5 @@ Die aktuelle Versionsnummer steht in InTafel auf dem Startbildschirm und im Date
 GNU General Public License v3.0, siehe [LICENSE](LICENSE).
 
 Für den PDF-Import liegt im Ordner `pdfjs/` [pdf.js](https://github.com/mozilla/pdf.js) 6.5.438 von Mozilla unter der Apache License 2.0 (siehe [pdfjs/LICENSE](pdfjs/LICENSE)), mit den Standardschriften (Foxit, Liberation) und Dekodern samt deren Lizenzdateien.
+
+In `index.html` stecken außerdem die Silbenmuster aus [Hyphenopoly](https://github.com/mnater/Hyphenopoly) 6.1.0 (Copyright 2023 Mathias Nater, MIT-Lizenz) und [zxing-wasm](https://github.com/Sec-ant/zxing-wasm) (Ze-Zheng Wu, MIT-Lizenz) mit [ZXing-C++](https://github.com/zxing-cpp/zxing-cpp) (Apache License 2.0).

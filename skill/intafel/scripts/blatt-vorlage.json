@@ -1,0 +1,264 @@
+{
+ "v": 2,
+ "stile": {
+  "text": {
+   "n": "Standardtext",
+   "font": "Helvetica Neue",
+   "pt": 10,
+   "al": "links",
+   "zh": 1,
+   "naechst": "text"
+  },
+  "titel": {
+   "n": "Titel",
+   "basis": "text",
+   "font": "Helvetica Neue",
+   "pt": 12,
+   "fett": 1,
+   "al": "mitte",
+   "zh": 1.15,
+   "naechst": "text"
+  },
+  "untertitel": {
+   "n": "Untertitel",
+   "basis": "text",
+   "pt": 14,
+   "farbe": "#595959",
+   "naechst": "text"
+  },
+  "ue1": {
+   "n": "Überschrift 1",
+   "basis": "text",
+   "font": "Helvetica Neue",
+   "pt": 12,
+   "fett": 1,
+   "al": "mitte",
+   "zh": 1.15,
+   "eb": 1,
+   "naechst": "text",
+   "halt": 1
+  },
+  "ue2": {
+   "n": "Überschrift 2",
+   "basis": "text",
+   "font": "Helvetica Neue",
+   "pt": 12,
+   "fett": 1,
+   "al": "block",
+   "zh": 1.15,
+   "nach": 2.86,
+   "eb": 2,
+   "naechst": "text"
+  },
+  "ue3": {
+   "n": "Überschrift 3",
+   "basis": "text",
+   "font": "Arial",
+   "pt": 14,
+   "farbe": "#0f4761",
+   "vor": 7.99,
+   "nach": 4,
+   "eb": 3,
+   "naechst": "text"
+  },
+  "ue4": {
+   "n": "Überschrift 4",
+   "basis": "text",
+   "font": "Arial",
+   "kursiv": 1,
+   "farbe": "#0f4761",
+   "vor": 4,
+   "nach": 2.01,
+   "eb": 4,
+   "naechst": "text"
+  },
+  "li": {
+   "n": "Listenpunkt",
+   "basis": "v1Textbody",
+   "naechst": "li"
+  },
+  "zelle": {
+   "n": "Tabellentext",
+   "basis": "text",
+   "font": "Helvetica Neue",
+   "pt": 11,
+   "al": "block",
+   "zh": 1.15,
+   "naechst": "zelle"
+  },
+  "zitat": {
+   "n": "Zitat",
+   "basis": "text",
+   "kursiv": 1,
+   "farbe": "#404040",
+   "al": "mitte",
+   "vor": 7.99,
+   "naechst": "text"
+  },
+  "beschriftung": {
+   "n": "Beschriftung",
+   "basis": "text",
+   "font": "Helvetica Neue",
+   "pt": 12,
+   "kursiv": 1,
+   "al": "block",
+   "zh": 1.15,
+   "vor": 6.01,
+   "nach": 6.01,
+   "naechst": "text"
+  },
+  "quelle": {
+   "n": "Quelle",
+   "basis": "v2AbsatzLeerze",
+   "naechst": "v2AbsatzLeerze"
+  },
+  "kopf": {
+   "n": "Kopfzeile",
+   "basis": "text",
+   "auto": 1,
+   "font": "Helvetica Neue",
+   "pt": 11,
+   "nach": 0,
+   "vor": 0,
+   "al": "links"
+  },
+  "fuss": {
+   "n": "Fußzeile",
+   "basis": "text",
+   "font": "Helvetica Neue",
+   "pt": 11,
+   "al": "block",
+   "zh": 1.15,
+   "auto": 1,
+   "naechst": "fuss"
+  },
+  "fn": {
+   "n": "Fußnote",
+   "basis": "text",
+   "auto": 1,
+   "naechst": "fn"
+  },
+  "verz": {
+   "n": "Verzeichnis",
+   "basis": "text",
+   "nach": 2,
+   "auto": 1
+  },
+  "v1Textbody": {
+   "n": "Fließtext",
+   "basis": "text",
+   "font": "Helvetica Neue",
+   "pt": 11,
+   "al": "block",
+   "zh": 1.15,
+   "znr": "neu",
+   "naechst": "v1Textbody"
+  },
+  "v2AbsatzLeerze": {
+   "n": "Absatz/Leerzeile",
+   "basis": "text",
+   "font": "Helvetica Neue",
+   "pt": 7,
+   "al": "block",
+   "zh": 1.15,
+   "naechst": "v1Textbody"
+  },
+  "material": {
+   "n": "Material",
+   "basis": "ue2",
+   "pt": 11,
+   "eb": 2,
+   "halt": 1,
+   "naechst": "v1Textbody",
+   "nr": {
+    "t": "M#: ",
+    "art": "1",
+    "fett": 1,
+    "hg": "#b2b2b2"
+   }
+  },
+  "aufgabe": {
+   "n": "Aufgabe",
+   "basis": "text",
+   "font": "Helvetica Neue",
+   "pt": 11,
+   "al": "block",
+   "zh": 1.15,
+   "halt": 1,
+   "naechst": "aufgabe",
+   "nr": {
+    "t": "Aufgabe #: ",
+    "art": "1",
+    "fett": 1,
+    "hg": "#b2b2b2"
+   }
+  },
+  "einl": {
+   "n": "Einleitung",
+   "basis": "text",
+   "font": "Helvetica Neue",
+   "pt": 11,
+   "al": "block",
+   "zh": 1.15,
+   "naechst": "v1Textbody"
+  }
+ },
+ "zst": {
+  "hervor": {
+   "n": "Hervorhebung",
+   "fett": 1
+  },
+  "fach": {
+   "n": "Fachbegriff",
+   "kursiv": 1,
+   "farbe": "#24606e"
+  },
+  "code": {
+   "n": "Code",
+   "font": "Courier New"
+  },
+  "z1": {
+   "n": "Aufgabe/Material",
+   "fett": 1,
+   "hg": "#b2b2b2"
+  }
+ },
+ "kopf": {
+  "an": true,
+  "l": "",
+  "m": "",
+  "r": "",
+  "linie": false,
+  "ab": 4.99,
+  "br": {
+   "l": 12.679,
+   "r": 5.069
+  },
+  "eng": 1
+ },
+ "fuss": {
+  "an": false,
+  "l": "",
+  "m": "",
+  "r": "",
+  "linie": false,
+  "ab": 10
+ },
+ "erste": null,
+ "felder": [],
+ "rand": {
+  "o": 18.61,
+  "u": 10,
+  "l": 20,
+  "r": 12.7
+ },
+ "fmt": [
+  210,
+  297
+ ],
+ "quer": false,
+ "spiegel": true,
+ "loesung": false,
+ "ueNr": false,
+ "objekte": []
+}
