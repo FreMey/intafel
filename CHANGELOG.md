@@ -2,6 +2,27 @@
 
 Jede Freigabe bekommt eine Versionsnummer. Sie steht in InTafel auf dem Startbildschirm und unten im Datei-Menü.
 
+## v1.8.3 (28. Dezember 2026)
+
+Kurs „Erste Schritte mit InTafel“
+- Der Kurs ist neu aufgebaut: ein Schnellstart mit der ersten eigenen Folie, danach eine ganze Stunde in fünf Stationen, von der Frage bis zum Arbeitsblatt. Dazu kommen die Ideenkiste und Seiten zum Nachschlagen.
+- Er öffnet jetzt direkt zum Ausprobieren statt zum Bearbeiten.
+
+Ordnen
+- Achsenkreuz und Wertequadrat sind ein Element. Rechts gibt es dafür „Hälften färben“ und „Pfeile in beide Richtungen“. Die Suche fügt weiterhin ein fertiges Wertequadrat ein, vorhandene Tafeln sehen aus wie vorher.
+- Reihenfolge: Lange Ketten laufen als Schlangenlinie weiter, statt über den Rand zu ragen.
+- Argumentationswippe: Der farbige Hintergrund ist weg, farbig bleiben nur die Wörter „Pro“ und „Contra“.
+
+Weitere Elemente
+- Webseite: Der neue Knopf „Groß zeigen“ füllt die ganze Folie.
+- Dokument auf der Folie: Elemente im Dokument sind gleich zu sehen, ohne dass du es vorher öffnest.
+- Ampel im Hochformat und Listen zum Abhaken nebeneinander sind übersichtlicher.
+- Kreidetafel und Escape Room: Text in Formen ist besser lesbar.
+
+Beispieltafel
+- Inhalte geprüft: Die Zahlen zur Verstädterung stammen jetzt aus der Ausgabe 2025 der Vereinten Nationen.
+- Mehrere Folien sind verständlicher, zum Beispiel zu Formen, Zielscheibe und Wirkungsgefüge.
+
 ## v1.8.2 (28. Dezember 2026)
 
 Für Unterrichtseinheiten
