@@ -2,6 +2,29 @@
 
 Jede Freigabe bekommt eine Versionsnummer. Sie steht in InTafel auf dem Startbildschirm und unten im Datei-Menü.
 
+## v1.8.4 (29. Dezember 2026)
+
+Dokument: Gestalten
+- Neu: Designs für Dokumente unter Einstellungen › Design. Wechselst du das Design der Tafel, fragt InTafel, ob das Dokument mitgehen soll.
+- Neu: ein Vorlagenfenster mit Vorschau und vielen neuen Vorlagen, zum Beispiel „Arbeitsblatt mit Themenkopf“, „Zwei Materialien vergleichen“ und „Lückentext mit Wortkasten“. Auch einzelne Seiten lassen sich aus einer Vorlage einfügen.
+- Neu: eigene Bausteine. Was du öfter brauchst, legst du einmal ab und fügst es in jedes Dokument ein. Mit „Sichern und Übertragen“ kommen eigene Vorlagen und Bausteine auf ein anderes Gerät.
+- Die Nummerierung kann ab Überschrift 2 beginnen. „Titel“ und „Untertitel“ gibt es in neuen Dokumenten nicht mehr, vorhandene behalten sie.
+
+Dokument: Bilder und Elemente frei platzieren
+- Der Text läuft jetzt auf beiden Seiten um Bilder, Elemente und Gruppen. Andere Möglichkeiten stehen weiterhin rechts, neu ist „Über dem Text“.
+- Mehrere Teile lassen sich gemeinsam auswählen, gruppieren und verschieben. Beim Ziehen rasten sie an Rändern und Nachbarn ein.
+- Der Abstand zwischen Bild und Text ist einstellbar. Auf Wunsch hängt ein Teil an einem Absatz und wandert mit ihm.
+- Seiten in der Seitenleiste und eigene Bausteine ordnest du durch Ziehen.
+
+Dokument: Lineale und Extras
+- Neu: Lineale oben und links. Seitenränder, Einzüge, Spalten und Tabellenspalten lassen sich daran ziehen.
+- Neu: Tabstopps links, mittig, rechts und am Komma, auf Wunsch mit Punkten oder Linie gefüllt. Sie bleiben auch in LibreOffice und Word erhalten.
+- Neu: Menü „Extras“ neben „Datei“, mit Hilfslinien, Steuerzeichen, zwei Seiten nebeneinander, „Dokument prüfen“, Serienbrief, Kommentaren und Änderungen.
+
+Oberfläche
+- Oben steht jetzt immer die Tableiste, auch wenn die Datei nur aus einer Tafel oder einem Dokument besteht. Auf dem Handy bleibt das Symbol.
+- Der Kurs „Erste Schritte mit InTafel“ zeigt die neue Oberfläche.
+
 ## v1.8.3 (28. Dezember 2026)
 
 Kurs „Erste Schritte mit InTafel“
