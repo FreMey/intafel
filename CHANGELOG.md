@@ -2,6 +2,29 @@
 
 Jede Freigabe bekommt eine Versionsnummer. Sie steht in InTafel auf dem Startbildschirm und unten im Datei-Menü.
 
+## v1.8.5 (2. Januar 2027)
+
+Aufgaben prüfen
+- Neu: Ein Schloss kann sich öffnen, sobald Aufgaben auf der Tafel richtig gelöst sind. Auf Wunsch sagt es, wie viel schon stimmt.
+- Neu: Lücken zum Eintippen mit „Prüfen“. Groß- und Kleinschreibung, kleine Tippfehler und mehrere richtige Schreibweisen stellst du rechts ein.
+- „Abhaken“, „Einordnen“ und Notenaufgaben lassen sich jetzt ebenfalls prüfen. Was bei „gelöst“ und „falsch“ erscheint, kannst du selbst schreiben.
+- Die Beispieltafel zeigt das auf der neuen Folie „Eintippen und prüfen“.
+
+Tafel
+- Neu: „Langen Text scrollen“. Der Textkasten behält seine Höhe, im Unterricht schiebst du den Text.
+- Unter Tools heißen zwei Elemente jetzt einheitlich „Folie verlinken“ und „Dokument verlinken“. Beide gibt es auf Wunsch nur als Text ohne Vorschaubild.
+- Das LK-Menü zeigt die Dokumente der Datei.
+
+Dokument
+- Kopf- und Fußzeile schreibst du direkt auf der Seite, auch mit Steuerzeichen.
+- Felder sind dunkel hinterlegt. Ein Klick öffnet sie an Ort und Stelle, um Inhalt und Name zu ändern. Gedruckt wird die Farbe nicht.
+- Das Datum läuft mit oder bleibt fest.
+- Das Absatzzeichen steht jetzt auch hinter Feldern richtig.
+
+Oberfläche
+- Die Tabs oben zeigen den ganzen Namen, solange Platz ist.
+- Auf der Startseite bewegt sich auch der Stapel „Fertige Tafeln“. Die Bilder zeigen Mindmap, Zielscheibe und Whiteout.
+
 ## v1.8.4 (29. Dezember 2026)
 
 Dokument: Gestalten
